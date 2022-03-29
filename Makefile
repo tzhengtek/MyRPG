@@ -23,7 +23,10 @@ SRC	=	src/main.c							\
 		src/player/attack/update_attack.c	\
 		src/player/attack/attack.c			\
 		src/player/attack/reset_attacks.c	\
-		src/player/attack/startup_attack.c
+		src/player/attack/startup_attack.c	\
+		src/map/map.c						\
+		src/map/utils.c						\
+		src/map/get_map.c
 
 OBJ	=	$(SRC:.c=.o)
 
@@ -41,6 +44,9 @@ all:	$(NAME)
 
 $(NAME): $(OBJ)
 		$(CC) $(CPPFLAGS) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(CSFML)
+
+debug: CPPFLAGS += -g3
+debug: re
 
 clean:
 		$(RM) $(OBJ)

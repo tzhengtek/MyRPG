@@ -16,6 +16,7 @@ int create_window(void)
     sfEvent event;
     sfRenderWindow *window =
     sfRenderWindow_create(mode, NAME, sfResize | sfClose, NULL);
+
     sfRenderWindow_setFramerateLimit(window, FPS);
 
     game_loop(window, event);
