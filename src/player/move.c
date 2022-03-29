@@ -1,0 +1,82 @@
+/*
+** EPITECH PROJECT, 2022
+** move.c
+** File description:
+** move
+*/
+
+#include "rpg.h"
+#include <math.h>
+
+void apply_move(player_t *player, sfVector2f dir, float speed,float dtime)
+{
+    if (dir.x != 0 && dir.y != 0) {
+        player->vel.x +=
+            (sqrtf(powf(speed, 2) * 2) / 2 * dir.x) * dtime;
+        player->vel.y +=
+            (sqrtf(powf(speed, 2) * 2) / 2 * dir.y) * dtime;
+    } else {
+        player->vel.x += (speed * dir.x) * dtime;
+        player->vel.y += (speed * dir.y) * dtime;
+    }
+}
+
+void get_inputs_move
+(player_t *player, input_t *inputs, sfClock *clock, sfVector2f *dir)
+{
+    for (int i = 0; inputs[i].action != null; i++) {
+        if (inputs[i].action == up && inputs[i].pressed == sfTrue)
+            dir->y -= 1;
+        if (inputs[i].action == right && inputs[i].pressed == sfTrue)
+            dir->x += 1;
+        if (inputs[i].action == down && inputs[i].pressed == sfTrue)
+            dir->y += 1;
+        if (inputs[i].action == left && inputs[i].pressed == sfTrue)
+            dir->x -= 1;
+        if (inputs[i].action == dodge && inputs[i].pressed == sfTrue &&
+            get_time_sec(clock) - player->last_dodge > 0.6)
+            player->dodge.is_dodge = sfTrue;
+    }
+}
+
+void apply_friction(player_t *player, float friction)
+{
+    if (player->vel.x > 0 && 0 <= player->vel.x - (player->vel.x * friction))
+        player->vel.x -= player->vel.x * friction;
+    else
+        player->vel.x = 0;
+    if (player->vel.x < 0 && 0 >= player->vel.x - (player->vel.x * friction))
+        player->vel.x -= player->vel.x * friction;
+    else
+        player->vel.x = 0;
+    if (player->vel.y > 0 && 0 <= player->vel.y - (player->vel.y * friction))
+        player->vel.y -= player->vel.y * friction;
+    else
+        player->vel.y = 0;
+    if (player->vel.y < 0 && 0 >= player->vel.y - (player->vel.y * friction))
+        player->vel.y -= player->vel.y * friction;
+    else
+        player->vel.y = 0;
+}
+
+void move_player(player_t *player, input_t *inputs, game_t *game, float dtime)
+{
+    float friction = 0.55 * dtime;
+    sfVector2f dir = {0, 0};
+
+    player->vel.x -= player->vel.x * friction;
+    player->vel.y -= player->vel.y * friction;
+    if (player->dodge.is_dodge == sfTrue) {
+        do_dodge(player, inputs, game->clock, dtime);
+        if (player->dodge.is_dodge == sfTrue)
+            return;
+        else
+            player->vel = (sfVector2f){0, 0};
+    }
+    get_inputs_move(player, inputs, game->clock, &dir);
+    apply_move(player, dir, player->speed, dtime);
+    if (!(dir.x == 0 && dir.y == 0))
+        player->last_dir = dir;
+    if (player->dodge.is_dodge == sfTrue)
+        setup_dodge(player, inputs, game->clock, dtime);
+}

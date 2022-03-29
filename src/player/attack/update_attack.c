@@ -1,0 +1,72 @@
+/*
+** EPITECH PROJECT, 2022
+** update_attack.c
+** File description:
+** update_attack
+*/
+
+#include "rpg.h"
+
+void update_first_attack(game_t *game, player_t *player, sfClock *clock)
+{
+    player->vel = (sfVector2f){0, 0};
+    if (player->attack1->state == startup && get_time_sec(clock) - player->attack1->last_time > 0.1) {
+        player->attack1->state = active_hitbox;
+        player->attack1->last_time = get_time_sec(clock);
+    }
+    if (player->attack1->state == active_hitbox && get_time_sec(clock) - player->attack1->last_time > 0.3) {
+        player->attack1->state = recovery;
+        player->attack1->last_time = get_time_sec(clock);
+    }
+    if (player->attack1->state == recovery && get_time_sec(clock) - player->attack1->last_time > 0.1) {
+        player->attack1->state = finish;
+        player->attack1->last_time = get_time_sec(clock);
+    }
+}
+
+void update_second_attack(game_t *game, player_t *player, sfClock *clock)
+{
+    player->vel = (sfVector2f){0, 0};
+    if (player->attack2->state == startup && get_time_sec(clock) - player->attack2->last_time > 0.1) {
+        player->attack2->state = active_hitbox;
+        player->attack2->last_time = get_time_sec(clock);
+    }
+    if (player->attack2->state == active_hitbox && get_time_sec(clock) - player->attack2->last_time > 0.3) {
+        player->attack2->state = recovery;
+        player->attack2->last_time = get_time_sec(clock);
+    }
+    if (player->attack2->state == recovery && get_time_sec(clock) - player->attack2->last_time > 0.1) {
+        player->attack2->state = finish;
+        player->attack2->last_time = get_time_sec(clock);
+    }
+}
+
+void update_third_attack(game_t *game, player_t *player, sfClock *clock)
+{
+    float dtime = (get_time_sec(clock) - player->dtime) * 60;
+
+    player->vel.x -= player->vel.x * (0.6 * dtime);
+    player->vel.y -= player->vel.y * (0.6 * dtime);
+    if (player->attack3->state == startup && get_time_sec(clock) - player->attack3->last_time > 0.1) {
+        player->attack3->state = active_hitbox;
+        player->attack3->last_time = get_time_sec(clock);
+    }
+    if (player->attack3->state == active_hitbox && get_time_sec(clock) - player->attack3->last_time > 0.3) {
+        player->attack3->state = recovery;
+        player->attack3->last_time = get_time_sec(clock);
+    }
+    if (player->attack3->state == recovery && get_time_sec(clock) - player->attack3->last_time > 0.1) {
+        player->attack3->state = finish;
+        player->attack3->last_time = get_time_sec(clock);
+    }
+}
+
+void update_attack(game_t *game, player_t *player, sfClock *clock)
+{
+    if (player->attack1->state != inactive && player->attack1->state != finish)
+        update_first_attack(game, player, clock);
+    if (player->attack2->state != inactive && player->attack2->state != finish)
+        update_second_attack(game, player, clock);
+    if (player->attack3->state != inactive && player->attack3->state != finish)
+        update_third_attack(game, player, clock);
+}

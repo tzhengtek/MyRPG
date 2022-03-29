@@ -1,0 +1,54 @@
+##
+## EPITECH PROJECT, 2021
+## Makefile
+## File description:
+## Makefile
+##
+
+SRC	=	src/main.c							\
+		src/window.c						\
+		src/input.c							\
+		src/get_time_sec.c					\
+		src/game/game.c						\
+		src/game/game_event.c				\
+		src/game/update_game.c				\
+		src/game/apply_game.c				\
+		src/player/player.c					\
+		src/player/move.c					\
+		src/player/update_player.c			\
+		src/player/dodge.c					\
+		src/bars/bar.c						\
+		src/player/attack/create_attack.c	\
+		src/player/attack/update_pos.c		\
+		src/player/attack/update_attack.c	\
+		src/player/attack/attack.c			\
+		src/player/attack/reset_attacks.c	\
+		src/player/attack/startup_attack.c
+
+OBJ	=	$(SRC:.c=.o)
+
+CPPFLAGS = -I include
+
+LDFLAGS = -L lib
+
+LDLIBS = -lmy -lm
+
+CSFML = -lcsfml-graphics -lcsfml-audio -lcsfml-system -lcsfml-window
+
+NAME	=	rpg
+
+all:	$(NAME)
+
+$(NAME): $(OBJ)
+		$(CC) $(CPPFLAGS) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(CSFML)
+
+clean:
+		$(RM) $(OBJ)
+
+fclean:
+		make clean
+		$(RM) $(NAME)
+
+re:	fclean all
+
+.PHONY:	re all fclean clean

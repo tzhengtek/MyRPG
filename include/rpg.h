@@ -1,0 +1,155 @@
+/*
+** EPITECH PROJECT, 2022
+** rpg.h
+** File description:
+** rpg
+*/
+
+#ifndef RPG_H_
+    #define RPG_H_
+    #include <SFML/Audio.h>
+    #include <SFML/Graphics.h>
+    #include <SFML/System/Export.h>
+
+static const char NAME[] = "rpg";
+static const int WIDTH = 1280;
+static const int HEIGHT = 720;
+static const int FPS = 60;
+
+typedef struct game_s game_t;
+typedef struct player_s player_t;
+typedef struct attack_s attack_t;
+
+typedef enum action_e {
+    up,
+    right,
+    down,
+    left,
+    attack,
+    dodge,
+    null
+} action_t;
+
+typedef enum att_state_e {
+    inactive,
+    startup,
+    active_hitbox,
+    recovery,
+    finish
+} att_state_t;
+
+typedef struct circle_s {
+    int x;
+    int y;
+    int radius;
+} circle_t;
+
+typedef struct input_s {
+    action_t action;
+    sfBool pressed;
+    sfKeyCode key;
+} input_t;
+
+typedef struct bar_s {
+    sfVector2f pos;
+    sfRectangleShape *under;
+    sfRectangleShape *over;
+} bar_t;
+
+typedef struct dodge_s {
+    float cd;
+    float update;
+    sfVector2f base_vel;
+    sfBool is_dodge;
+    int cost;
+} dodge_t;
+
+struct attack_s {
+    circle_t *hitbox;
+    sfCircleShape **show;
+    float damage;
+    sfBool is_active;
+    int *enemy_att;
+    sfBool activate;
+    att_state_t state;
+    float last_time;
+    void (*update_pos)(player_t *player, attack_t *);
+};
+
+struct player_s {
+    sfVector2f pos;
+    sfRectangleShape *rect;
+    sfIntRect hitbox;
+    sfVector2f vel;
+    sfVector2f last_dir;
+    dodge_t dodge;
+    float speed;
+    float dodge_speed;
+    float dtime;
+    float hp;
+    float last_time;
+    float last_dodge;
+    float stamina;
+    float max_stamina;
+    bar_t *stamina_bar;
+    sfBool invincible;
+    float invincible_dur;
+    float last_action;
+    circle_t att_range;
+    float last_attack;
+    attack_t *attack1;
+    attack_t *attack2;
+    attack_t *attack3;
+    void (*move)(player_t *, input_t *, game_t *, float);
+};
+
+struct game_s {
+    sfClock *clock;
+    float last_time;
+    input_t *inputs;
+    player_t *player;
+};
+
+// UTILS
+float get_time_sec(sfClock *clock);
+
+// WINDOW
+int create_window(void);
+
+// GAME
+void game_loop(sfRenderWindow *window, sfEvent event);
+void game_event(sfRenderWindow *window, sfEvent event, game_t *game);
+void update_game(game_t *game);
+void apply_game(sfRenderWindow *window, game_t *game);
+
+// INPUTS
+input_t *create_inputs(void);
+
+// PLAYER
+player_t *create_player(void);
+void move_player(player_t *player, input_t *inputs, game_t *game, float dtime);
+void update_player(game_t *game);
+void apply_move(player_t *player, sfVector2f dir, float speed, float dtime);
+// DODGE
+void setup_dodge
+(player_t *player, input_t *inputs, sfClock *clock, float dtime);
+void do_dodge(player_t *player, input_t *inputs, sfClock *clock, float dtime);
+// ATTACK
+void create_attacks(player_t *player);
+void update_pos_slash(player_t *player, attack_t *slash);
+void update_pos_pierce(player_t *player, attack_t *pierce);
+void update_attack(game_t *game, player_t *player, sfClock *clock);
+void update_hitbox(game_t *game, player_t *player, sfClock *clock);
+void reset_attacks(player_t *player);
+void is_reset_attacks(player_t *player, sfClock *clock);
+void startup_attack(game_t *game, player_t *player, sfClock *clock);
+void player_attack(game_t *game, player_t *player, sfClock *clock);
+
+// BAR
+bar_t *create_bar
+(sfVector2f pos, sfVector2f size, sfColor over, sfColor under);
+void apply_bar(bar_t *bar, sfRenderWindow *window);
+void update_bar(bar_t *bar, float current, float max);
+void free_bar(bar_t *bar);
+
+#endif /* !RPG_H_ */

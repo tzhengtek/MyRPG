@@ -1,0 +1,44 @@
+/*
+** EPITECH PROJECT, 2022
+** update_player.c
+** File description:
+** update_player
+*/
+
+#include "rpg.h"
+
+void regenerate_stamina(player_t *player, sfClock *clock, float dtime)
+{
+    if (get_time_sec(clock) - player->last_action > 0.4) {
+        player->stamina += (50.0 / 60.0) * dtime;
+    }
+    if (player->stamina > player->max_stamina)
+        player->stamina = player->max_stamina;
+}
+
+sfBool can_move(player_t *player)
+{
+    if ((player->attack1->state == inactive ||
+        player->attack1->state == finish) &&
+        (player->attack2->state == inactive ||
+        player->attack2->state == finish) &&
+        (player->attack3->state == inactive ||
+        player->attack3->state == finish))
+        return sfTrue;
+    return sfFalse;
+}
+
+void update_player(game_t *game)
+{
+    float dtime = (get_time_sec(game->clock) - game->player->dtime) * 60;
+
+    if (can_move(game->player) == sfTrue)
+        game->player->move(game->player, game->inputs, game, dtime);
+    player_attack(game, game->player, game->clock);
+    game->player->pos.x += game->player->vel.x * dtime;
+    game->player->pos.y += game->player->vel.y * dtime;
+    regenerate_stamina(game->player, game->clock, dtime);
+    update_bar(game->player->stamina_bar,
+                game->player->stamina, game->player->max_stamina);
+    game->player->dtime = get_time_sec(game->clock);
+}
