@@ -43,13 +43,14 @@ void update_second_attack(game_t *game, player_t *player, sfClock *clock)
 
 void update_third_attack(game_t *game, player_t *player, sfClock *clock)
 {
-    float dtime = (get_time_sec(clock) - player->dtime) * 60;
+    player->vel = (sfVector2f){0, 0};
 
-    player->vel.x -= player->vel.x * (0.6 * dtime);
-    player->vel.y -= player->vel.y * (0.6 * dtime);
     if (player->attack3->state == startup && get_time_sec(clock) - player->attack3->last_time > 0.1) {
         player->attack3->state = active_hitbox;
         player->attack3->last_time = get_time_sec(clock);
+    }
+    if (player->attack3->state == active_hitbox && get_time_sec(clock) - player->attack3->last_time < 0.05) {
+        apply_move(player, player->last_dir, 7, 1);
     }
     if (player->attack3->state == active_hitbox && get_time_sec(clock) - player->attack3->last_time > 0.3) {
         player->attack3->state = recovery;

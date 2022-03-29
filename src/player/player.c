@@ -21,7 +21,7 @@ void create_stats(player_t *player)
     player->last_time = 0;
     player->last_dodge = 0;
     player->invincible = sfFalse;
-    player->invincible_dur = 0.3;
+    player->invincible_dur = 0.2;
     player->stamina = 100;
     player->dodge =
         (dodge_t){0.4, 0, (sfVector2f){0, 0}, sfFalse, 30};

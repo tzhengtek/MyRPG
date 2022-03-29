@@ -41,22 +41,28 @@ void get_inputs_move
 
 void apply_friction(player_t *player, float friction)
 {
-    if (player->vel.x > 0 && 0 <= player->vel.x - (player->vel.x * friction))
-        player->vel.x -= player->vel.x * friction;
-    else
-        player->vel.x = 0;
-    if (player->vel.x < 0 && 0 >= player->vel.x - (player->vel.x * friction))
-        player->vel.x -= player->vel.x * friction;
-    else
-        player->vel.x = 0;
-    if (player->vel.y > 0 && 0 <= player->vel.y - (player->vel.y * friction))
-        player->vel.y -= player->vel.y * friction;
-    else
-        player->vel.y = 0;
-    if (player->vel.y < 0 && 0 >= player->vel.y - (player->vel.y * friction))
-        player->vel.y -= player->vel.y * friction;
-    else
-        player->vel.y = 0;
+    if (player->vel.x > 0) {
+        if (0 <= player->vel.x - (player->vel.x * friction))
+            player->vel.x -= player->vel.x * friction;
+        else
+            player->vel.x = 0;
+    } else if (player->vel.x < 0) {
+        if (0 >= player->vel.x - (player->vel.x * friction))
+            player->vel.x -= player->vel.x * friction;
+        else
+            player->vel.x = 0;
+    }
+    if (player->vel.y > 0) {
+        if (0 <= player->vel.y - (player->vel.y * friction))
+            player->vel.y -= player->vel.y * friction;
+        else
+            player->vel.y = 0;
+    } else if (player->vel.y < 0) {
+        if (0 >= player->vel.y - (player->vel.y * friction))
+            player->vel.y -= player->vel.y * friction;
+        else
+            player->vel.y = 0;
+    }
 }
 
 void move_player(player_t *player, input_t *inputs, game_t *game, float dtime)
@@ -64,8 +70,7 @@ void move_player(player_t *player, input_t *inputs, game_t *game, float dtime)
     float friction = 0.55 * dtime;
     sfVector2f dir = {0, 0};
 
-    player->vel.x -= player->vel.x * friction;
-    player->vel.y -= player->vel.y * friction;
+    apply_friction(player, friction);
     if (player->dodge.is_dodge == sfTrue) {
         do_dodge(player, inputs, game->clock, dtime);
         if (player->dodge.is_dodge == sfTrue)

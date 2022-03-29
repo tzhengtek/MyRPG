@@ -26,6 +26,8 @@ void player_attack(game_t *game, player_t *player, sfClock *clock)
     update_hitbox(game, player, clock);
     is_reset_attacks(player, clock);
     // check_hitbox
-    if (player->attack1->state != inactive)
+    if (player->attack1->state != inactive) {
         player->last_attack = get_time_sec(clock);
+        player->last_action = get_time_sec(clock);
+    }
 }

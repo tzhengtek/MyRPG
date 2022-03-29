@@ -130,6 +130,7 @@ player_t *create_player(void);
 void move_player(player_t *player, input_t *inputs, game_t *game, float dtime);
 void update_player(game_t *game);
 void apply_move(player_t *player, sfVector2f dir, float speed, float dtime);
+void apply_friction(player_t *player, float friction);
 // DODGE
 void setup_dodge
 (player_t *player, input_t *inputs, sfClock *clock, float dtime);
