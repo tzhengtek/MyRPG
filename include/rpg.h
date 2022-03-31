@@ -20,6 +20,16 @@ typedef struct game_s game_t;
 typedef struct player_s player_t;
 typedef struct attack_s attack_t;
 
+typedef enum status_e {
+    START,
+    GAME,
+    PAUSE,
+    INV,
+    COMP,
+    OPTION,
+    END,
+} status_t;
+
 typedef enum action_e {
     up,
     right,
@@ -103,12 +113,51 @@ struct player_s {
     void (*move)(player_t *, input_t *, game_t *, float);
 };
 
+typedef struct sound_s {
+    sfSound *sound;
+    sfSoundBuffer *soundbuf;
+} sound_t;
+
+typedef struct button_s {
+    sfRectangleShape *rect;
+    sfVector2f pos;
+    sfTexture *spritesheet;
+    sfIntRect button;
+    sfIntRect highlight;
+    sfIntRect pressed;
+    sound_t *press_sound;
+    sfBool is_on;
+    sound_t sound;
+    void (*update)(struct button_s *, sfRenderWindow);
+    void (*action)
+        (struct button_s *, sfRenderWindow *, sfEvent, game_t *game);
+} button_t;
+
+typedef struct allbutton_s {
+    button_t **gamebouton;
+    button_t **setingsbouton;
+    button_t **pausebouton;
+    button_t **competbouton;
+    button_t **endbouton;
+    button_t **startbouton;
+} allbutton_t;
+
+
 struct game_s {
     sfClock *clock;
     float last_time;
     input_t *inputs;
     player_t *player;
+    allbutton_t bouttons;
+    int game_status;
 };
+
+
+// BOUTTON
+void addbouton(game_t *game);
+
+// MENU
+void main_menu(sfRenderWindow *window, game_t *game);
 
 // UTILS
 float get_time_sec(sfClock *clock);
