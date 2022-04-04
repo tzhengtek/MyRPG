@@ -7,6 +7,7 @@
 
 #include <stdlib.h>
 #include <stddef.h>
+#include "map.h"
 
 void create_array(char **array, char *str, char c, char t)
 {
@@ -71,14 +72,14 @@ void free_array(char **array)
     free(array);
 }
 
-void free_all(char ***split, char **array, char *map_str, int **map)
+void free_all(map_t map)
 {
-    for (int i = 0; split[i] != NULL; i++)
-        free_array(split[i]);
-    free(split);
-    free_array(array);
-    free(map_str);
-    for (int i = 0; map[i] != NULL; i++)
-        free(map[i]);
-    free(map);
+    for (int i = 0; map.split[i] != NULL; i++)
+        free_array(map.split[i]);
+    free(map.split);
+    free_array(map.array);
+    free(map.map_str);
+    for (int i = 0; map.map[i] != NULL; i++)
+        free(map.map[i]);
+    free(map.map);
 }

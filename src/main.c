@@ -17,6 +17,7 @@ int main(int ac, char **av, char **env)
         my_printf("can't run csfml without env\n");
         return 84;
     }
-    create_window();
+    get_csv(av[1]);
+    // create_window();
     return 0;
 }

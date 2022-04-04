@@ -5,8 +5,12 @@
 ** map
 */
 
-#include "map.h"
+#include <stdlib.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <stdio.h>
 #include "my.h"
+#include "map.h"
 
 char **my_create_array(int x, int y)
 {
@@ -79,17 +83,148 @@ int **create_map_int(char ***split)
     return map;
 }
 
+int count_obj(int *map, int count)
+{
+    for (int j = 0; map[j] != -2; j++) {
+        if (map[j] != -1)
+            count++;
+    }
+    return count;
+}
+
+int count_nb_object(int **map)
+{
+    int count = 0;
+
+    for (int i = 0; map[i] != NULL; i++)
+        count = count_obj(map[i], count);
+    return count;
+}
+
+sfIntRect create_rect(int top, int left, int width, int height)
+{
+    sfIntRect rectangle;
+
+    rectangle.top = top;
+    rectangle.left = left;
+    rectangle.width = width;
+    rectangle.height = height;
+    return rectangle;
+}
+
+void get_rect_from_spritesheet(tile_t **obj, map_t *map, sfTexture *sp)
+{
+    int id = obj[map->tmp]->id;
+    int x = 0;
+    int y = 0;
+    sfIntRect rectangle;
+
+    for (int i = 0; i <= id; i++) {
+        y++;
+        if (i % 15 == 0) {
+            x++;
+            y = 0;
+        }
+    }
+    x--;
+    sfRectangleShape_setSize(obj[map->tmp]->obj->rect, (sfVector2f) {32, 32});
+    rectangle = create_rect(x * 32, y * 32, 32, 32);
+    sfRectangleShape_setTexture(obj[map->tmp]->obj->rect, sp, sfTrue);
+    sfRectangleShape_setTextureRect(obj[map->tmp]->obj->rect, rectangle);
+}
+
+void create_object_condition(map_t *map, tile_t **obj, sfTexture *sp)
+{
+    if (map->map[map->y][map->x] != -1) {
+        obj[map->tmp]->obj = create_gameobject();
+        obj[map->tmp]->obj->pos.x = map->y;
+        obj[map->tmp]->obj->pos.y = map->x;
+        obj[map->tmp]->id = map->map[map->y][map->x];
+        get_rect_from_spritesheet(obj, map, sp);
+        map->tmp++;
+    }
+}
+
+tile_t **create_all_object(map_t *map, sfTexture *sp)
+{
+    int count = count_nb_object(map->map);
+    tile_t **obj = malloc(sizeof(tile_t *) * (count + 1));
+
+    for (int i = 0; i < count; i++)
+        obj[i] = malloc(sizeof(gameobject_t));
+    for (map->y = 0; map->map[map->y] != NULL; map->y++) {
+        for (map->x = 0; map->map[map->y][map->x] != -2; map->x++)
+            create_object_condition(map, obj, sp);
+    }
+    obj[map->tmp] = NULL;
+    return obj;
+}
+
+map_t create_map(void)
+{
+    map_t map;
+
+    map.map = NULL;
+    map.split = NULL;
+    map.array = NULL;
+    map.map_str = NULL;
+    map.x = 0;
+    map.y = 0;
+    map.tmp = 0;
+    return map;
+}
+
+void create_video_better_than_mathieu(tile_t **obj)
+{
+    unsigned int width = WIDTH;
+    unsigned int height = HEIGHT;
+    int check = 0;
+    sfVideoMode mode = {width, height, 32};
+    sfEvent event;
+    sfRenderWindow *window =
+    sfRenderWindow_create(mode, NAME, sfResize | sfClose, NULL);
+
+    sfRenderWindow_setFramerateLimit(window, FPS);
+    while (sfRenderWindow_isOpen(window)) {
+        while (sfRenderWindow_pollEvent(window, &event)) {
+            if (event.key.code == sfKeyEscape)
+                sfRenderWindow_close(window);
+        }
+        for (int i = 0; obj[i] != NULL; i++) {
+            sfRectangleShape_setPosition(obj[i]->obj->rect, (sfVector2f) {obj[i]->obj->pos.y * 32, obj[i]->obj->pos.x * 32});
+            sfRenderWindow_drawRectangleShape(window, obj[i]->obj->rect, NULL);
+        }
+        sfRenderWindow_display(window);
+    }
+    sfRenderWindow_destroy(window);
+}
+
 void get_csv(char *filepath)
 {
-    char *map_str = get_map(filepath);
-    char **array = str_to_array(map_str, '\n', '\0');
-    char ***split = return_big_map(array);
-    int **map = create_map_int(split);
+    map_t map = create_map();
+    tile_t **obj = NULL;
+    sfTexture *sp = sfTexture_createFromFile("/home/tzheng/Downloads/tilesets_edit/1_terrain.png", NULL);
 
-    for (int i = 0; map[i] != NULL; i++) {
-        for (int j = 0; map[i][j] != -2; j++)
-            printf("%d ", map[i][j]);
-        printf("\n");
+    map.map_str = get_map(filepath);
+    map.array = str_to_array(map.map_str, '\n', '\0');
+    map.split = return_big_map(map.array);
+
+    map.map = create_map_int(map.split);
+    obj = create_all_object(&map, sp);
+
+
+    // for (int i = 0; map.map[i] != NULL; i++) {
+    //     for (int j = 0; map.map[i][j] != -2; j++)
+    //         printf("%d ", map.map[i][j]);
+    //     printf("\n");
+    // }
+    create_video_better_than_mathieu(obj);
+    free_all(map);
+
+    for (int i = 0; obj[i] != NULL; i++) {
+        free_gameobject(obj[i]->obj);
+        free(obj[i]);
     }
-    free_all(split, array, map_str, map);
+
+    free(obj);
 }
