@@ -6,10 +6,10 @@
 */
 
 #ifndef RPG_H_
-    #define RPG_H_
-    #include <SFML/Audio.h>
-    #include <SFML/Graphics.h>
-    #include <SFML/System/Export.h>
+#define RPG_H_
+#include <SFML/Audio.h>
+#include <SFML/Graphics.h>
+#include <SFML/System/Export.h>
 
 static const char NAME[] = "rpg";
 static const int WIDTH = 1280;
@@ -37,6 +37,12 @@ typedef enum att_state_e {
     recovery,
     finish
 } att_state_t;
+
+typedef struct gameobject_s {
+    sfVector2f pos;
+    sfVector2f vel;
+    sfRectangleShape *rect;
+} gameobject_t;
 
 typedef struct circle_s {
     int x;
@@ -132,8 +138,7 @@ void update_player(game_t *game);
 void apply_move(player_t *player, sfVector2f dir, float speed, float dtime);
 void apply_friction(player_t *player, float friction);
 // DODGE
-void setup_dodge
-(player_t *player, input_t *inputs, sfClock *clock, float dtime);
+void setup_dodge(player_t *player, input_t *inputs, sfClock *clock, float dtime);
 void do_dodge(player_t *player, input_t *inputs, sfClock *clock, float dtime);
 // ATTACK
 void create_attacks(player_t *player);
@@ -147,8 +152,7 @@ void startup_attack(game_t *game, player_t *player, sfClock *clock);
 void player_attack(game_t *game, player_t *player, sfClock *clock);
 
 // BAR
-bar_t *create_bar
-(sfVector2f pos, sfVector2f size, sfColor over, sfColor under);
+bar_t *create_bar(sfVector2f pos, sfVector2f size, sfColor over, sfColor under);
 void apply_bar(bar_t *bar, sfRenderWindow *window);
 void update_bar(bar_t *bar, float current, float max);
 void free_bar(bar_t *bar);
