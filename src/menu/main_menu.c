@@ -1,0 +1,20 @@
+/*
+** EPITECH PROJECT, 2022
+** main_menu.c
+** File description:
+** main_menu
+*/
+
+#include "rpg.h"
+
+void main_menu(sfRenderWindow *window, game_t *game, sfEvent event)
+{
+    sfRenderWindow_clear(window, sfBlack);
+    for (int i = 0; i <= MENUBT; i++)
+        sfRenderWindow_drawRectangleShape(window,
+        game->bouttons.startbouton[i]->rect, NULL);
+    for (int i = 0; i <= MENUBT; i++)
+        game->bouttons.startbouton[i]->action(game->bouttons.startbouton[i],
+        window, event, game);
+    sfRenderWindow_display(window);
+}
