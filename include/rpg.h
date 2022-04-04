@@ -12,6 +12,7 @@
     #include <SFML/System/Export.h>
 
 static const char NAME[] = "rpg";
+static const int MENUBT = 1;
 static const int WIDTH = 1280;
 static const int HEIGHT = 720;
 static const int FPS = 60;
@@ -155,12 +156,17 @@ struct game_s {
 
 // BOUTTON
 void addbouton(game_t *game);
+button_t *creat_button(sfRectangleShape *rect, sfIntRect btrect,
+sfVector2f pos);
 
 // MENU
-void main_menu(sfRenderWindow *window, game_t *game);
+void main_menu(sfRenderWindow *window, game_t *game, sfEvent event);
+button_t **initstartboutton(void);
 
 // UTILS
 float get_time_sec(sfClock *clock);
+sfVector2f mouse_position(sfRenderWindow *window);
+sfBool is_in_square(sfVector2f pos, sfFloatRect rect);
 
 // WINDOW
 int create_window(void);

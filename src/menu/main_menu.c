@@ -7,9 +7,14 @@
 
 #include "rpg.h"
 
-void main_menu(sfRenderWindow *window, game_t *game)
+void main_menu(sfRenderWindow *window, game_t *game, sfEvent event)
 {
     sfRenderWindow_clear(window, sfBlack);
-    sfRenderWindow_drawRectangleShape(window, game->bouttons.startbouton[0]->rect, NULL);
+    for (int i = 0; i <= MENUBT; i++)
+        sfRenderWindow_drawRectangleShape(window,
+        game->bouttons.startbouton[i]->rect, NULL);
+    for (int i = 0; i <= MENUBT; i++)
+        game->bouttons.startbouton[i]->action(game->bouttons.startbouton[i],
+        window, event, game);
     sfRenderWindow_display(window);
 }

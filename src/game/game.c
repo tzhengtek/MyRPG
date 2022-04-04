@@ -47,9 +47,8 @@ void game_loop(sfRenderWindow *window, sfEvent event)
 
     while (sfRenderWindow_isOpen(window)) {
         game_event(window, event, game);
-        if (game->game_status == START) {
-            main_menu(window, game);
-        }
+        if (game->game_status == START)
+            main_menu(window, game, event);
         if (game->game_status == PAUSE){}
            // pause_menu(window, game);
         if (game->game_status == END){}
