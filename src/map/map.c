@@ -13,7 +13,7 @@ char **my_create_array(int x, int y)
     char **array = malloc(sizeof(char *) * (x + 1));
 
     array[x] = NULL;
-    for (char i = 0; i < x; i++) {
+    for (int i = 0; i < x; i++) {
         array[i] = malloc(sizeof(char) * (y + 1));
         array[i][y] = '\0';
     }
