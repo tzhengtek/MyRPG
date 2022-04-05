@@ -9,19 +9,28 @@
 #include <stddef.h>
 #include "map.h"
 
-void create_array(char **array, char *str, char c, char t)
+static int check_char(char *separator, char c)
+{
+    for (int i = 0; separator[i] != '\0'; i++) {
+        if (separator[i] == c)
+            return 1;
+    }
+    return 0;
+}
+
+static void create_array(char **array, char *str, char *separator)
 {
     int x = 0;
     int y = 0;
 
     for (int i = 0; str[i] != 0; i++) {
-        if ((str[i] != c && str[i] != t) &&
-        ((str[i + 1] != c || str[i + 1] != t) || str[i + 1] != '\0')) {
+        if (check_char(separator, str[i]) == 0 &&
+        (check_char(separator, str[i + 1]) == 0 || str[i + 1] != '\0')) {
             array[x][y] = str[i];
             y++;
         }
-        if ((str[i] != c && str[i] != t) &&
-        ((str[i + 1] == c || str[i + 1] == t) || str[i + 1] == '\0')) {
+        if (check_char(separator, str[i]) == 0 &&
+        (check_char(separator, str[i + 1]) == 1 || str[i + 1] == '\0')) {
             array[x][y] = '\0';
             x++;
             y = 0;
@@ -30,56 +39,44 @@ void create_array(char **array, char *str, char c, char t)
     array[x] = NULL;
 }
 
-int count_str(char *str, char c, char t)
+static int count_str(char *str, char *separator)
 {
     int count = 0;
     int i = 0;
+    int cond1 = 0;
+    int cond2 = 0;
+    int cond3 = 0;
 
     for (; str[i] != '\0'; i++) {
-        if (str[i] != c && str[i] != t &&
-        (str[i + 1] == c || str[i + 1] == t || str[i + 1] == '\0'))
+        cond1 = check_char(separator, str[i]) == 0;
+        cond2 = check_char(separator, str[i + 1]) == 1;
+        cond3 = str[i + 1] == '\0';
+        if (cond1 && (cond2 || cond3))
             count++;
     }
     return count;
 }
 
-char **str_to_array(char *str, char c, char t)
+char **str_to_array(char *str, char *separator)
 {
-    int count = count_str(str, c, t);
+    int count = count_str(str, separator);
     int size = 0;
     int j = 0;
     char **array = malloc(sizeof(char *) * (count + 1));
 
+    if (array == NULL)
+        return NULL;
     for (int i = 0; str[i] != '\0'; i++) {
-        if ((str[i] != c && str[i] != t) &&
-        ((str[i + 1] != c || str[i + 1] != t) || str[i + 1] != '\0'))
+        if (check_char(separator, str[i]) == 0 &&
+        (check_char(separator, str[i + 1]) == 0 || str[i + 1] != '\0'))
             size++;
-        if ((str[i] != c && str[i] != t) &&
-        ((str[i + 1] == c || str[i + 1] == t) || str[i + 1] == '\0')) {
+        if (check_char(separator, str[i]) == 0 &&
+        (check_char(separator, str[i + 1]) == 1 || str[i + 1] == '\0')) {
             array[j] = malloc(sizeof(char) * (size + 1));
             j++;
             size = 0;
         }
     }
-    create_array(array, str, c, t);
+    create_array(array, str, separator);
     return array;
-}
-
-void free_array(char **array)
-{
-    for (int i = 0; array[i] != NULL; i++)
-        free(array[i]);
-    free(array);
-}
-
-void free_all(map_t map)
-{
-    for (int i = 0; map.split[i] != NULL; i++)
-        free_array(map.split[i]);
-    free(map.split);
-    free_array(map.array);
-    free(map.map_str);
-    for (int i = 0; map.map[i] != NULL; i++)
-        free(map.map[i]);
-    free(map.map);
 }
