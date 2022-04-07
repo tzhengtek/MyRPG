@@ -5,8 +5,8 @@
 ** update_game
 */
 
-#include "rpg.h"
 #include "my.h"
+#include "rpg.h"
 #include <stdio.h>
 
 void print_state(input_t input, char *name)
@@ -35,12 +35,12 @@ void print_input(input_t input)
 
 void update_game(game_t *game)
 {
-    for (int i = 0; game->inputs[i].action != null; i++) {
-        print_input(game->inputs[i]);
-    }
-    my_printf("\n");
+    // for (int i = 0; game->inputs[i].action != null; i++) {
+    //     print_input(game->inputs[i]);
+    // }
+    // my_printf("\n");
     update_player(game);
     sfRectangleShape_setPosition(game->player->rect, game->player->pos);
-    printf("%f, %f\n", game->player->pos.x, game->player->pos.y);
-    printf("%f\n", game->player->stamina);
+    // printf("%f, %f\n", game->player->pos.x, game->player->pos.y);
+    // printf("%f\n", game->player->stamina);
 }

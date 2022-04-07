@@ -26,7 +26,10 @@ SRC	=	src/main.c							\
 		src/player/attack/startup_attack.c	\
 		src/map/map.c						\
 		src/map/utils.c						\
-		src/map/get_map.c
+		src/map/get_map.c					\
+		src/gameobject/gameobject.c			\
+		src/enemy/enemy.c					\
+		src/perlin/perlin_noise.c			\
 
 OBJ	=	$(SRC:.c=.o)
 

@@ -5,6 +5,7 @@
 ** game
 */
 
+#include "aldric.h"
 #include "rpg.h"
 #include <stdlib.h>
 
@@ -32,11 +33,14 @@ void game_loop(sfRenderWindow *window, sfEvent event)
 {
     game_t *game = create_game();
 
+    enemy_t *enemy = create_enemy();
+
     while (sfRenderWindow_isOpen(window)) {
         game_event(window, event, game);
         if (get_time_sec(game->clock) - game->last_time > 1 / FPS) {
             sfRenderWindow_clear(window, sfBlack);
             update_game(game);
+            sfRenderWindow_drawRectangleShape(window, enemy->obj->rect, NULL);
             apply_game(window, game);
             game->last_time = get_time_sec(game->clock);
             sfRenderWindow_display(window);
