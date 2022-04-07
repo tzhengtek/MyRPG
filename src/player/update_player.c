@@ -35,8 +35,8 @@ void update_player(game_t *game)
     if (can_move(game->player) == sfTrue)
         game->player->move(game->player, game->inputs, game, dtime);
     player_attack(game, game->player, game->clock);
-    game->player->pos.x += game->player->vel.x * dtime;
-    game->player->pos.y += game->player->vel.y * dtime;
+    game->player->obj->pos.x += game->player->obj->vel.x * dtime;
+    game->player->obj->pos.y += game->player->obj->vel.y * dtime;
     regenerate_stamina(game->player, game->clock, dtime);
     update_bar(game->player->stamina_bar,
                 game->player->stamina, game->player->max_stamina);

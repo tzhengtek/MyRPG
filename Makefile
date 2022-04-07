@@ -26,7 +26,8 @@ SRC	=	src/main.c							\
 		src/player/attack/startup_attack.c	\
 		src/map/map.c						\
 		src/map/utils.c						\
-		src/map/get_map.c
+		src/map/get_map.c					\
+		src/gameobject/gameobject.c
 
 OBJ	=	$(SRC:.c=.o)
 

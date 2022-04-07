@@ -35,7 +35,7 @@ void do_dodge(player_t *player, input_t *inputs, sfClock *clock, float dtime)
     player->last_action = get_time_sec(clock);
     player->dodge.base_vel.x -= player->dodge.base_vel.x * (0.15 * dtime);
     player->dodge.base_vel.y -= player->dodge.base_vel.y * (0.15 * dtime);
-    player->vel = player->dodge.base_vel;
+    player->obj->vel = player->dodge.base_vel;
     get_inputs_dodge(player, inputs, &dir);
     apply_move(player, dir, 5, 1);
 }
@@ -73,6 +73,6 @@ void setup_dodge
     else
         setup_dodge_speed(player, dir, dtime);
     player->invincible = sfTrue;
-    player->vel.x = player->dodge.base_vel.x;
-    player->vel.y = player->dodge.base_vel.y;
+    player->obj->vel.x = player->dodge.base_vel.x;
+    player->obj->vel.y = player->dodge.base_vel.y;
 }

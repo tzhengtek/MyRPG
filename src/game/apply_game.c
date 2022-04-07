@@ -10,10 +10,10 @@
 void apply_game(sfRenderWindow *window, game_t *game)
 {
     if (game->player->invincible == sfTrue)
-        sfRectangleShape_setFillColor(game->player->rect, sfBlue);
+        sfRectangleShape_setFillColor(game->player->obj->rect, sfBlue);
     else
-        sfRectangleShape_setFillColor(game->player->rect, sfRed);
-    sfRenderWindow_drawRectangleShape(window, game->player->rect, NULL);
+        sfRectangleShape_setFillColor(game->player->obj->rect, sfRed);
+    sfRenderWindow_drawRectangleShape(window, game->player->obj->rect, NULL);
     apply_bar(game->player->stamina_bar, window);
     for (int i = 0; game->player->attack1->show[i] != NULL; i++) {
         if (game->player->attack1->state == active_hitbox)

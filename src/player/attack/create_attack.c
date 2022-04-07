@@ -5,9 +5,9 @@
 ** create_attack
 */
 
-#include "rpg.h"
 #include <stdlib.h>
 #include <math.h>
+#include "rpg.h"
 
 void fill_enemy_arr(attack_t *attack)
 {
@@ -90,17 +90,4 @@ attack_t *create_pierce_attack(player_t *player)
     pierce->last_time = 0;
     pierce->update_pos = update_pos_pierce;
     return pierce;
-}
-
-void create_attacks(player_t *player)
-{
-    int range = sqrtf(powf(player->hitbox.width / 2, 2) +
-                        powf(player->hitbox.height / 2, 2));
-
-    player->att_range =
-        (circle_t){player->pos.x + player->hitbox.width / 2,
-                player->pos.y + (player->hitbox.height / 2) - 5, range};
-    player->attack1 = create_slash(player);
-    player->attack2 = create_slash(player);
-    player->attack3 = create_pierce_attack(player);
 }

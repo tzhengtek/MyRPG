@@ -25,6 +25,7 @@ void free_game(game_t *game)
 {
     sfClock_destroy(game->clock);
     free(game->inputs);
+    free_player(game->player);
     free(game);
 }
 
@@ -32,6 +33,7 @@ void game_loop(sfRenderWindow *window, sfEvent event)
 {
     game_t *game = create_game();
 
+    change_input(window, game, &game->inputs[4]);
     while (sfRenderWindow_isOpen(window)) {
         game_event(window, event, game);
         if (get_time_sec(game->clock) - game->last_time > 1 / FPS) {
