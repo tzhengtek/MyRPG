@@ -9,6 +9,10 @@ SRC	=	src/main.c							\
 		src/window.c						\
 		src/input.c							\
 		src/get_time_sec.c					\
+		src/sf_tools.c						\
+		src/bouttons/create_buttons.c		\
+		src/bouttons/menu_bouttons.c		\
+		src/menu/main_menu.c				\
 		src/game/game.c						\
 		src/game/game_event.c				\
 		src/game/update_game.c				\

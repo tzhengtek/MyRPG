@@ -12,6 +12,7 @@
 #include <SFML/System/Export.h>
 
 static const char NAME[] = "rpg";
+static const int MENUBT = 1;
 static const int WIDTH = 1280;
 static const int HEIGHT = 720;
 static const int FPS = 60;
@@ -19,6 +20,16 @@ static const int FPS = 60;
 typedef struct game_s game_t;
 typedef struct player_s player_t;
 typedef struct attack_s attack_t;
+
+typedef enum status_e {
+    START,
+    GAME,
+    PAUSE,
+    INV,
+    COMP,
+    OPTION,
+    END,
+} status_t;
 
 typedef enum action_e {
     up,
@@ -107,15 +118,59 @@ struct player_s {
     void (*move)(player_t *, input_t *, game_t *, float);
 };
 
+typedef struct sound_s {
+    sfSound *sound;
+    sfSoundBuffer *soundbuf;
+} sound_t;
+
+typedef struct button_s {
+    sfRectangleShape *rect;
+    sfVector2f pos;
+    sfTexture *spritesheet;
+    sfIntRect button;
+    sfIntRect highlight;
+    sfIntRect pressed;
+    sound_t *press_sound;
+    sfBool is_on;
+    sound_t sound;
+    void (*update)(struct button_s *, sfRenderWindow);
+    void (*action)
+        (struct button_s *, sfRenderWindow *, sfEvent, game_t *game);
+} button_t;
+
+typedef struct allbutton_s {
+    button_t **gamebouton;
+    button_t **setingsbouton;
+    button_t **pausebouton;
+    button_t **competbouton;
+    button_t **endbouton;
+    button_t **startbouton;
+} allbutton_t;
+
+
 struct game_s {
     sfClock *clock;
     float last_time;
     input_t *inputs;
     player_t *player;
+    allbutton_t bouttons;
+    int game_status;
 };
+
+
+// BOUTTON
+void addbouton(game_t *game);
+button_t *creat_button(sfRectangleShape *rect, sfIntRect btrect,
+sfVector2f pos);
+
+// MENU
+void main_menu(sfRenderWindow *window, game_t *game, sfEvent event);
+button_t **initstartboutton(void);
 
 // UTILS
 float get_time_sec(sfClock *clock);
+sfVector2f mouse_position(sfRenderWindow *window);
+sfBool is_in_square(sfVector2f pos, sfFloatRect rect);
 
 // WINDOW
 int create_window(void);
