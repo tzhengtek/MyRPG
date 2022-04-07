@@ -1,0 +1,21 @@
+/*
+** EPITECH PROJECT, 2022
+** option_menu
+** File description:
+** option_menu
+*/
+
+#include "rpg.h"
+#include <stdio.h>
+
+void option(sfRenderWindow *window, game_t *game, sfEvent event)
+{
+    sfRenderWindow_clear(window, sfBlack);
+    for (int i = 0; i <= 1; i++)
+        sfRenderWindow_drawRectangleShape(window,
+        game->bouttons.setingsbouton[i]->rect, NULL);
+    for (int i = 0; i <= 1; i++)
+        game->bouttons.setingsbouton[i]->action(game->bouttons.setingsbouton[i],
+        window, event, game);
+    sfRenderWindow_display(window);
+}

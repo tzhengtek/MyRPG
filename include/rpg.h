@@ -12,7 +12,7 @@
 #include <SFML/System/Export.h>
 
 static const char NAME[] = "rpg";
-static const int MENUBT = 1;
+static const int MENUBT = 2;
 static const int WIDTH = 1280;
 static const int HEIGHT = 720;
 static const int FPS = 60;
@@ -38,6 +38,7 @@ typedef enum action_e {
     left,
     attack,
     dodge,
+    keypause,
     null
 } action_t;
 
@@ -65,6 +66,7 @@ typedef struct input_s {
     action_t action;
     sfBool pressed;
     sfKeyCode key;
+    sfBool is_done;
 } input_t;
 
 typedef struct bar_s {
@@ -164,10 +166,19 @@ struct game_s {
 void addbouton(game_t *game);
 button_t *creat_button(sfRectangleShape *rect, sfIntRect btrect,
 sfVector2f pos);
+void quite_game(button_t *boutton, sfRenderWindow *window,
+sfEvent event, game_t *game);
+void option_game(button_t *boutton, sfRenderWindow *window,
+sfEvent event, game_t *game);
+void go_pause(game_t *game);
+button_t **initpauseboutton(void);
 
 // MENU
 void main_menu(sfRenderWindow *window, game_t *game, sfEvent event);
+void pause_menu(sfRenderWindow *window, game_t *game, sfEvent event);
+void option(sfRenderWindow *window, game_t *game, sfEvent event);
 button_t **initstartboutton(void);
+button_t **initsettingsboutton(void);
 
 // UTILS
 float get_time_sec(sfClock *clock);

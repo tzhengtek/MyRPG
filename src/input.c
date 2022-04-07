@@ -15,12 +15,13 @@ input_t create_input(action_t action, sfKeyCode key)
     input.action = action;
     input.key = key;
     input.pressed = sfFalse;
+    input.is_done = sfFalse;
     return input;
 }
 
 input_t *create_inputs(void)
 {
-    input_t *inputs = malloc(sizeof(input_t) * 7);
+    input_t *inputs = malloc(sizeof(input_t) * 8);
 
     if (inputs == NULL)
         return NULL;
@@ -30,6 +31,7 @@ input_t *create_inputs(void)
     inputs[3] = create_input(left, sfKeyLeft);
     inputs[4] = create_input(attack, sfKeyA);
     inputs[5] = create_input(dodge, sfKeySpace);
-    inputs[6].action = null;
+    inputs[6] = create_input(keypause, sfKeyEscape);
+    inputs[7].action = null;
     return inputs;
 }
