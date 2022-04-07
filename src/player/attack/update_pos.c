@@ -31,8 +31,8 @@ float get_angle(sfVector2f dir)
 
 void update_att_range(player_t *player)
 {
-    player->att_range.x = player->pos.x + player->hitbox.width / 2;
-    player->att_range.y = player->pos.y + (player->hitbox.height / 2) - 5;
+    player->att_range.x = player->obj->pos.x + player->hitbox.width / 2;
+    player->att_range.y = player->obj->pos.y + (player->hitbox.height / 2) - 5;
 }
 
 void update_pos_slash(player_t *player, attack_t *slash)

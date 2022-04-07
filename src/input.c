@@ -33,3 +33,21 @@ input_t *create_inputs(void)
     inputs[6].action = null;
     return inputs;
 }
+
+void change_input(sfRenderWindow *window, game_t *game, input_t *input)
+{
+    sfEvent event;
+    float t = get_time_sec(game->clock);
+    int wait = 7;
+
+    while (get_time_sec(game->clock) - t < wait) {
+        while (sfRenderWindow_pollEvent(window, &event)) {
+            if (event.type == sfEvtKeyPressed) {
+                input->key = event.key.code;
+                return;
+            }
+            if (event.type == sfEvtClosed)
+                sfRenderWindow_close(window);
+        }
+    }
+}

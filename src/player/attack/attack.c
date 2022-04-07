@@ -5,6 +5,8 @@
 ** attack
 */
 
+#include <stdlib.h>
+#include <math.h>
 #include "rpg.h"
 
 sfBool is_attack_pressed(input_t *inputs)
@@ -30,4 +32,27 @@ void player_attack(game_t *game, player_t *player, sfClock *clock)
         player->last_attack = get_time_sec(clock);
         player->last_action = get_time_sec(clock);
     }
+}
+
+void create_attacks(player_t *player)
+{
+    int range = sqrtf(powf(player->hitbox.width / 2, 2) +
+                        powf(player->hitbox.height / 2, 2));
+
+    player->att_range =
+        (circle_t){player->obj->pos.x + player->hitbox.width / 2,
+                player->obj->pos.y + (player->hitbox.height / 2) - 5, range};
+    player->attack1 = create_slash(player);
+    player->attack2 = create_slash(player);
+    player->attack3 = create_pierce_attack(player);
+}
+
+void free_attack(attack_t *attack)
+{
+    free(attack->hitbox);
+    for (int i = 0; attack->show[i] != NULL; i++)
+        sfCircleShape_destroy(attack->show[i]);
+    free(attack->show);
+    free(attack->enemy_att);
+    free(attack);
 }

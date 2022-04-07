@@ -11,13 +11,13 @@
 void apply_move(player_t *player, sfVector2f dir, float speed,float dtime)
 {
     if (dir.x != 0 && dir.y != 0) {
-        player->vel.x +=
+        player->obj->vel.x +=
             (sqrtf(powf(speed, 2) * 2) / 2 * dir.x) * dtime;
-        player->vel.y +=
+        player->obj->vel.y +=
             (sqrtf(powf(speed, 2) * 2) / 2 * dir.y) * dtime;
     } else {
-        player->vel.x += (speed * dir.x) * dtime;
-        player->vel.y += (speed * dir.y) * dtime;
+        player->obj->vel.x += (speed * dir.x) * dtime;
+        player->obj->vel.y += (speed * dir.y) * dtime;
     }
 }
 
@@ -39,30 +39,35 @@ void get_inputs_move
     }
 }
 
+void apply_y_friction(player_t *player, float friction)
+{
+    if (player->obj->vel.y > 0) {
+        if (0 <= player->obj->vel.y - (player->obj->vel.y * friction))
+            player->obj->vel.y -= player->obj->vel.y * friction;
+        else
+            player->obj->vel.y = 0;
+    } else if (player->obj->vel.y < 0) {
+        if (0 >= player->obj->vel.y - (player->obj->vel.y * friction))
+            player->obj->vel.y -= player->obj->vel.y * friction;
+        else
+            player->obj->vel.y = 0;
+    }
+}
+
 void apply_friction(player_t *player, float friction)
 {
-    if (player->vel.x > 0) {
-        if (0 <= player->vel.x - (player->vel.x * friction))
-            player->vel.x -= player->vel.x * friction;
+    if (player->obj->vel.x > 0) {
+        if (0 <= player->obj->vel.x - (player->obj->vel.x * friction))
+            player->obj->vel.x -= player->obj->vel.x * friction;
         else
-            player->vel.x = 0;
-    } else if (player->vel.x < 0) {
-        if (0 >= player->vel.x - (player->vel.x * friction))
-            player->vel.x -= player->vel.x * friction;
+            player->obj->vel.x = 0;
+    } else if (player->obj->vel.x < 0) {
+        if (0 >= player->obj->vel.x - (player->obj->vel.x * friction))
+            player->obj->vel.x -= player->obj->vel.x * friction;
         else
-            player->vel.x = 0;
+            player->obj->vel.x = 0;
     }
-    if (player->vel.y > 0) {
-        if (0 <= player->vel.y - (player->vel.y * friction))
-            player->vel.y -= player->vel.y * friction;
-        else
-            player->vel.y = 0;
-    } else if (player->vel.y < 0) {
-        if (0 >= player->vel.y - (player->vel.y * friction))
-            player->vel.y -= player->vel.y * friction;
-        else
-            player->vel.y = 0;
-    }
+    apply_y_friction(player, friction);
 }
 
 void move_player(player_t *player, input_t *inputs, game_t *game, float dtime)
@@ -76,7 +81,7 @@ void move_player(player_t *player, input_t *inputs, game_t *game, float dtime)
         if (player->dodge.is_dodge == sfTrue)
             return;
         else
-            player->vel = (sfVector2f){0, 0};
+            player->obj->vel = (sfVector2f){0, 0};
     }
     get_inputs_move(player, inputs, game->clock, &dir);
     apply_move(player, dir, player->speed, dtime);

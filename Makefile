@@ -31,11 +31,7 @@ SRC	=	src/main.c							\
 		src/map/map.c						\
 		src/map/utils.c						\
 		src/map/get_map.c					\
-		src/gameobject/gameobject.c			\
-		src/map/utils2.c					\
-		src/map/create_function.c			\
-		src/map/utils3.c					\
-		src/map/create_map_csv.c
+		src/gameobject/gameobject.c
 
 OBJ	=	$(SRC:.c=.o)
 

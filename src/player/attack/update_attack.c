@@ -9,16 +9,19 @@
 
 void update_first_attack(game_t *game, player_t *player, sfClock *clock)
 {
-    player->vel = (sfVector2f){0, 0};
-    if (player->attack1->state == startup && get_time_sec(clock) - player->attack1->last_time > 0.1) {
+    player->obj->vel = (sfVector2f){0, 0};
+    if (player->attack1->state == startup &&
+        get_time_sec(clock) - player->attack1->last_time > 0.1) {
         player->attack1->state = active_hitbox;
         player->attack1->last_time = get_time_sec(clock);
     }
-    if (player->attack1->state == active_hitbox && get_time_sec(clock) - player->attack1->last_time > 0.3) {
+    if (player->attack1->state == active_hitbox &&
+        get_time_sec(clock) - player->attack1->last_time > 0.3) {
         player->attack1->state = recovery;
         player->attack1->last_time = get_time_sec(clock);
     }
-    if (player->attack1->state == recovery && get_time_sec(clock) - player->attack1->last_time > 0.1) {
+    if (player->attack1->state == recovery &&
+        get_time_sec(clock) - player->attack1->last_time > 0.1) {
         player->attack1->state = finish;
         player->attack1->last_time = get_time_sec(clock);
     }
@@ -26,16 +29,19 @@ void update_first_attack(game_t *game, player_t *player, sfClock *clock)
 
 void update_second_attack(game_t *game, player_t *player, sfClock *clock)
 {
-    player->vel = (sfVector2f){0, 0};
-    if (player->attack2->state == startup && get_time_sec(clock) - player->attack2->last_time > 0.1) {
+    player->obj->vel = (sfVector2f){0, 0};
+    if (player->attack2->state == startup &&
+        get_time_sec(clock) - player->attack2->last_time > 0.1) {
         player->attack2->state = active_hitbox;
         player->attack2->last_time = get_time_sec(clock);
     }
-    if (player->attack2->state == active_hitbox && get_time_sec(clock) - player->attack2->last_time > 0.3) {
+    if (player->attack2->state == active_hitbox &&
+        get_time_sec(clock) - player->attack2->last_time > 0.3) {
         player->attack2->state = recovery;
         player->attack2->last_time = get_time_sec(clock);
     }
-    if (player->attack2->state == recovery && get_time_sec(clock) - player->attack2->last_time > 0.1) {
+    if (player->attack2->state == recovery &&
+        get_time_sec(clock) - player->attack2->last_time > 0.1) {
         player->attack2->state = finish;
         player->attack2->last_time = get_time_sec(clock);
     }
@@ -43,20 +49,23 @@ void update_second_attack(game_t *game, player_t *player, sfClock *clock)
 
 void update_third_attack(game_t *game, player_t *player, sfClock *clock)
 {
-    player->vel = (sfVector2f){0, 0};
-
-    if (player->attack3->state == startup && get_time_sec(clock) - player->attack3->last_time > 0.1) {
+    player->obj->vel = (sfVector2f){0, 0};
+    if (player->attack3->state == startup &&
+        get_time_sec(clock) - player->attack3->last_time > 0.1) {
         player->attack3->state = active_hitbox;
         player->attack3->last_time = get_time_sec(clock);
     }
-    if (player->attack3->state == active_hitbox && get_time_sec(clock) - player->attack3->last_time < 0.05) {
+    if (player->attack3->state == active_hitbox &&
+        get_time_sec(clock) - player->attack3->last_time < 0.05) {
         apply_move(player, player->last_dir, 7, 1);
     }
-    if (player->attack3->state == active_hitbox && get_time_sec(clock) - player->attack3->last_time > 0.3) {
+    if (player->attack3->state == active_hitbox &&
+        get_time_sec(clock) - player->attack3->last_time > 0.3) {
         player->attack3->state = recovery;
         player->attack3->last_time = get_time_sec(clock);
     }
-    if (player->attack3->state == recovery && get_time_sec(clock) - player->attack3->last_time > 0.1) {
+    if (player->attack3->state == recovery &&
+        get_time_sec(clock) - player->attack3->last_time > 0.1) {
         player->attack3->state = finish;
         player->attack3->last_time = get_time_sec(clock);
     }
