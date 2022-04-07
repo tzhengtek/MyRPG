@@ -33,6 +33,7 @@ void free_game(game_t *game)
     free(game->bouttons.setingsbouton[0]);
     free(game->bouttons.setingsbouton);
     free(game->bouttons.startbouton);
+    free_player(game->player);
     free(game);
 }
 
@@ -52,6 +53,7 @@ void game_loop(sfRenderWindow *window, sfEvent event)
 {
     game_t *game = create_game();
 
+    change_input(window, game, &game->inputs[4]);
     while (sfRenderWindow_isOpen(window)) {
         game_event(window, event, game);
         if (game->game_status == START)

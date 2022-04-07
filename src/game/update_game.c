@@ -40,7 +40,8 @@ void update_game(game_t *game)
     }
     my_printf("\n");
     update_player(game);
-    sfRectangleShape_setPosition(game->player->rect, game->player->pos);
-    printf("%f, %f\n", game->player->pos.x, game->player->pos.y);
+    sfRectangleShape_setPosition
+        (game->player->obj->rect, game->player->obj->pos);
+    printf("%f, %f\n", game->player->obj->pos.x, game->player->obj->pos.y);
     printf("%f\n", game->player->stamina);
 }

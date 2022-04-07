@@ -96,10 +96,8 @@ struct attack_s {
 };
 
 struct player_s {
-    sfVector2f pos;
-    sfRectangleShape *rect;
+    gameobject_t *obj;
     sfIntRect hitbox;
-    sfVector2f vel;
     sfVector2f last_dir;
     dodge_t dodge;
     float speed;
@@ -203,11 +201,14 @@ void move_player(player_t *player, input_t *inputs, game_t *game, float dtime);
 void update_player(game_t *game);
 void apply_move(player_t *player, sfVector2f dir, float speed, float dtime);
 void apply_friction(player_t *player, float friction);
+void free_player(player_t *player);
 // DODGE
-void setup_dodge(player_t *player, input_t *inputs, sfClock *clock, float dtime);
+void setup_dodge
+(player_t *player, input_t *inputs, sfClock *clock, float dtime);
 void do_dodge(player_t *player, input_t *inputs, sfClock *clock, float dtime);
 // ATTACK
 void create_attacks(player_t *player);
+void free_attack(attack_t *attack);
 void update_pos_slash(player_t *player, attack_t *slash);
 void update_pos_pierce(player_t *player, attack_t *pierce);
 void update_attack(game_t *game, player_t *player, sfClock *clock);
@@ -216,11 +217,20 @@ void reset_attacks(player_t *player);
 void is_reset_attacks(player_t *player, sfClock *clock);
 void startup_attack(game_t *game, player_t *player, sfClock *clock);
 void player_attack(game_t *game, player_t *player, sfClock *clock);
+attack_t *create_slash(player_t *player);
+attack_t *create_pierce_attack(player_t *player);
 
 // BAR
-bar_t *create_bar(sfVector2f pos, sfVector2f size, sfColor over, sfColor under);
+bar_t *create_bar
+(sfVector2f pos, sfVector2f size, sfColor over, sfColor under);
 void apply_bar(bar_t *bar, sfRenderWindow *window);
 void update_bar(bar_t *bar, float current, float max);
 void free_bar(bar_t *bar);
+
+// GAMEOBJECT
+gameobject_t *create_gameobject(void);
+void free_gameobject(gameobject_t *obj);
+
+void change_input(sfRenderWindow *window, game_t *game, input_t *input);
 
 #endif /* !RPG_H_ */

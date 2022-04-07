@@ -6,6 +6,7 @@
 */
 
 #include "rpg.h"
+#include <stdlib.h>
 
 gameobject_t *create_gameobject(void)
 {

@@ -5,91 +5,63 @@
 ** map
 */
 
-#include "map.h"
+#include <stdlib.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <stdio.h>
 #include "my.h"
+#include "map.h"
 
-char **my_create_array(int x, int y)
+void window_event(sfRenderWindow *window, sfEvent *event)
 {
-    char **array = malloc(sizeof(char *) * (x + 1));
-
-    array[x] = NULL;
-    for (int i = 0; i < x; i++) {
-        array[i] = malloc(sizeof(char) * (y + 1));
-        array[i][y] = '\0';
+    while (sfRenderWindow_pollEvent(window, event)) {
+        if (event->key.code == sfKeyEscape)
+            sfRenderWindow_close(window);
     }
-    return array;
 }
 
-char **my_arrdup(char **src)
+void loop(sfRenderWindow *window, sfEvent *event, tile_t **obj)
 {
-    int j = 0;
-    char **dest = malloc(sizeof(char *) * (nb_line(src) + 1));
+    float x = 0;
+    float y = 0;
 
-    if (dest == NULL)
-        return NULL;
-    dest[nb_line(src)] = NULL;
-    for (int i = 0; src[i] != NULL; i++) {
-        dest[i] = malloc(sizeof(char) * (my_strlen(src[i]) + 1));
+    window_event(window, event);
+    for (int i = 0; obj[i] != NULL; i++) {
+        x = obj[i]->obj->pos.x * SIZE;
+        y = obj[i]->obj->pos.y * SIZE;
+        sfRectangleShape_setPosition(obj[i]->obj->rect, (sfVector2f){y, x});
+        sfRenderWindow_drawRectangleShape(window, obj[i]->obj->rect, NULL);
     }
-    for (int i = 0; src[i] != NULL; i++) {
-        for (j = 0; src[i][j] != '\0'; j++)
-            dest[i][j] = src[i][j];
-        dest[i][j] = '\0';
-    }
-    return dest;
+    sfRenderWindow_display(window);
+    sfRenderWindow_clear(window, sfBlack);
 }
 
-char ***return_big_map(char **array)
+void create_video_better_than_mathieu(tile_t **obj)
 {
-    char **line = str_to_array(array[0], ',', '\0');
-    int size = nb_line(array);
-    char ***split = malloc(sizeof(char **) * (size + 1));
-    int j = 0;
+    unsigned int width = WIDTH;
+    unsigned int height = HEIGHT;
+    sfVideoMode mode = {width, height, 32};
+    sfEvent event;
+    sfRenderWindow *window =
+    sfRenderWindow_create(mode, NAME, sfResize | sfClose, NULL);
+    sfRenderWindow_setFramerateLimit(window, FPS);
 
-    split[size] = NULL;
-    for (int i = 1; array[i] != NULL; i++) {
-        split[j] = my_arrdup(line);
-        free_array(line);
-        line = str_to_array(array[i], ',', '\0');
-        j++;
-    }
-    split[j] = my_arrdup(line);
-    free_array(line);
-    return split;
-}
-
-int **create_map_int(char ***split)
-{
-    int tmp = 0;
-    int j = 0;
-    int **map = NULL;
-
-    for (; split[tmp] != NULL; tmp++);
-    map = malloc(sizeof(int *) * (tmp + 1));
-    map[tmp] = NULL;
-    for (int i = 0; i < tmp; i++) {
-        for (j = 0; split[i][j] != NULL; j++);
-        map[i] = malloc(sizeof(int) * (j + 1));
-        map[i][j] = -2;
-    }
-    for (int i = 0; split[i] != NULL; i++) {
-        for (int j = 0; split[i][j] != NULL; j++)
-            map[i][j] = my_getnbr(split[i][j]);
-    }
-    return map;
+    while (sfRenderWindow_isOpen(window))
+        loop(window, &event, obj);
+    sfRenderWindow_destroy(window);
 }
 
 void get_csv(char *filepath)
 {
-    char *map_str = get_map(filepath);
-    char **array = str_to_array(map_str, '\n', '\0');
-    char ***split = return_big_map(array);
-    int **map = create_map_int(split);
+    map_t map = create_map();
+    tile_t **obj = NULL;
+    sfTexture *sp = sfTexture_createFromFile("maps/1_terrain.png", NULL);
 
-    for (int i = 0; map[i] != NULL; i++) {
-        for (int j = 0; map[i][j] != -2; j++)
-            printf("%d ", map[i][j]);
-        printf("\n");
-    }
-    free_all(split, array, map_str, map);
+    map.map_str = get_map(filepath);
+    map.array = str_to_array(map.map_str, "\n");
+    map.split = return_big_map(map.array);
+    map.map = create_map_int(map.split);
+    obj = create_all_object(&map, sp);
+    create_video_better_than_mathieu(obj);
+    free_all(map, obj, sp);
 }
