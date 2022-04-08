@@ -36,20 +36,36 @@ input_t *create_inputs(void)
     return inputs;
 }
 
-void change_input(sfRenderWindow *window, game_t *game, input_t *input)
+int get_next_inputs(sfRenderWindow *window, game_t *game, input_t *input)
 {
     sfEvent event;
+    while (sfRenderWindow_pollEvent(window, &event)) {
+        if (event.type == sfEvtKeyPressed) {
+            input->key = event.key.code;
+            return 1;
+        }
+        if (event.type == sfEvtClosed)
+            sfRenderWindow_close(window);
+    }
+    return 0;
+}
+
+void change_input(sfRenderWindow *window, game_t *game, input_t *input)
+{
     float t = get_time_sec(game->clock);
-    int wait = 7;
+    int wait = 5;
 
     while (get_time_sec(game->clock) - t < wait) {
-        while (sfRenderWindow_pollEvent(window, &event)) {
-            if (event.type == sfEvtKeyPressed) {
-                input->key = event.key.code;
-                return;
-            }
-            if (event.type == sfEvtClosed)
-                sfRenderWindow_close(window);
-        }
+        if (get_next_inputs(window, game, input) == 1)
+            return;
     }
+}
+
+int get_action_id(input_t *inputs, action_t act)
+{
+    for (int i = 0; inputs[i].action != null; i++) {
+        if (inputs[i].action == act)
+            return i;
+    }
+    return -1;
 }
