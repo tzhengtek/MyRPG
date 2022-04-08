@@ -9,6 +9,14 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+void init_button_values(button_t *boutton)
+{
+    sfRectangleShape_setFillColor(boutton->rect, sfRed);
+    sfRectangleShape_setPosition(boutton->rect, boutton->pos);
+    sfRectangleShape_setSize(boutton->rect, (sfVector2f){40, 40});
+    //sfRectangleShape_setTextureRect(boutton->rect, boutton->button);
+}
+
 button_t *creat_button(sfRectangleShape *rect, sfIntRect btrect,
  sfVector2f pos)//, sfTexture *Texture)
 {
@@ -25,11 +33,8 @@ button_t *creat_button(sfRectangleShape *rect, sfIntRect btrect,
     // boutton->sound.soundbuf = sfSoundBuffer_createFromFile("");
     // boutton->sound.sound = sfSound_create();
     // sfSound_setBuffer(boutton->sound.sound, boutton->sound.soundbuf);
-    //sfRectangleShape_setTexture(rect, Texture, 0);
-    sfRectangleShape_setFillColor(boutton->rect, sfRed);
-    sfRectangleShape_setPosition(boutton->rect, boutton->pos);
-    sfRectangleShape_setSize(boutton->rect, (sfVector2f){40, 40});
-    //sfRectangleShape_setTextureRect(boutton->rect, boutton->button);
+    // sfRectangleShape_setTexture(rect, Texture, 0);
+    init_button_values(boutton);
     sfRectangleShape_setOrigin(boutton->rect, (sfVector2f){btrect.width / 2,
     btrect.height / 2});
     return boutton;

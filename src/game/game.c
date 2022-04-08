@@ -18,6 +18,8 @@ game_t *create_game(void)
     game->last_time = 0;
     game->inputs = create_inputs();
     game->player = create_player();
+    game->soundvolume = 50.0;
+    game->music_volume = 50.0;
     game->game_status = START;
     addbouton(game);
     return game;

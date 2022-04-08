@@ -17,5 +17,6 @@ void option(sfRenderWindow *window, game_t *game, sfEvent event)
     for (int i = 0; game->bouttons.setingsbouton[i] != NULL; i++)
         game->bouttons.setingsbouton[i]->action(game->bouttons.setingsbouton[i],
         window, event, game);
+    printf("%.2f\n", game->music_volume);
     sfRenderWindow_display(window);
 }

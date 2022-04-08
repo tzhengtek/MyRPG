@@ -28,7 +28,7 @@ sfEvent event, game_t *game)
     sfRectangleShape_setPosition(boutton->rect, boutton->pos);
 }
 
-void slider(button_t *boutton, sfRenderWindow *window,
+void slider_music_volume(button_t *boutton, sfRenderWindow *window,
 sfEvent event, game_t *game)
 {
     sfVector2f mouse_pos = mouse_position(window);
@@ -37,11 +37,17 @@ sfEvent event, game_t *game)
         if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue)
             boutton->is_on = sfTrue;
     if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue
-    && boutton->is_on == sfTrue)
+    && boutton->is_on == sfTrue) {
         boutton->pos.x = mouse_pos.x;
+    }
+    if (boutton->pos.x < 150)
+        boutton->pos.x = 150;
+    if (boutton->pos.x > 350)
+        boutton->pos.x = 350;
     if (sfMouse_isButtonPressed(sfMouseLeft) == sfFalse &&
     boutton->is_on == sfTrue)
         boutton->is_on = sfFalse;
+    game->music_volume = ((boutton->pos.x - 150) * 100 / (350 - 150));
     sfRectangleShape_setPosition(boutton->rect, boutton->pos);
 }
 
@@ -72,8 +78,8 @@ button_t **initsettingsboutton(void)
     (sfIntRect){0, 0, 30, 30}, (sfVector2f){250, 300});
     settings[0]->action = follow_mouse;
     settings[1] = creat_button(sfRectangleShape_create(),
-    (sfIntRect){0, 0, 30, 30}, (sfVector2f){400, 50});
-    settings[1]->action = slider;
+    (sfIntRect){0, 0, 30, 30}, (sfVector2f){250, 50});
+    settings[1]->action = slider_music_volume;
     settings[2] = creat_button(sfRectangleShape_create(),
     (sfIntRect){0, 0, 30, 30}, (sfVector2f){900, 100});
     initsettingsboutton_player_input(settings);

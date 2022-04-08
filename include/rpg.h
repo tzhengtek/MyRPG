@@ -125,6 +125,10 @@ typedef struct sound_s {
     sfSoundBuffer *soundbuf;
 } sound_t;
 
+typedef struct my_music_s {
+    sfMusic *music;
+} my_music_t;
+
 typedef struct button_s {
     sfRectangleShape *rect;
     sfVector2f pos;
@@ -155,6 +159,8 @@ struct game_s {
     input_t *inputs;
     player_t *player;
     allbutton_t bouttons;
+    float soundvolume;
+    float music_volume;
     int game_status;
 };
 
