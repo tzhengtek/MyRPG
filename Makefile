@@ -12,6 +12,8 @@ SRC	=	src/main.c							\
 		src/sf_tools.c						\
 		src/pause/menu_pause.c				\
 		src/option/option_menu.c 			\
+		src/option/input_action.c			\
+		src/option/input_change.c			\
 		src/bouttons/create_buttons.c		\
 		src/bouttons/menu_bouttons.c		\
 		src/bouttons/option_bouttons.c		\
@@ -21,6 +23,7 @@ SRC	=	src/main.c							\
 		src/game/game_event.c				\
 		src/game/update_game.c				\
 		src/game/apply_game.c				\
+		src/game/free_game.c				\
 		src/player/player.c					\
 		src/player/move.c					\
 		src/player/update_player.c			\

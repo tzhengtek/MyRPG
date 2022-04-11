@@ -23,20 +23,6 @@ game_t *create_game(void)
     return game;
 }
 
-void free_game(game_t *game)
-{
-    sfClock_destroy(game->clock);
-    free(game->inputs);
-    free(game->bouttons.startbouton[0]);
-    free(game->bouttons.startbouton[1]);
-    free(game->bouttons.startbouton[2]);
-    free(game->bouttons.setingsbouton[0]);
-    free(game->bouttons.setingsbouton);
-    free(game->bouttons.startbouton);
-    free_player(game->player);
-    free(game);
-}
-
 void the_game(sfRenderWindow *window, sfEvent event, game_t *game)
 {
     if (get_time_sec(game->clock) - game->last_time > 1 / FPS) {
@@ -53,7 +39,6 @@ void game_loop(sfRenderWindow *window, sfEvent event)
 {
     game_t *game = create_game();
 
-    change_input(window, game, &game->inputs[4]);
     while (sfRenderWindow_isOpen(window)) {
         game_event(window, event, game);
         if (game->game_status == START)

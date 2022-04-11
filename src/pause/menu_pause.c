@@ -17,27 +17,26 @@ void go_pause(game_t *game)
         && game->inputs[j].pressed == sfTrue) {
             i = 1;
             id = j;
-            printf("hereezrtcub\n");
         }
     }
-    if (game->game_status == GAME && i == 1 && game->inputs[id].is_done == sfFalse) {printf("hereferito\n");
+    if (game->game_status == GAME && i == 1 && game->inputs[id].is_done == sfFalse) {
         game->game_status = PAUSE;
         game->inputs[id].is_done = sfTrue;
-        return;}
-    if (game->game_status == PAUSE && i == 1 && game->inputs[id].is_done == sfFalse) {printf("herebrother\n");
+        return;
+    }
+    if (game->game_status == PAUSE && i == 1 && game->inputs[id].is_done == sfFalse) {
         game->game_status = GAME;
         game->inputs[id].is_done = sfTrue;
-        }
+    }
 }
 
 void pause_menu(sfRenderWindow *window, game_t *game, sfEvent event)
 {
-    printf("here\n");
     sfRenderWindow_clear(window, sfBlack);
-    for (int i = 0; i <= 2; i++)
+    for (int i = 0; game->bouttons.pausebouton[i] != NULL; i++)
         sfRenderWindow_drawRectangleShape(window,
         game->bouttons.pausebouton[i]->rect, NULL);
-    for (int i = 0; i <= 2; i++)
+    for (int i = 0; game->bouttons.pausebouton[i] != NULL; i++)
         game->bouttons.pausebouton[i]->action(game->bouttons.pausebouton[i],
         window, event, game);
     go_pause(game);

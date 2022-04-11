@@ -149,7 +149,6 @@ typedef struct allbutton_s {
     button_t **startbouton;
 } allbutton_t;
 
-
 struct game_s {
     sfClock *clock;
     float last_time;
@@ -167,6 +166,20 @@ sfVector2f pos);
 void quite_game(button_t *boutton, sfRenderWindow *window,
 sfEvent event, game_t *game);
 void option_game(button_t *boutton, sfRenderWindow *window,
+sfEvent event, game_t *game);
+void back_menu(button_t *boutton, sfRenderWindow *window,
+sfEvent event, game_t *game);
+void change_up_input(button_t *boutton, sfRenderWindow *window,
+sfEvent event, game_t *game);
+void change_down_input(button_t *boutton, sfRenderWindow *window,
+sfEvent event, game_t *game);
+void change_left_input(button_t *boutton, sfRenderWindow *window,
+sfEvent event, game_t *game);
+void change_rigth_input(button_t *boutton, sfRenderWindow *window,
+sfEvent event, game_t *game);
+void change_attak_input(button_t *boutton, sfRenderWindow *window,
+sfEvent event, game_t *game);
+void change_dash_input(button_t *boutton, sfRenderWindow *window,
 sfEvent event, game_t *game);
 void go_pause(game_t *game);
 button_t **initpauseboutton(void);
@@ -191,9 +204,12 @@ void game_loop(sfRenderWindow *window, sfEvent event);
 void game_event(sfRenderWindow *window, sfEvent event, game_t *game);
 void update_game(game_t *game);
 void apply_game(sfRenderWindow *window, game_t *game);
+void free_game(game_t *game);
 
 // INPUTS
 input_t *create_inputs(void);
+void change_input(sfRenderWindow *window, game_t *game, input_t *input);
+int get_action_id(input_t *inputs, action_t act);
 
 // PLAYER
 player_t *create_player(void);

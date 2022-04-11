@@ -10,10 +10,10 @@
 void main_menu(sfRenderWindow *window, game_t *game, sfEvent event)
 {
     sfRenderWindow_clear(window, sfBlack);
-    for (int i = 0; i <= MENUBT; i++)
+    for (int i = 0; game->bouttons.startbouton[i] != NULL; i++)
         sfRenderWindow_drawRectangleShape(window,
         game->bouttons.startbouton[i]->rect, NULL);
-    for (int i = 0; i <= MENUBT; i++)
+    for (int i = 0; game->bouttons.startbouton[i] != NULL; i++)
         game->bouttons.startbouton[i]->action(game->bouttons.startbouton[i],
         window, event, game);
     sfRenderWindow_display(window);

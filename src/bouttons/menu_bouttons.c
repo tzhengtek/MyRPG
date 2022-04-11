@@ -52,7 +52,7 @@ sfEvent event, game_t *game)
 
 button_t **initstartboutton(void)
 {
-    button_t **menu = malloc(sizeof(button_t*) * 3);
+    button_t **menu = malloc(sizeof(button_t*) * 4);
     menu[0] = creat_button(sfRectangleShape_create(),
     (sfIntRect){0, 0, 30, 30}, (sfVector2f){250, 300});
     menu[0]->action = quite_game;
@@ -62,5 +62,6 @@ button_t **initstartboutton(void)
     menu[2] = creat_button(sfRectangleShape_create(),
     (sfIntRect){0, 0, 30, 30}, (sfVector2f){750, 300});
     menu[2]->action = option_game;
+    menu[3] = NULL;
     return menu;
 }

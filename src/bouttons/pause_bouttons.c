@@ -28,7 +28,7 @@ sfEvent event, game_t *game)
 
 button_t **initpauseboutton(void)
 {
-    button_t **pause = malloc(sizeof(button_t*) * 3);
+    button_t **pause = malloc(sizeof(button_t*) * 4);
     pause[0] = creat_button(sfRectangleShape_create(),
     (sfIntRect){0, 0, 30, 30}, (sfVector2f){250, 300});
     pause[0]->action = quite_game;
@@ -38,5 +38,6 @@ button_t **initpauseboutton(void)
     pause[2] = creat_button(sfRectangleShape_create(),
     (sfIntRect){0, 0, 30, 30}, (sfVector2f){520, 200});
     pause[2]->action = back_menu;
+    pause[3] = NULL;
     return pause;
 }
