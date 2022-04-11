@@ -13,6 +13,11 @@
     #define SIZE 32
     #define LIMIT_SP 15
 
+typedef struct vector_s {
+    int x;
+    int y;
+} vector_t;
+
 typedef struct map_s {
     int **map;
     char *map_str;
@@ -47,5 +52,7 @@ sfVector2f create_vec(float size1, float size2);
 sfIntRect create_rect(int top, int left, int width, int height);
 int count_nb_object(int **map);
 int count_obj(int *map, int count);
+
+int start_map(void);
 
 #endif

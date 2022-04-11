@@ -8,6 +8,7 @@
 #include "my.h"
 #include "rpg.h"
 #include <stdlib.h>
+#include "map.h"
 
 int main(int ac, char **av, char **env)
 {
@@ -17,7 +18,8 @@ int main(int ac, char **av, char **env)
         my_printf("can't run csfml without env\n");
         return 84;
     }
+    start_map();
     // get_csv(av[1]);
-    create_window();
+    // create_window();
     return 0;
 }

@@ -7,7 +7,7 @@
 
 #include "rpg.h"
 
-void check_input(input_t *inputs, sfEvent event)
+void echeck_input(input_t *inputs, sfEvent event)
 {
     for (int i = 0; inputs[i].action != null; i++) {
         if (event.type == sfEvtKeyPressed && event.key.code == inputs[i].key)

@@ -40,6 +40,27 @@ int size_maps(char *filepath)
     free(line);
     return count;
 }
+int size_maps(char *filepath)
+{
+    size_t size = 0;
+    char *line = NULL;
+    int fd = open(filepath, O_RDWR);
+    int len = 0;
+    int count = 0;
+    int height = 0;
+
+    if (fd == -1)
+        return -1;
+    len = getline(&line, &size, fd);
+    while (len != -1) {
+        count += my_strlen(line);
+        len = getline(&line, &size, fd);
+        height++;
+    }
+    fclose(file);
+    free(line);
+    return count;
+}
 
 char *get_map(char *filepath)
 {

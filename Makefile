@@ -39,7 +39,8 @@ SRC	=	src/main.c							\
 		src/map/utils2.c					\
 		src/map/create_function.c			\
 		src/map/utils3.c					\
-		src/map/create_map_csv.c
+		src/map/create_map_csv.c			\
+		src/map/generate_town.c
 
 OBJ	=	$(SRC:.c=.o)
 
