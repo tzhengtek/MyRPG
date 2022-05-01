@@ -8,17 +8,17 @@
 #include <stdlib.h>
 #include "map.h"
 
-map_t create_map(void)
+map_t *create_map(void)
 {
-    map_t map;
+    map_t *map = malloc(sizeof(map_t));
 
-    map.map = NULL;
-    map.split = NULL;
-    map.array = NULL;
-    map.map_str = NULL;
-    map.x = 0;
-    map.y = 0;
-    map.tmp = 0;
+    map->map = NULL;
+    map->split = NULL;
+    map->array = NULL;
+    map->map_str = NULL;
+    map->x = 0;
+    map->y = 0;
+    map->tmp = 0;
     return map;
 }
 
@@ -48,4 +48,3 @@ tile_t **create_all_object(map_t *map, sfTexture *sp)
     obj[map->tmp] = NULL;
     return obj;
 }
-

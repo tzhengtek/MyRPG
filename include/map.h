@@ -10,13 +10,26 @@
     #define MAP_H_
 
     #include "rpg.h"
-    #define SIZE 32
-    #define LIMIT_SP 15
+    #define SIZE 16
+    #define LIMIT_SP 31
+
+typedef enum direction_e {
+    dir_up,
+    dir_down,
+    dir_right,
+    dir_left,
+} direction_t;
 
 typedef struct vector_s {
     int x;
     int y;
 } vector_t;
+
+typedef struct building_s {
+    int ***building;
+    int nb;
+    vector_t *size;
+} building_t;
 
 typedef struct map_s {
     int **map;
@@ -33,26 +46,68 @@ typedef struct tile_s {
     int id;
 } tile_t;
 
+typedef struct linked_s {
+    int x;
+    int y;
+    struct linked_s *next;
+} linked_t;
+
 char **str_to_array(char *str, char *separator);
 void free_array(char **array);
-void get_csv(char *filepath);
-void free_all(map_t map, tile_t **obj, sfTexture *sp);
+map_t *get_csv(char *filepath);
+void free_all(map_t *map, tile_t **obj, sfTexture *sp);
 int open_file(char const *filepath);
 int size_maps(char *filepath);
 char *get_map(char *filepath);
 int nb_line(char **array);
 gameobject_t *create_gameobject(void);
 void free_gameobject(gameobject_t *obj);
-map_t create_map(void);
 char ***return_big_map(char **array);
 int **create_map_int(char ***split);
 void get_rect_from_spritesheet(tile_t **obj, map_t *map, sfTexture *sp);
 tile_t **create_all_object(map_t *map, sfTexture *sp);
-sfVector2f create_vec(float size1, float size2);
+sfVector2f create_vec(void);
 sfIntRect create_rect(int top, int left, int width, int height);
 int count_nb_object(int **map);
 int count_obj(int *map, int count);
 
-int start_map(void);
+void generate_town(void);
+map_t *create_map(void);
+int get_map_from_csv(char *filepath);
+void free_stock_map(map_t *map);
+int **my_arrdup_int(int **src, int limit);
+char **my_arrdup(char **src);
+building_t *create_building(char *type_building);
+int check_is_asset_file(char *file);
+
+char *my_strcat(char *dest, char *src);
+
+linked_t *create_data(int x, int y);
+linked_t *my_free_list_pos(linked_t *list, int pos);
+linked_t *add_at_pos(linked_t *list, int x, int y, int pos);
+void my_freelist(linked_t *list);
+void my_putlist(linked_t *list);
+int my_list_size(linked_t const *begin);
+
+void create_video_better_than_mathieu(tile_t ***obj);
+
+sfVector2i *get_center_town(int line, int cols);
+
+void free_building(building_t *building);
+void free_town(sfVector2i *center, int **town, building_t **stock);
+
+int **create_int_array(int x, int y, int content, int limit);
+void my_putarr_int(int **array, int limit);
+int check_is_asset_file(char *file);
+void put_array_in_array(int **dest, int **src, sfVector2i pos, int limit);
+int get_random_line(void);
+
+// int random_building(building_t **stock, int **town, int *select);
+int random_building(building_t **stock, int **town, sfVector2i **list);
+int *select_random_building(building_t **stock);
+void put_border_building(sfVector2i pos, sfVector2i size, int **town);
+
+int my_strlen_int(int *str, int limit);
+int nb_line_int(int **array);
 
 #endif

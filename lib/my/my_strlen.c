@@ -5,9 +5,9 @@
 ** returns the number of characetrs in a string
 */
 
-int my_strlen(char const *str);
+int my_strlen(char *str);
 
-int my_strlen(char const *str)
+int my_strlen(char *str)
 {
     int i;
 

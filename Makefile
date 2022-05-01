@@ -40,14 +40,24 @@ SRC	=	src/main.c							\
 		src/map/get_map.c					\
 		src/gameobject/gameobject.c			\
 		src/map/utils2.c					\
-		src/map/create_function.c			\
+		src/map/my_arrdup.c					\
 		src/map/utils3.c					\
-		src/map/create_map_csv.c			\
-		src/map/generate_town.c
+		src/map/create/create_function.c	\
+		src/map/create/create_map_csv.c		\
+		src/map/linked_list/list_lib.c		\
+		src/map/linked_list/my_putlist.c	\
+		src/map/town/create_town.c			\
+		src/map/town/create_building.c		\
+		src/map/town/free_town_utils.c		\
+		src/map/town/get_center_town.c		\
+		src/map/town/utils.c				\
+		src/map/town/place_building.c		\
 
 OBJ	=	$(SRC:.c=.o)
 
 CPPFLAGS = -I include
+
+CFLAGS = -Wall -Wextra
 
 LDFLAGS = -L lib
 

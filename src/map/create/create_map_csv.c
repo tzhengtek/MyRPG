@@ -21,25 +21,6 @@ char **my_create_array(int x, int y)
     return array;
 }
 
-char **my_arrdup(char **src)
-{
-    int j = 0;
-    char **dest = malloc(sizeof(char *) * (nb_line(src) + 1));
-
-    if (dest == NULL)
-        return NULL;
-    dest[nb_line(src)] = NULL;
-    for (int i = 0; src[i] != NULL; i++) {
-        dest[i] = malloc(sizeof(char) * (my_strlen(src[i]) + 1));
-    }
-    for (int i = 0; src[i] != NULL; i++) {
-        for (j = 0; src[i][j] != '\0'; j++)
-            dest[i][j] = src[i][j];
-        dest[i][j] = '\0';
-    }
-    return dest;
-}
-
 char ***return_big_map(char **array)
 {
     char **line = str_to_array(array[0], ",");
@@ -95,7 +76,7 @@ void get_rect_from_spritesheet(tile_t **obj, map_t *map, sfTexture *sp)
         }
     }
     x--;
-    sfRectangleShape_setSize(obj[map->tmp]->obj->rect, create_vec(SIZE, SIZE));
+    sfRectangleShape_setSize(obj[map->tmp]->obj->rect, create_vec());
     rectangle = create_rect(x * SIZE, y * SIZE, SIZE, SIZE);
     sfRectangleShape_setTexture(obj[map->tmp]->obj->rect, sp, sfTrue);
     sfRectangleShape_setTextureRect(obj[map->tmp]->obj->rect, rectangle);

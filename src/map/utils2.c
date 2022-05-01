@@ -15,16 +15,22 @@ void free_array(char **array)
     free(array);
 }
 
-void free_all(map_t map, tile_t **obj, sfTexture *sp)
+void free_stock_map(map_t *map)
 {
-    for (int i = 0; map.split[i] != NULL; i++)
-        free_array(map.split[i]);
-    free(map.split);
-    free_array(map.array);
-    free(map.map_str);
-    for (int i = 0; map.map[i] != NULL; i++)
-        free(map.map[i]);
-    free(map.map);
+    for (int i = 0; map->split[i] != NULL; i++)
+        free_array(map->split[i]);
+    free(map->split);
+    free_array(map->array);
+    free(map->map_str);
+    for (int i = 0; map->map[i] != NULL; i++)
+        free(map->map[i]);
+    free(map->map);
+    free(map);
+}
+
+void free_all(map_t *map, tile_t **obj, sfTexture *sp)
+{
+    free_stock_map(map);
     for (int i = 0; obj[i] != NULL; i++) {
         free_gameobject(obj[i]->obj);
         free(obj[i]);
@@ -44,7 +50,7 @@ sfIntRect create_rect(int top, int left, int width, int height)
     return rectangle;
 }
 
-sfVector2f create_vec(float size1, float size2)
+sfVector2f create_vec(void)
 {
     sfVector2f vector;
 
