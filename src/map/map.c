@@ -12,28 +12,24 @@
 #include "my.h"
 #include "map.h"
 
-void window_event(sfRenderWindow *window, sfEvent *event)
+static void draw_layer(tile_t **obj, sfRenderWindow *window)
 {
-    while (sfRenderWindow_pollEvent(window, event)) {
-        if (event->key.code == sfKeyEscape)
-            sfRenderWindow_close(window);
+    float x = 0;
+    float y = 0;
+
+    for (int j = 0; obj[j] != NULL; j++) {
+        x = obj[j]->obj->pos.x * SIZE;
+        y = obj[j]->obj->pos.y * SIZE;
+        sfRectangleShape_setPosition(obj[j]->obj->rect, (sfVector2f){y, x});
+        sfRenderWindow_drawRectangleShape(window, obj[j]->obj->rect, NULL);
     }
 }
 
 static void loop(sfRenderWindow *window, sfEvent *event, tile_t ***obj)
 {
-    float x = 0;
-    float y = 0;
-
     window_event(window, event);
-    for (int i = 0; obj[i] != NULL; i++) {
-        for (int j = 0; obj[i][j] != NULL; j++) {
-            x = obj[i][j]->obj->pos.x * SIZE;
-            y = obj[i][j]->obj->pos.y * SIZE;
-            sfRectangleShape_setPosition(obj[i][j]->obj->rect, (sfVector2f){y, x});
-            sfRenderWindow_drawRectangleShape(window, obj[i][j]->obj->rect, NULL);
-        }
-    }
+    for (int i = 0; obj[i] != NULL; i++)
+        draw_layer(obj[i], window);
     sfRenderWindow_display(window);
     sfRenderWindow_clear(window, sfBlack);
 }

@@ -77,6 +77,5 @@ unsigned int my_put_nbru(unsigned int nb);
 int my_printf_display_arg4(char *format, int n, va_list arg);
 int cond_arg(char *format, int n, va_list arg);
 void print_maj_c(char c);
-char *my_strcat(char *dest, char *src);
 
 #endif

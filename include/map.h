@@ -20,6 +20,12 @@ typedef enum direction_e {
     dir_left,
 } direction_t;
 
+typedef struct layer_s {
+    int **town;
+    int **bg;
+    sfTexture *sp;
+} layer_t;
+
 typedef struct vector_s {
     int x;
     int y;
@@ -94,7 +100,8 @@ void create_video_better_than_mathieu(tile_t ***obj);
 sfVector2i *get_center_town(int line, int cols);
 
 void free_building(building_t *building);
-void free_town(sfVector2i *center, int **town, building_t **stock);
+void free_town(sfVector2i *center, layer_t *layer, building_t **stock);
+void free_object(tile_t ***obj);
 
 int **create_int_array(int x, int y, int content, int limit);
 void my_putarr_int(int **array, int limit);
@@ -103,11 +110,40 @@ void put_array_in_array(int **dest, int **src, sfVector2i pos, int limit);
 int get_random_line(void);
 
 // int random_building(building_t **stock, int **town, int *select);
-int random_building(building_t **stock, int **town, sfVector2i **list);
-int *select_random_building(building_t **stock);
+int random_building(building_t **stock, layer_t *layer, sfVector2i **center);
 void put_border_building(sfVector2i pos, sfVector2i size, int **town);
 
 int my_strlen_int(int *str, int limit);
 int nb_line_int(int **array);
+
+void put_center_background
+(int *select, int **bg, sfVector2i *pos, building_t **stock);
+int **get_background(int **src, int limit, int id_sprite);
+void put_building_background
+(int **bg, int **building, sfVector2i pos, int limit);
+
+void put_border_building(sfVector2i pos, sfVector2i size, int **town);
+linked_t *get_all_building_possible(building_t **stock);
+
+void create_path_to_center
+(int **building, sfVector2i **center_pos, sfVector2i pos, int **bg);
+
+void put_border_building(sfVector2i pos, sfVector2i size, int **town);
+
+linked_t *check_random_pos_building
+(int **town, sfVector2i pos, sfVector2i size, linked_t *list);
+
+// create_utils.c
+layer_t *create_layer(int cols, int line);
+sfVector2i *create_vector(int x, int y);
+building_t **create_stock(void);
+tile_t **create_object_from_array(int **array, sfTexture *sp);
+tile_t ***create_object_layer(layer_t *layer);
+
+sfVector2i **get_center_building_path
+(building_t **stock, sfVector2i *center, int *select);
+
+sfVector2i **get_center_building
+(layer_t *layer, sfVector2i *center, building_t **stock);
 
 #endif

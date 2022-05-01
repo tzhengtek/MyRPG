@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        "my.h": "c",
+        "map.h": "c",
+        "rpg.h": "c"
+    }
+}

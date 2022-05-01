@@ -21,13 +21,29 @@ void free_building(building_t *building)
     free(building);
 }
 
-void free_town(sfVector2i *center, int **town, building_t **stock)
+void free_town(sfVector2i *center, layer_t *layer, building_t **stock)
 {
     free(center);
-    for (int i = 0; town[i] != NULL; i++)
-        free(town[i]);
-    free(town);
+    for (int i = 0; layer->town[i] != NULL; i++)
+        free(layer->town[i]);
+    free(layer->town);
+    for (int i = 0; layer->bg[i] != NULL; i++)
+        free(layer->bg[i]);
+    free(layer->bg);
     for (int i = 0; stock[i] != NULL; i++)
         free_building(stock[i]);
     free(stock);
+    free(layer);
+}
+
+void free_object(tile_t ***obj)
+{
+    for (int i = 0; obj[i] != NULL; i++) {
+        for (int j = 0; obj[i][j] != NULL; j++) {
+            free_gameobject(obj[i][j]->obj);
+            free(obj[i][j]);
+        }
+        free(obj[i]);
+    }
+    free(obj);
 }
