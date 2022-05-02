@@ -58,6 +58,9 @@ SRC	=	src/main.c									\
 		src/map/town/utils/create_utils.c			\
 		src/map/town/utils/lib_utils.c				\
 		src/map/town/building/center_building.c		\
+		src/map/town/building/create_building_path.c\
+		src/perlin_noise/perlin_noise.c				\
+		src/map/town/put_layer.c					\
 
 OBJ	=	$(SRC:.c=.o)
 

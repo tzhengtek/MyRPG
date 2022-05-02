@@ -10,8 +10,6 @@
     #define MAP_H_
 
     #include "rpg.h"
-    #define SIZE 16
-    #define LIMIT_SP 31
 
 typedef enum direction_e {
     dir_up,
@@ -21,6 +19,8 @@ typedef enum direction_e {
 } direction_t;
 
 typedef struct layer_s {
+    int **map_town;
+    int **map;
     int **town;
     int **bg;
     sfTexture *sp;
@@ -100,7 +100,8 @@ void create_video_better_than_mathieu(tile_t ***obj);
 sfVector2i *get_center_town(int line, int cols);
 
 void free_building(building_t *building);
-void free_town(sfVector2i *center, layer_t *layer, building_t **stock);
+void free_town
+(sfVector2i *center, layer_t *layer, building_t **stock, sfVector2i **list);
 void free_object(tile_t ***obj);
 
 int **create_int_array(int x, int y, int content, int limit);
@@ -145,5 +146,18 @@ sfVector2i **get_center_building_path
 
 sfVector2i **get_center_building
 (layer_t *layer, sfVector2i *center, building_t **stock);
+
+void create_path_to_center
+(int **building, sfVector2i **center_pos, sfVector2i pos, int **bg);
+
+int return_index_center(sfVector2i **center_pos, sfVector2i door_pos);
+
+void window_event(sfRenderWindow *window, sfEvent *event);
+
+int **perlinnoise(void);
+
+void free_layer(layer_t *layer);
+
+void put_different_layer(layer_t *layer, int line, int cols);
 
 #endif

@@ -13,6 +13,8 @@ tile_t ***create_object_layer(layer_t *layer)
 {
     tile_t ***obj = malloc(sizeof(tile_t **) * 3);
 
+    // obj[0] = create_object_from_array(layer->map, layer->sp);
+    // obj[1] = create_object_from_array(layer->map_town, layer->sp);
     obj[0] = create_object_from_array(layer->bg, layer->sp);
     obj[1] = create_object_from_array(layer->town, layer->sp);
     obj[2] = NULL;
@@ -21,10 +23,12 @@ tile_t ***create_object_layer(layer_t *layer)
 
 layer_t *create_layer(int cols, int line)
 {
-    layer_t *layer = malloc(sizeof(layer_t) * 2);
+    layer_t *layer = malloc(sizeof(layer_t));
 
+    layer->map = perlinnoise();
+    layer->map_town = NULL;
     layer->town = create_int_array(cols, line, -1, -2);
-    layer->bg = get_background(layer->town, -2, GRASS);
+    layer->bg = get_background(layer->town, -2, -1);
     layer->sp = sfTexture_createFromFile("maps/road.png", NULL);
     return layer;
 }

@@ -54,14 +54,3 @@ void put_array_in_array(int **dest, int **src, sfVector2i pos, int limit)
             dest[i + pos.y][j + pos.x] = src[i][j];
     }
 }
-
-int get_random_line(void)
-{
-    char *value = malloc(sizeof(char));
-    int random = 0;
-
-    srand((intptr_t)&value);
-    random = rand() % (50 - 20 + 1) + 20;
-    free(value);
-    return random;
-}

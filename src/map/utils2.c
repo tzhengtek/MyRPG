@@ -6,6 +6,7 @@
 */
 
 #include <stdlib.h>
+#include "macro_layer.h"
 #include "map.h"
 
 void free_array(char **array)

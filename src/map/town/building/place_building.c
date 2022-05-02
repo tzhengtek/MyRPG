@@ -24,7 +24,6 @@ static void put_building
     pos = (sfVector2i) {tmp->x, tmp->y};
     put_array_in_array(layer->town, building, pos, -2);
     create_path_to_center(building, center_pos, pos, layer->bg);
-    put_building_background(layer->bg, building, pos, -2);
 }
 
 static int *select_random_building(building_t **stock)

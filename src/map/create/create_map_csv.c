@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include "map.h"
 #include "my.h"
+#include "macro_layer.h"
 
 char **my_create_array(int x, int y)
 {
@@ -77,7 +78,7 @@ void get_rect_from_spritesheet(tile_t **obj, map_t *map, sfTexture *sp)
     }
     x--;
     sfRectangleShape_setSize(obj[map->tmp]->obj->rect, create_vec());
-    rectangle = create_rect(x * SIZE, y * SIZE, SIZE, SIZE);
+    rectangle = create_rect(x * SIZE_SP, y * SIZE_SP, SIZE_SP, SIZE_SP);
     sfRectangleShape_setTexture(obj[map->tmp]->obj->rect, sp, sfTrue);
     sfRectangleShape_setTextureRect(obj[map->tmp]->obj->rect, rectangle);
 }

@@ -10,6 +10,7 @@
 #include <unistd.h>
 #include <stdio.h>
 #include "my.h"
+#include "macro_layer.h"
 #include "map.h"
 
 static void draw_layer(tile_t **obj, sfRenderWindow *window)
@@ -72,7 +73,7 @@ int get_map_from_csv(char *filepath)
     sfTexture *sp = sfTexture_createFromFile("maps/1_terrain.png", NULL);
     map_t *map = get_csv(filepath);
 
-    if (map == NULL) {
+    if (map == NULL || obj == NULL) {
         sfTexture_destroy(sp);
         return 84;
     }

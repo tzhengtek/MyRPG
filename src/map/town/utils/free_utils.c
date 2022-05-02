@@ -21,19 +21,32 @@ void free_building(building_t *building)
     free(building);
 }
 
-void free_town(sfVector2i *center, layer_t *layer, building_t **stock)
+void free_array_int(int **map)
+{
+    for (int i = 0; map[i] != NULL; i++)
+        free(map[i]);
+    free(map);
+}
+
+void free_layer(layer_t *layer)
+{
+    free_array_int(layer->town);
+    free_array_int(layer->bg);
+    free_array_int(layer->map_town);
+    free_array_int(layer->map);
+}
+
+void free_town
+(sfVector2i *center, layer_t *layer, building_t **stock, sfVector2i **list)
 {
     free(center);
-    for (int i = 0; layer->town[i] != NULL; i++)
-        free(layer->town[i]);
-    free(layer->town);
-    for (int i = 0; layer->bg[i] != NULL; i++)
-        free(layer->bg[i]);
-    free(layer->bg);
     for (int i = 0; stock[i] != NULL; i++)
         free_building(stock[i]);
     free(stock);
     free(layer);
+    for (int i = 0; list[i] != NULL; i++)
+        free(list[i]);
+    free(list);
 }
 
 void free_object(tile_t ***obj)
