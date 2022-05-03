@@ -1,0 +1,53 @@
+/*
+** EPITECH PROJECT, 2022
+** map_perlin_noise.c
+** File description:
+** mapperlin_noise
+*/
+
+#include <stdlib.h>
+#include "macro_layer.h"
+#include "map.h"
+#include "perlinoise.h"
+
+static void condition_create_random_map
+(float **result, int i, int j, int **map)
+{
+    if (result[i][j] > 0.3 && result[i][j] < 0.7)
+        map[i][j] = GRASS;
+    else
+        map[i][j] = DIRT;
+}
+
+static void create_random_map(float **result, int **map)
+{
+    for (int i = 0; result[i] != NULL; i++) {
+        for (int j = 0; result[i][j] != END_INT; j++)
+            condition_create_random_map(result, i, j, map);
+    }
+    free_array_float(result);
+}
+
+int **get_map_perlin_noise(void)
+{
+    int *permutation = create_permutation_table(256);
+    float **result = create_array_float(SIZE_MAP_X, SIZE_MAP_Y, END_INT);
+    int **map = create_int_array(SIZE_MAP_X, SIZE_MAP_Y, -1, END_INT);
+    float n = 0;
+    float value_y = 0;
+    float value_x = 0;
+
+    for (int y = 0; y < SIZE_MAP_Y; y++) {
+        for (int x = 0; x < SIZE_MAP_X; x++) {
+            value_x = (float)(x * (1 / SCALE));
+            value_y = (float)(y * (1 / SCALE));
+            n = perlin_noise(value_x, value_y, permutation);
+            n += 1.0;
+            n /= 2;
+            result[y][x] = n;
+        }
+    }
+    create_random_map(result, map);
+    free(permutation);
+    return map;
+}

@@ -14,8 +14,8 @@
 typedef enum direction_e {
     dir_up,
     dir_down,
-    dir_right,
     dir_left,
+    dir_right,
 } direction_t;
 
 typedef struct layer_s {
@@ -111,10 +111,11 @@ void put_array_in_array(int **dest, int **src, sfVector2i pos, int limit);
 int get_random_line(void);
 
 // int random_building(building_t **stock, int **town, int *select);
-int random_building(building_t **stock, layer_t *layer, sfVector2i **center);
+sfVector2i *random_building
+(building_t **stock, layer_t *layer, sfVector2i **center, int *select);
 void put_border_building(sfVector2i pos, sfVector2i size, int **town);
 
-int my_strlen_int(int *str, int limit);
+int my_intlen(int *str, int limit);
 int nb_line_int(int **array);
 
 void put_center_background
@@ -154,7 +155,7 @@ int return_index_center(sfVector2i **center_pos, sfVector2i door_pos);
 
 void window_event(sfRenderWindow *window, sfEvent *event);
 
-int **perlinnoise(void);
+int **get_map_perlin_noise(void);
 
 void free_layer(layer_t *layer);
 

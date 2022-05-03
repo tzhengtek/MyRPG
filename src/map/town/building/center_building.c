@@ -7,6 +7,7 @@
 
 #include <stdlib.h>
 #include "map.h"
+#include "macro_layer.h"
 
 static void put_center_building
 (int *select, layer_t *layer, sfVector2i *center, building_t **stock)
@@ -15,7 +16,8 @@ static void put_center_building
     int size_y = stock[select[0]]->size[select[1]].y;
     sfVector2i pos = {center->x - (size_x / 2), center->y - (size_y / 2)};
 
-    put_array_in_array(layer->town, stock[select[0]]->building[select[1]], pos, -2);
+    put_array_in_array
+        (layer->town, stock[select[0]]->building[select[1]],pos, END_INT);
     put_border_building(pos, (sfVector2i) {size_x, size_y}, layer->bg);
 }
 

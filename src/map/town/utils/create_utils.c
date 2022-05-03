@@ -15,6 +15,7 @@ tile_t ***create_object_layer(layer_t *layer)
 
     // obj[0] = create_object_from_array(layer->map, layer->sp);
     // obj[1] = create_object_from_array(layer->map_town, layer->sp);
+    // my_putarr_int(layer->town, END_INT);
     obj[0] = create_object_from_array(layer->bg, layer->sp);
     obj[1] = create_object_from_array(layer->town, layer->sp);
     obj[2] = NULL;
@@ -25,10 +26,10 @@ layer_t *create_layer(int cols, int line)
 {
     layer_t *layer = malloc(sizeof(layer_t));
 
-    layer->map = perlinnoise();
+    layer->map = get_map_perlin_noise();
     layer->map_town = NULL;
-    layer->town = create_int_array(cols, line, -1, -2);
-    layer->bg = get_background(layer->town, -2, -1);
+    layer->town = create_int_array(cols, line, -1, END_INT);
+    layer->bg = get_background(layer->town, END_INT, -1);
     layer->sp = sfTexture_createFromFile("maps/road.png", NULL);
     return layer;
 }

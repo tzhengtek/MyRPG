@@ -31,7 +31,7 @@ int nb_line_int(int **array)
     return i;
 }
 
-int my_strlen_int(int *str, int limit)
+int my_intlen(int *str, int limit)
 {
     int i = 0;
 
@@ -49,7 +49,7 @@ int **my_arrdup_int(int **src, int limit)
         return NULL;
     dest[index_end] = NULL;
     for (int i = 0; src[i] != NULL; i++)
-        dest[i] = malloc(sizeof(int) * (my_strlen_int(src[i], limit) + 1));
+        dest[i] = malloc(sizeof(int) * (my_intlen(src[i], limit) + 1));
     for (int i = 0; src[i] != NULL; i++) {
         for (j = 0; src[i][j] != limit; j++)
             dest[i][j] = src[i][j];

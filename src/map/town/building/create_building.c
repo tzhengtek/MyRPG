@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include "map.h"
 #include "my.h"
+#include "macro_layer.h"
 
 static int nb_building(char *folder)
 {

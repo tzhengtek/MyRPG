@@ -7,10 +7,11 @@
 
 #include <stdlib.h>
 #include "map.h"
+#include "macro_layer.h"
 
 int count_obj(int *map, int count)
 {
-    for (int j = 0; map[j] != -2; j++) {
+    for (int j = 0; map[j] != END_INT; j++) {
         if (map[j] != -1)
             count++;
     }

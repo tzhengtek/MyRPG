@@ -29,7 +29,7 @@ static void condition_border_building(int **town, int i, int j)
 
 void put_border_building(sfVector2i pos, sfVector2i size, int **town)
 {
-    for (int i = pos.y - 2; i < pos.y + size.y + 2; i++) {
+    for (int i = pos.y - 1; i < pos.y + size.y + 2; i++) {
         for (int j = pos.x - 2; j < pos.x + size.x + 2; j++)
             condition_border_building(town, i, j);
     }

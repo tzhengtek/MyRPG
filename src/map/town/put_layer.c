@@ -6,13 +6,14 @@
 */
 
 #include <stdlib.h>
+#include "macro_layer.h"
 #include "map.h"
 
 static void condition_put_layer
 (sfVector2i pos_src, sfVector2i pos, int **src, int **dest)
 {
     if (src[pos_src.x][pos_src.y] != -1)
-        dest[pos_src.x + pos.y][pos_src.y + pos.x] = src[pos_src.x][pos_src.y];
+        dest[pos_src.x + pos.x][pos_src.y + pos.y] = src[pos_src.x][pos_src.y];
 }
 
 static void put_layer(int **dest, int **src, sfVector2i pos, int limit)
@@ -25,15 +26,13 @@ static void put_layer(int **dest, int **src, sfVector2i pos, int limit)
 
 void put_different_layer(layer_t *layer, int line, int cols)
 {
-    int size_x = nb_line_int(layer->map);
-    int size_y = my_strlen_int(layer->map[0], -2);
     sfVector2i pos;
     int select[2];
 
-    layer->map_town = create_int_array(size_x, size_y, -1, -2);
-    select[0] = rand() % (size_x - line);
-    select[1] = rand() % (size_y - cols);
+    layer->map_town = create_int_array(SIZE_MAP_X, SIZE_MAP_Y, -1, END_INT);
+    select[0] = rand() % (SIZE_MAP_X - line);
+    select[1] = rand() % (SIZE_MAP_Y - cols);
     pos = (sfVector2i) {select[0], select[1]};
-    put_layer(layer->map_town, layer->town, pos, -2);
-    put_layer(layer->map, layer->bg, pos, -2);
+    put_layer(layer->map_town, layer->town, pos, END_INT);
+    put_layer(layer->map, layer->bg, pos, END_INT);
 }

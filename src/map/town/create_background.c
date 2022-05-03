@@ -20,7 +20,7 @@ int **get_background(int **src, int limit, int id_sprite)
         return NULL;
     dest[index_end] = NULL;
     for (int i = 0; src[i] != NULL; i++)
-        dest[i] = malloc(sizeof(int) * (my_strlen_int(src[i], limit) + 1));
+        dest[i] = malloc(sizeof(int) * (my_intlen(src[i], limit) + 1));
     for (int i = 0; src[i] != NULL; i++) {
         for (j = 0; src[i][j] != limit; j++)
             dest[i][j] = id_sprite;
@@ -46,7 +46,7 @@ void put_building_background
 (int **bg, int **building, sfVector2i pos, int limit)
 {
     int size_x = nb_line_int(building);
-    int size_y = my_strlen_int(building[0], limit);
+    int size_y = my_intlen(building[0], limit);
 
     for (int i = pos.y; i < pos.y + size_x; i++) {
         for (int j = pos.x; j < pos.x + size_y; j++)

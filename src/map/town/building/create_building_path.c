@@ -64,7 +64,7 @@ void create_path_to_center
 (int **building, sfVector2i **center_pos, sfVector2i pos, int **bg)
 {
     int size_x = nb_line_int(building);
-    int size_y = my_strlen_int(building[0], -2);
+    int size_y = my_intlen(building[0], END_INT);
     sfVector2i door_pos = {pos.x + (size_x / 2) - 1, pos.y + size_y};
     int center_index = return_index_center(center_pos, door_pos);
     int diff_x = abs(pos.x - center_pos[center_index]->x);

@@ -53,7 +53,7 @@ int **create_map_int(char ***split)
     for (int i = 0; i < tmp; i++) {
         for (j = 0; split[i][j] != NULL; j++);
         map[i] = malloc(sizeof(int) * (j + 1));
-        map[i][j] = -2;
+        map[i][j] = END_INT;
     }
     for (int i = 0; split[i] != NULL; i++) {
         for (int j = 0; split[i][j] != NULL; j++)

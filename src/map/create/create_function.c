@@ -7,6 +7,7 @@
 
 #include <stdlib.h>
 #include "map.h"
+#include "macro_layer.h"
 
 map_t *create_map(void)
 {
@@ -42,7 +43,7 @@ tile_t **create_all_object(map_t *map, sfTexture *sp)
     for (int i = 0; i < count; i++)
         obj[i] = malloc(sizeof(gameobject_t));
     for (map->y = 0; map->map[map->y] != NULL; map->y++) {
-        for (map->x = 0; map->map[map->y][map->x] != -2; map->x++)
+        for (map->x = 0; map->map[map->y][map->x] != END_INT; map->x++)
             create_object_condition(map, obj, sp);
     }
     obj[map->tmp] = NULL;
