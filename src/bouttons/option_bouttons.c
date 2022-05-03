@@ -10,7 +10,7 @@
 #include <stdlib.h>
 
 void follow_mouse(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game)
+game_t *game)
 {
     sfVector2f mouse_pos = mouse_position(window);
     if (is_in_square(mouse_pos,
@@ -29,7 +29,7 @@ sfEvent event, game_t *game)
 }
 
 void slider_music_volume(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game)
+game_t *game)
 {
     sfVector2f mouse_pos = mouse_position(window);
     if (is_in_square(mouse_pos,
@@ -53,7 +53,6 @@ sfEvent event, game_t *game)
 
 void initsettingsboutton_player_input(button_t **settings)
 {
-    settings[2]->action = change_up_input;
     settings[3] = creat_button(sfRectangleShape_create(),
     (sfIntRect){0, 0, 30, 30}, (sfVector2f){900, 175});
     settings[3]->action = change_down_input;
@@ -69,11 +68,14 @@ void initsettingsboutton_player_input(button_t **settings)
     settings[7] = creat_button(sfRectangleShape_create(),
     (sfIntRect){0, 0, 30, 30}, (sfVector2f){900, 475});
     settings[7]->action = change_dash_input;
+    settings[10] = creat_button(sfRectangleShape_create(),
+    (sfIntRect){0, 0, 30, 30}, (sfVector2f){150, 650});
+    settings[10]->action = change_comp_input;
 }
 
 button_t **initsettingsboutton(void)
 {
-    button_t **settings = malloc(sizeof(button_t*) * 10);
+    button_t **settings = malloc(sizeof(button_t*) * 12);
     settings[0] = creat_button(sfRectangleShape_create(),
     (sfIntRect){0, 0, 30, 30}, (sfVector2f){250, 300});
     settings[0]->action = follow_mouse;
@@ -82,10 +84,14 @@ button_t **initsettingsboutton(void)
     settings[1]->action = slider_music_volume;
     settings[2] = creat_button(sfRectangleShape_create(),
     (sfIntRect){0, 0, 30, 30}, (sfVector2f){900, 100});
+    settings[2]->action = change_up_input;
     initsettingsboutton_player_input(settings);
     settings[8] = creat_button(sfRectangleShape_create(),
     (sfIntRect){0, 0, 30, 30}, (sfVector2f){200, 650});
     settings[8]->action = back_menu;
-    settings[9] = NULL;
+    settings[9] = creat_button(sfRectangleShape_create(),
+    (sfIntRect){0, 0, 30, 30}, (sfVector2f){100, 650});
+    settings[9]->action = change_inv_input;
+    settings[11] = NULL;
     return settings;
 }

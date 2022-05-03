@@ -10,7 +10,7 @@
 #include <stdio.h>
 
 void quite_game(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game)
+game_t *game)
 {
     sfVector2f mouse_pos = mouse_position(window);
     if (is_in_square(mouse_pos,
@@ -22,7 +22,7 @@ sfEvent event, game_t *game)
 }
 
 void lunch_game(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game)
+game_t *game)
 {
     sfVector2f mouse_pos = mouse_position(window);
     if (is_in_square(mouse_pos,
@@ -39,7 +39,7 @@ sfEvent event, game_t *game)
 }
 
 void option_game(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game)
+game_t *game)
 {
     sfVector2f mouse_pos = mouse_position(window);
     if (is_in_square(mouse_pos,

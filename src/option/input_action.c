@@ -9,7 +9,7 @@
 #include <stdio.h>
 
 void change_up_input(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game)
+game_t *game)
 {
     sfVector2f mouse_pos = mouse_position(window);
     if (is_in_square(mouse_pos,
@@ -26,7 +26,7 @@ sfEvent event, game_t *game)
 }
 
 void change_down_input(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game)
+game_t *game)
 {
     sfVector2f mouse_pos = mouse_position(window);
     if (is_in_square(mouse_pos,
@@ -43,7 +43,7 @@ sfEvent event, game_t *game)
 }
 
 void change_left_input(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game)
+game_t *game)
 {
     sfVector2f mouse_pos = mouse_position(window);
     if (is_in_square(mouse_pos,
@@ -60,7 +60,7 @@ sfEvent event, game_t *game)
 }
 
 void change_rigth_input(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game)
+game_t *game)
 {
     sfVector2f mouse_pos = mouse_position(window);
     if (is_in_square(mouse_pos,
@@ -75,8 +75,9 @@ sfEvent event, game_t *game)
         boutton->is_on = sfFalse;
     sfRectangleShape_setPosition(boutton->rect, boutton->pos);
 }
+
 void change_attak_input(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game)
+game_t *game)
 {
     sfVector2f mouse_pos = mouse_position(window);
     if (is_in_square(mouse_pos,

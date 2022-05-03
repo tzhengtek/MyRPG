@@ -42,14 +42,11 @@ button_t *creat_button(sfRectangleShape *rect, sfIntRect btrect,
 
 void addbouton(game_t *game)
 {
-    // game->bouttons.competbouton = initcompboutton();
     // game->bouttons.endbouton = initendboutton();
-    // game->bouttons.gamebouton = initgameboutton();
     game->bouttons.pausebouton = initpauseboutton();
     game->bouttons.setingsbouton = initsettingsboutton();
     game->bouttons.startbouton = initstartboutton();
 }
-
 
 // void change_color_pressed
 // (button_t *button , sfRenderWindow *window, sfEvent event)

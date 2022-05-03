@@ -17,7 +17,6 @@ sfBool is_in_square(sfVector2f pos, sfFloatRect rect)
 
 sfVector2f mouse_position(sfRenderWindow *window)
 {
-    sfVector2u size = sfRenderWindow_getSize(window);
     sfVector2f click_position;
     click_position.x = sfMouse_getPositionRenderWindow(window).x;
     click_position.y = sfMouse_getPositionRenderWindow(window).y;

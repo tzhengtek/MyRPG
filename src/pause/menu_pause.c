@@ -33,12 +33,13 @@ void go_pause(game_t *game)
 void pause_menu(sfRenderWindow *window, game_t *game, sfEvent event)
 {
     sfRenderWindow_clear(window, sfBlack);
-    for (int i = 0; game->bouttons.pausebouton[i] != NULL; i++)
+    for (int i = 0; game->bouttons.pausebouton[i] != NULL; i++) {
         sfRenderWindow_drawRectangleShape(window,
         game->bouttons.pausebouton[i]->rect, NULL);
-    for (int i = 0; game->bouttons.pausebouton[i] != NULL; i++)
         game->bouttons.pausebouton[i]->action(game->bouttons.pausebouton[i],
-        window, event, game);
+        window, game);
+    }
+    update_delta_time(game);
     go_pause(game);
     sfRenderWindow_display(window);
 }
