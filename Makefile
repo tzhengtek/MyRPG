@@ -78,4 +78,4 @@ fclean:
 
 re:	fclean all
 
-.PHONY:	re all fclean clean
+.PHONY:	re all fclean clean debug

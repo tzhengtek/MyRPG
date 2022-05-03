@@ -170,7 +170,7 @@ typedef struct button_s {
     sound_t *press_sound;
     sfBool is_on;
     sound_t sound;
-    void (*update)(struct button_s *, sfRenderWindow);
+    void (*update)(struct button_s *, sfRenderWindow *);
     void (*action)
         (struct button_s *, sfRenderWindow *, game_t *game);
 } button_t;
@@ -193,7 +193,6 @@ typedef struct comp_s {
     sfIntRect taken;
     int cost_pc;
     char *type;
-    float invincible_dur;
     float max_stamina;
     float speed;
     float hp;
@@ -202,9 +201,9 @@ typedef struct comp_s {
     float damage2;
     float damage3;
     void (*get_comp)
-        (struct comp_s*, sfRenderWindow *, game_t *game);
+        (struct comp_s *, sfRenderWindow *, game_t *game);
     void (*comp_carac)
-        (struct comp_s*, sfRenderWindow *, game_t *game);
+        (struct comp_s *, sfRenderWindow *, game_t *game);
 } comp_t;
 
 typedef struct allcomp_s {
@@ -229,10 +228,13 @@ struct game_s {
 // BOUTTON
 void addbouton(game_t *game);
 button_t *creat_button(sfRectangleShape *rect, sfIntRect btrect,
-sfVector2f pos);
+sfVector2f pos, sfTexture *Texture);
+void change_state(button_t *button, sfRenderWindow *window);
 void quite_game(button_t *boutton, sfRenderWindow *window,
 game_t *game);
 void option_game(button_t *boutton, sfRenderWindow *window,
+game_t *game);
+void lunch_game(button_t *boutton, sfRenderWindow *window,
 game_t *game);
 void back_menu(button_t *boutton, sfRenderWindow *window,
 game_t *game);

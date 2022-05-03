@@ -38,6 +38,8 @@ void pause_menu(sfRenderWindow *window, game_t *game, sfEvent event)
         game->bouttons.pausebouton[i]->rect, NULL);
         game->bouttons.pausebouton[i]->action(game->bouttons.pausebouton[i],
         window, game);
+        game->bouttons.pausebouton[i]->update(game->bouttons.pausebouton[i],
+        window);
     }
     update_delta_time(game);
     go_pause(game);

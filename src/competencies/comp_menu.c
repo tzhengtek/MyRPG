@@ -12,6 +12,7 @@ void go_comp(game_t *game)
 {
     int i = 0;
     int id = 0;
+
     for (int j = 0; game->inputs[j].action != null; j++) {
         if (game->inputs[j].action == keycomp
         && game->inputs[j].pressed == sfTrue) {
@@ -36,8 +37,6 @@ void remove_buf(comp_t *comp, game_t *game)
         game->player->hp -= comp->hp;
     if (comp->shield != 0)
         game->player->shield -= comp->shield;
-    if (comp->invincible_dur != 0)
-        game->player->invincible_dur -= comp->invincible_dur;
     if (comp->max_stamina != 0)
         game->player->max_stamina -= comp->max_stamina;
     if (comp->speed != 0)
@@ -60,16 +59,7 @@ void check_comp_available(int id, game_t *game, comp_t **comp)
         if (comp[id]->is_take == sfFalse) {
             comp[try_get_it]->is_take = sfFalse;
             game->player->levl.ptc += comp[try_get_it]->cost_pc;
-            printf("%d , %0.2f\n", try_get_it, comp[try_get_it]->damage1);
-            printf("%d , %0.2f\n", try_get_it, comp[try_get_it]->damage2);
-            printf("%d , %0.2f\n", try_get_it, comp[try_get_it]->damage3);
-            printf("b %0.2f\n", game->player->attack1->damage);
-            printf("b %0.2f\n", game->player->attack2->damage);
-            printf("b %0.2f\n", game->player->attack3->damage);
             remove_buf(comp[try_get_it], game);
-            printf("a %0.2f\n", game->player->attack1->damage);
-            printf("a %0.2f\n", game->player->attack2->damage);
-            printf("a %0.2f\n", game->player->attack3->damage);
             return;
         }
         id--;

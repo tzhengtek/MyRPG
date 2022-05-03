@@ -15,8 +15,8 @@ void create_stats(player_t *player)
     player->obj->pos = (sfVector2f){400, 400};
     player->obj->vel = (sfVector2f){0, 0};
     player->last_dir = (sfVector2f){1, 0};
-    player->hp = 3;
-    player->shield = 4;
+    player->hp = 10;
+    player->shield = 0;
     player->speed = 4;
     player->dodge_speed = 20;
     player->last_time = 0;

@@ -9,6 +9,7 @@
 #include "my.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include "boutons_macro.h"
 
 void display_comp(comp_t *comp, sfRenderWindow *window,
 game_t *game)
@@ -19,7 +20,8 @@ game_t *game)
     if (is_in_square(mouse_pos,
     sfRectangleShape_getGlobalBounds(comp->rect)) == sfTrue) {
         comp_display = creat_button(sfRectangleShape_create(),
-        (sfIntRect){0, 0, 50, 50}, (sfVector2f){comp->pos.x + 60, comp->pos.y});
+        (sfIntRect){0, 0, 50, 50}, (sfVector2f){comp->pos.x + 60, comp->pos.y},
+        sfTexture_createFromFile(SPRITE_SHEET, NULL));
         sfRenderWindow_drawRectangleShape(window, comp_display->rect, NULL);
         sfRectangleShape_destroy(comp_display->rect);
         free(comp_display);
@@ -38,7 +40,6 @@ game_t *game)
     && comp->is_on == sfTrue && comp->is_take == sfFalse
     && game->player->levl.ptc >= comp->cost_pc) {
         comp->is_take = sfTrue;
-        game->player->invincible_dur += comp->invincible_dur;
         game->player->max_stamina += comp->max_stamina;
         game->player->speed += comp->speed;
         game->player->levl.ptc -= comp->cost_pc;
@@ -68,7 +69,6 @@ sfVector2f pos)//, sfTexture *Texture)
     compt->rect = rect;
     compt->pos = pos;
     //compt->spritesheet = Texture;
-    compt->invincible_dur = 0;
     compt->max_stamina = 0;
     compt->speed = 0;
     compt->hp = 0;
@@ -208,14 +208,13 @@ comp_t **init_special_comp(game_t *game)
     (sfIntRect){0, 0, 50, 50}, (sfVector2f){700, 500});
     special[3]->comp_carac = display_comp;
     special[3]->cost_pc = 4;
-    special[3]->invincible_dur = 0.1;
+    special[3]->speed = 0.5;
     special[3]->get_comp = special_comp;
     special[3]->type = my_strdup("special");
     special[4] = comp_creat(sfRectangleShape_create(),
     (sfIntRect){0, 0, 50, 50}, (sfVector2f){600, 600});
     special[4]->comp_carac = display_comp;
     special[4]->cost_pc = 5;
-    special[4]->invincible_dur = 0.2;
     special[4]->speed = 0.5;
     special[4]->max_stamina = 50;
     special[4]->get_comp = special_comp;

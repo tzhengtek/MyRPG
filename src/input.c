@@ -52,14 +52,30 @@ int get_next_inputs(sfRenderWindow *window, game_t *game, input_t *input)
     return 0;
 }
 
+void check_key_ok(game_t *game, input_t *input, sfKeyCode last)
+{
+    int count = 0;
+    for (int i = 0; game->inputs[i].action != null; i++)
+        if (input->key == game->inputs[i].key) {
+            count++;
+        }
+    if (count >= 2) {
+        input->key = last;
+        return;
+    }
+}
+
 void change_input(sfRenderWindow *window, game_t *game, input_t *input)
 {
     float t = get_time_sec(game->clock);
-    int wait = 5;
+    int wait = 4;
+    sfKeyCode last = input->key;
 
     while (get_time_sec(game->clock) - t < wait) {
-        if (get_next_inputs(window, game, input) == 1)
+        if (get_next_inputs(window, game, input) == 1) {
+            check_key_ok(game, input, last);
             return;
+        }
     }
 }
 

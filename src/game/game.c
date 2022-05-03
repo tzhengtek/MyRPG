@@ -37,18 +37,17 @@ void the_game(sfRenderWindow *window, sfEvent event, game_t *game)
         go_pause(game);
         go_comp(game);
         go_inv(game);
-        printf("STAT\n");
-        printf("DAMAGE\n");
-        printf("C1 = %1.2f, ", game->player->attack1->damage);
-        printf("C2 = %1.2f, ", game->player->attack2->damage);
-        printf("C3 = %1.2f\n", game->player->attack3->damage);
-        printf("TANKIE\n");
-        printf("hp = %1.2f, ", game->player->hp);
-        printf("armor = %1.2f\n", game->player->shield);
-        printf("SPECIAL\n");
-        printf("speed = %1.2f, ", game->player->speed);
-        printf("invincible_dur = %1.2f, ", game->player->invincible_dur);
-        printf("max_stamina = %1.2f\n", game->player->max_stamina);
+        my_printf("STAT\n");
+        my_printf("DAMAGE\n");
+        my_printf("C1 = %1.2f, ", game->player->attack1->damage);
+        my_printf("C2 = %1.2f, ", game->player->attack2->damage);
+        my_printf("C3 = %1.2f\n", game->player->attack3->damage);
+        my_printf("TANKIE\n");
+        my_printf("hp = %1.2f, ", game->player->hp);
+        my_printf("armor = %1.2f\n", game->player->shield);
+        my_printf("SPECIAL\n");
+        my_printf("speed = %1.2f, ", game->player->speed);
+        my_printf("max_stamina = %1.2f\n", game->player->max_stamina);
         sfRenderWindow_display(window);
     }
 }

@@ -8,6 +8,7 @@
 #include "rpg.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include "boutons_macro.h"
 
 void follow_mouse(button_t *boutton, sfRenderWindow *window,
 game_t *game)
@@ -53,45 +54,73 @@ game_t *game)
 
 void initsettingsboutton_player_input(button_t **settings)
 {
+    settings[2] = creat_button(sfRectangleShape_create(),
+    (sfIntRect){0, 0, BIG_BT_WIDTH, BIG_BT_HEIGHT},
+    (sfVector2f){POS_X_KEYSET, POS_Y_OPTION_DOWN},
+    sfTexture_createFromFile(SPRITE_SHEET, NULL));
+    settings[2]->action = change_down_input;
+    settings[2]->update = change_state;
     settings[3] = creat_button(sfRectangleShape_create(),
-    (sfIntRect){0, 0, 30, 30}, (sfVector2f){900, 175});
-    settings[3]->action = change_down_input;
+    (sfIntRect){0, 0, BIG_BT_WIDTH, BIG_BT_HEIGHT},
+    (sfVector2f){POS_X_KEYSET, POS_Y_OPTION_LEFT},
+    sfTexture_createFromFile(SPRITE_SHEET, NULL));
+    settings[3]->action = change_left_input;
+    settings[3]->update = change_state;
     settings[4] = creat_button(sfRectangleShape_create(),
-    (sfIntRect){0, 0, 30, 30}, (sfVector2f){900, 250});
-    settings[4]->action = change_left_input;
+    (sfIntRect){0, 0, BIG_BT_WIDTH, BIG_BT_HEIGHT},
+    (sfVector2f){POS_X_KEYSET, POS_Y_OPTION_RIGHT},
+    sfTexture_createFromFile(SPRITE_SHEET, NULL));
+    settings[4]->action =  change_rigth_input;
+    settings[4]->update = change_state;
     settings[5] = creat_button(sfRectangleShape_create(),
-    (sfIntRect){0, 0, 30, 30}, (sfVector2f){900, 325});
-    settings[5]->action =  change_rigth_input;
+    (sfIntRect){0, 0, BIG_BT_WIDTH, BIG_BT_HEIGHT},
+    (sfVector2f){POS_X_KEYSET, POS_Y_OPTION_ATTACK},
+    sfTexture_createFromFile(SPRITE_SHEET, NULL));
+    settings[5]->action = change_attak_input;
+    settings[5]->update = change_state;
     settings[6] = creat_button(sfRectangleShape_create(),
-    (sfIntRect){0, 0, 30, 30}, (sfVector2f){900, 400});
-    settings[6]->action = change_attak_input;
-    settings[7] = creat_button(sfRectangleShape_create(),
-    (sfIntRect){0, 0, 30, 30}, (sfVector2f){900, 475});
-    settings[7]->action = change_dash_input;
-    settings[10] = creat_button(sfRectangleShape_create(),
-    (sfIntRect){0, 0, 30, 30}, (sfVector2f){150, 650});
-    settings[10]->action = change_comp_input;
+    (sfIntRect){0, 0, BIG_BT_WIDTH, BIG_BT_HEIGHT},
+    (sfVector2f){POS_X_KEYSET, POS_Y_OPTION_DASH},
+    sfTexture_createFromFile(SPRITE_SHEET, NULL));
+    settings[6]->action = change_dash_input;
+    settings[6]->update = change_state;
+    settings[9] = creat_button(sfRectangleShape_create(),
+    (sfIntRect){0, 0, BIG_BT_WIDTH, BIG_BT_HEIGHT},
+    (sfVector2f){POS_X_KEYSET, POS_Y_OPTION_COMP},
+    sfTexture_createFromFile(SPRITE_SHEET, NULL));
+    settings[9]->action = change_comp_input;
+    settings[9]->update = change_state;
 }
 
 button_t **initsettingsboutton(void)
 {
-    button_t **settings = malloc(sizeof(button_t*) * 12);
+    button_t **settings = malloc(sizeof(button_t*) * (NBR_BT_OPTION + 1));
+
     settings[0] = creat_button(sfRectangleShape_create(),
-    (sfIntRect){0, 0, 30, 30}, (sfVector2f){250, 300});
-    settings[0]->action = follow_mouse;
+    (sfIntRect){0, 0, BIG_BT_WIDTH, BIG_BT_HEIGHT},
+    (sfVector2f){POS_X_SLIDER, POS_Y_OPTION_SLIDER},
+    sfTexture_createFromFile(SPRITE_SHEET, NULL));
+    settings[0]->action = slider_music_volume;
+    settings[0]->update = change_state;
     settings[1] = creat_button(sfRectangleShape_create(),
-    (sfIntRect){0, 0, 30, 30}, (sfVector2f){250, 50});
-    settings[1]->action = slider_music_volume;
-    settings[2] = creat_button(sfRectangleShape_create(),
-    (sfIntRect){0, 0, 30, 30}, (sfVector2f){900, 100});
-    settings[2]->action = change_up_input;
+    (sfIntRect){0, 0, BIG_BT_WIDTH, BIG_BT_HEIGHT},
+    (sfVector2f){POS_X_KEYSET, POS_Y_OPTION_UP},
+    sfTexture_createFromFile(SPRITE_SHEET, NULL));
+    settings[1]->action = change_up_input;
+    settings[1]->update = change_state;
     initsettingsboutton_player_input(settings);
+    settings[7] = creat_button(sfRectangleShape_create(),
+    (sfIntRect){0, 0, BIG_BT_WIDTH, BIG_BT_HEIGHT},
+    (sfVector2f){POS_X_BACK_MENU, POS_Y_OPTION_MENU},
+    sfTexture_createFromFile(SPRITE_SHEET, NULL));
+    settings[7]->action = back_menu;
+    settings[7]->update = change_state;
     settings[8] = creat_button(sfRectangleShape_create(),
-    (sfIntRect){0, 0, 30, 30}, (sfVector2f){200, 650});
-    settings[8]->action = back_menu;
-    settings[9] = creat_button(sfRectangleShape_create(),
-    (sfIntRect){0, 0, 30, 30}, (sfVector2f){100, 650});
-    settings[9]->action = change_inv_input;
-    settings[11] = NULL;
+    (sfIntRect){0, 0, BIG_BT_WIDTH, BIG_BT_HEIGHT},
+    (sfVector2f){POS_X_KEYSET, POS_Y_OPTION_INV},
+    sfTexture_createFromFile(SPRITE_SHEET, NULL));
+    settings[8]->action = change_inv_input;
+    settings[8]->update = change_state;
+    settings[10] = NULL;
     return settings;
 }
