@@ -8,9 +8,12 @@
 SRC	=	src/main.c							\
 		src/window.c						\
 		src/input.c							\
-		src/get_time_sec.c					\
+		src/time.c					        \
 		src/sf_tools.c						\
 		src/pause/menu_pause.c				\
+		src/competencies/comp_menu.c		\
+		src/competencies/comp.c				\
+		src/inventory/menu_inv.c			\
 		src/option/option_menu.c 			\
 		src/option/input_action.c			\
 		src/option/input_change.c			\
@@ -47,6 +50,8 @@ SRC	=	src/main.c							\
 OBJ	=	$(SRC:.c=.o)
 
 CPPFLAGS = -I include
+
+CFLAGS = -Wall -Wextra
 
 LDFLAGS = -L lib
 
