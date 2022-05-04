@@ -53,7 +53,9 @@ int get_random_line(void)
 void generate_town(void)
 {
     int line = get_random_line();
-    int cols = rand() % (line - (line - 5) + 1) + (line - 5);
+    // int cols = rand() % (line - (line - 5) + 1) + (line - 5);
+    line = 44;
+    int cols = 80;
     building_t **stock = create_stock();
     layer_t *layer = create_layer(cols, line);
     sfVector2i *center = get_center_town(line, cols);

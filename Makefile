@@ -70,6 +70,7 @@ SRC	=	src/main.c									\
 		src/map/town/road/put_road_path_utils.c		\
 		src/map/town/road/intersection_road.c		\
 		src/map/town/road/intersection_road_utils.c	\
+		src/dialogue/dialogue.c						\
 
 
 OBJ	=	$(SRC:.c=.o)
