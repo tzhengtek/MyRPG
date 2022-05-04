@@ -19,20 +19,20 @@ float get_angle(sfVector2f dir)
     if (dir.x == 0 && dir.y < 0)
         return 270.0;
     if (dir.x > 0 && dir.y > 0)
-        return 45.0;
+        return 0.0;
     if (dir.x < 0 && dir.y > 0)
-        return 115.0;
+        return 180.0;
     if (dir.x < 0 && dir.y < 0)
-        return 225.0;
+        return 180.0;
     if (dir.x > 0 && dir.y < 0)
-        return 315.0;
+        return 0.0;
     return 0.0;
 }
 
 void update_att_range(player_t *player)
 {
-    player->att_range.x = player->obj->pos.x + player->hitbox.width / 2;
-    player->att_range.y = player->obj->pos.y + (player->hitbox.height / 2) - 5;
+    player->att_range.x = player->hitbox.left + player->hitbox.width / 2;
+    player->att_range.y = player->hitbox.top + (player->hitbox.height / 2) - 3;
 }
 
 void update_pos_slash(player_t *player, attack_t *slash)
@@ -45,7 +45,7 @@ void update_pos_slash(player_t *player, attack_t *slash)
     slash->hitbox[0].y =
         player->att_range.y + player->att_range.radius * sinf(angle);
     sfCircleShape_setPosition(slash->show[0],
-            (sfVector2f){slash->hitbox[0].x - 20, slash->hitbox[0].y - 20});
+            (sfVector2f){slash->hitbox[0].x - 35, slash->hitbox[0].y - 35});
 }
 
 void update_pos_pierce(player_t *player, attack_t *pierce)
@@ -53,15 +53,14 @@ void update_pos_pierce(player_t *player, attack_t *pierce)
     float angle = get_angle(player->last_dir) / 180 * M_PI;
     int x = 0;
     int y = 0;
+
     update_att_range(player);
     x = player->att_range.x + (player->att_range.radius * cosf(angle));
     y = player->att_range.y + (player->att_range.radius * sinf(angle));
     for (int i = 0; pierce->hitbox[i].radius != -1; i++) {
         if (player->last_dir.x != 0 && player->last_dir.y != 0) {
-            pierce->hitbox[i].x = x + player->last_dir.x *
-                (sqrtf(powf(6, 2) * 2) / 2 * i);
-            pierce->hitbox[i].y = y + player->last_dir.y *
-                (sqrtf(powf(6, 2) * 2) / 2 * i);
+            pierce->hitbox[i].x = x + player->last_dir.x * 6 * i;
+            pierce->hitbox[i].y = y;
         } else {
             pierce->hitbox[i].x = x + player->last_dir.x * 6 * i;
             pierce->hitbox[i].y = y + player->last_dir.y * 6 * i;
