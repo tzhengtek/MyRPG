@@ -40,7 +40,6 @@ void free_town
 (sfVector2i *center, layer_t *layer, building_t **stock, sfVector2i **list)
 {
     free(center);
-    free_layer(layer);
     sfTexture_destroy(layer->sp);
     free(layer);
     for (int i = 0; stock[i] != NULL; i++)

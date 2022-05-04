@@ -19,23 +19,24 @@ static void condition_create_random_map
         map[i][j] = DIRT;
 }
 
-static void create_random_map(float **result, int **map)
+static int **create_random_map(float **result)
 {
+    int **map = create_int_array(SIZE_MAP_X, SIZE_MAP_Y, -1, END_INT);
+
     for (int i = 0; result[i] != NULL; i++) {
         for (int j = 0; result[i][j] != END_INT; j++)
             condition_create_random_map(result, i, j, map);
     }
     free_array_float(result);
+    return map;
 }
 
-int **get_map_perlin_noise(void)
+static float **create_map_perlin_noise(int *permutation)
 {
-    int *permutation = create_permutation_table(256);
     float **result = create_array_float(SIZE_MAP_X, SIZE_MAP_Y, END_INT);
-    int **map = create_int_array(SIZE_MAP_X, SIZE_MAP_Y, -1, END_INT);
-    float n = 0;
     float value_y = 0;
     float value_x = 0;
+    float n = 0;
 
     for (int y = 0; y < SIZE_MAP_Y; y++) {
         for (int x = 0; x < SIZE_MAP_X; x++) {
@@ -47,7 +48,17 @@ int **get_map_perlin_noise(void)
             result[y][x] = n;
         }
     }
-    create_random_map(result, map);
+    return result;
+}
+
+int **get_map_perlin_noise(void)
+{
+    int *permutation = create_permutation_table(256);
+    float **result = NULL;
+    int **map = NULL;
+
+    result = create_map_perlin_noise(permutation);
+    map = create_random_map(result);
     free(permutation);
     return map;
 }

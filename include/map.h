@@ -18,6 +18,11 @@ typedef enum direction_e {
     dir_right,
 } direction_t;
 
+typedef struct count_s {
+    int *list;
+    int index;
+} count_t;
+
 typedef struct layer_s {
     int **map_town;
     int **map;
@@ -111,8 +116,8 @@ void put_array_in_array(int **dest, int **src, sfVector2i pos, int limit);
 int get_random_line(void);
 
 // int random_building(building_t **stock, int **town, int *select);
-sfVector2i *random_building
-(building_t **stock, layer_t *layer, sfVector2i **center, int *select);
+// sfVector2i *random_building
+// (building_t **stock, layer_t *layer, sfVector2i **center, int *select);
 void put_border_building(sfVector2i pos, sfVector2i size, int **town);
 
 int my_intlen(int *str, int limit);
@@ -160,5 +165,14 @@ int **get_map_perlin_noise(void);
 void free_layer(layer_t *layer);
 
 void put_different_layer(layer_t *layer, int line, int cols);
+
+void move_pos(int **bg, sfVector2i *pos);
+int nb_intersection(int **bg, int x, int y, int value);
+int check_all_road(int **bg);
+int *list_dir(int **bg, int x, int y);
+void put_road_path(linked_t *list_house, linked_t *list_size, layer_t *layer);
+void place_building
+(building_t **stock, layer_t *layer, sfVector2i **list);
+void place_intersection_path(layer_t *layer, int x, int y);
 
 #endif

@@ -56,6 +56,7 @@ SRC	=	src/main.c									\
 		src/map/town/building/place_building_path.c	\
 		src/map/town/building/check_building_pos.c	\
 		src/map/town/utils/create_utils.c			\
+		src/map/town/building/place_building_utils.c\
 		src/map/town/utils/lib_utils.c				\
 		src/map/town/building/center_building.c		\
 		src/map/town/building/create_building_path.c\
@@ -65,6 +66,11 @@ SRC	=	src/main.c									\
 		src/perlin_noise/utils.c					\
 		src/perlin_noise/map_perlin_noise.c			\
 		src/map/town/put_layer.c					\
+		src/map/town/road/put_road_path.c			\
+		src/map/town/road/put_road_path_utils.c		\
+		src/map/town/road/intersection_road.c		\
+		src/map/town/road/intersection_road_utils.c	\
+
 
 OBJ	=	$(SRC:.c=.o)
 
