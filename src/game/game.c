@@ -6,7 +6,9 @@
 */
 
 #include "rpg.h"
+#include "my.h"
 #include <stdlib.h>
+#include <stdio.h>
 
 game_t *create_game(void)
 {
@@ -18,8 +20,11 @@ game_t *create_game(void)
     game->last_time = 0;
     game->inputs = create_inputs();
     game->player = create_player();
+    game->soundvolume = 50.0;
+    game->music_volume = 50.0;
     game->game_status = START;
     addbouton(game);
+    addcomp(game);
     return game;
 }
 
@@ -31,6 +36,19 @@ void the_game(sfRenderWindow *window, sfEvent event, game_t *game)
         apply_game(window, game);
         game->last_time = get_time_sec(game->clock);
         go_pause(game);
+        go_comp(game);
+        go_inv(game);
+        my_printf("STAT\n");
+        my_printf("DAMAGE\n");
+        my_printf("C1 = %1.2f, ", game->player->attack1->damage);
+        my_printf("C2 = %1.2f, ", game->player->attack2->damage);
+        my_printf("C3 = %1.2f\n", game->player->attack3->damage);
+        my_printf("TANKIE\n");
+        my_printf("hp = %1.2f, ", game->player->hp);
+        my_printf("armor = %1.2f\n", game->player->shield);
+        my_printf("SPECIAL\n");
+        my_printf("speed = %1.2f, ", game->player->speed);
+        my_printf("max_stamina = %1.2f\n", game->player->max_stamina);
         sfRenderWindow_display(window);
     }
 }
@@ -42,17 +60,19 @@ void game_loop(sfRenderWindow *window, sfEvent event)
     while (sfRenderWindow_isOpen(window)) {
         game_event(window, event, game);
         if (game->game_status == START)
-            main_menu(window, game, event);
+            main_menu(window, game);
         if (game->game_status == OPTION)
-            option(window, game, event);
+            option(window, game);
         if (game->game_status == GAME)
             the_game(window, event, game);
         if (game->game_status == PAUSE)
-            pause_menu(window, game, event);
+            pause_menu(window, game);
         if (game->game_status == END) {}
             //end_menu(window, game);
-        if (game->game_status == INV) {}
-        if (game->game_status == COMP) {}
+        if (game->game_status == INV)
+            inv_menu(window, game, event);
+        if (game->game_status == COMP)
+            comp_menu(window, game);
     }
     free_game(game);
 }

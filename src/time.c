@@ -6,6 +6,7 @@
 */
 
 #include <SFML/Graphics.h>
+#include "rpg.h"
 
 float get_time_sec(sfClock *clock)
 {
@@ -14,4 +15,9 @@ float get_time_sec(sfClock *clock)
     time = sfClock_getElapsedTime(clock);
     seconds = time.microseconds / 1000000.0;
     return seconds;
+}
+
+void update_delta_time(game_t *game)
+{
+    game->player->dtime = get_time_sec(game->clock);
 }

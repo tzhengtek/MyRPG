@@ -24,6 +24,6 @@ int main(int ac, char **av, char **env)
     // generate_town();
     show_dialogue(av);
     //get_map_from_csv(av[1]);
-    //create_window();
+    // create_window();
     return 0;
 }

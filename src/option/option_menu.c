@@ -8,14 +8,17 @@
 #include "rpg.h"
 #include <stdio.h>
 
-void option(sfRenderWindow *window, game_t *game, sfEvent event)
+void option(sfRenderWindow *window, game_t *game)
 {
     sfRenderWindow_clear(window, sfBlack);
-    for (int i = 0; game->bouttons.setingsbouton[i] != NULL; i++)
+    for (int i = 0; game->bouttons.setingsbouton[i] != NULL; i++) {
         sfRenderWindow_drawRectangleShape(window,
         game->bouttons.setingsbouton[i]->rect, NULL);
-    for (int i = 0; game->bouttons.setingsbouton[i] != NULL; i++)
         game->bouttons.setingsbouton[i]->action(game->bouttons.setingsbouton[i],
-        window, event, game);
+        window, game);
+        game->bouttons.setingsbouton[i]->update(game->bouttons.setingsbouton[i],
+        window);
+    }
+    update_delta_time(game);
     sfRenderWindow_display(window);
 }

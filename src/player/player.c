@@ -15,7 +15,8 @@ void create_stats(player_t *player)
     player->obj->pos = (sfVector2f){400, 400};
     player->obj->vel = (sfVector2f){0, 0};
     player->last_dir = (sfVector2f){1, 0};
-    player->hp = 3;
+    player->hp = 10;
+    player->shield = 0;
     player->speed = 4;
     player->dodge_speed = 20;
     player->last_time = 0;
@@ -30,6 +31,14 @@ void create_stats(player_t *player)
     player->last_attack = 0;
 }
 
+void create_lvl(player_t *player)
+{
+    player->levl.lvl = 0;
+    player->levl.xp = 0;
+    player->levl.ptc = 45;
+    player->levl.max_xp = 100;
+}
+
 player_t *create_player(void)
 {
     player_t *player = malloc(sizeof(player_t));
@@ -41,6 +50,7 @@ player_t *create_player(void)
     sfRectangleShape_setSize(player->obj->rect, (sfVector2f){40, 40});
     sfRectangleShape_setFillColor(player->obj->rect, sfRed);
     sfRectangleShape_setPosition(player->obj->rect, player->obj->pos);
+    create_lvl(player);
     player->move = move_player;
     player->stamina_bar =
         create_bar((sfVector2f){10, 10}, (sfVector2f){100, 20},

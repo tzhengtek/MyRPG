@@ -8,7 +8,7 @@
 #include "rpg.h"
 #include <math.h>
 
-void apply_move(player_t *player, sfVector2f dir, float speed,float dtime)
+void apply_move(player_t *player, sfVector2f dir, float speed, float dtime)
 {
     if (dir.x != 0 && dir.y != 0) {
         player->obj->vel.x +=

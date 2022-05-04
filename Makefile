@@ -8,16 +8,12 @@
 SRC	=	src/main.c									\
 		src/window.c								\
 		src/input.c									\
-		src/get_time_sec.c							\
 		src/sf_tools.c								\
 		src/pause/menu_pause.c						\
 		src/option/option_menu.c 					\
 		src/option/input_action.c					\
 		src/option/input_change.c					\
 		src/bouttons/create_buttons.c				\
-		src/bouttons/menu_bouttons.c				\
-		src/bouttons/option_bouttons.c				\
-		src/bouttons/pause_bouttons.c				\
 		src/menu/main_menu.c						\
 		src/game/game.c								\
 		src/game/game_event.c						\
@@ -71,7 +67,19 @@ SRC	=	src/main.c									\
 		src/map/town/road/intersection_road.c		\
 		src/map/town/road/intersection_road_utils.c	\
 		src/dialogue/dialogue.c						\
-
+		src/time.c					        		\
+		src/competencies/comp_menu.c				\
+		src/competencies/creat_comp.c				\
+		src/competencies/init_comp.c				\
+		src/competencies/init_dmg_comp.c 			\
+		src/competencies/init_tank_comp.c			\
+		src/competencies/init_special_comp.c		\
+		src/competencies/comp.c						\
+		src/inventory/menu_inv.c					\
+		src/bouttons/init_menu_boutons.c			\
+		src/bouttons/init_option_bouttons.c 		\
+		src/bouttons/init_pause_bouttons.c			\
+		src/menu/action_menu.c						\
 
 OBJ	=	$(SRC:.c=.o)
 
@@ -104,4 +112,4 @@ fclean:
 
 re:	fclean all
 
-.PHONY:	re all fclean clean
+.PHONY:	re all fclean clean debug

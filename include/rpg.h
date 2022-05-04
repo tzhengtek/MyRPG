@@ -39,8 +39,30 @@ typedef enum action_e {
     attack,
     dodge,
     keypause,
+    keyinv,
+    keycomp,
     null
 } action_t;
+
+typedef enum itemid_e {
+    hp_pot,
+    armor_pot,
+    dmg_pot,
+    stam_pot,
+    speed_pot,
+} itemid_t;
+
+typedef struct item_s {
+    int stack;
+    itemid_t type;
+    sfBool is_fill;
+} item_t;
+
+typedef struct inventory_s {
+    sfBool is_fill;
+    item_t **iteminv;
+    item_t **itemekip;
+} inventory_t;
 
 typedef enum att_state_e {
     inactive,
@@ -95,11 +117,20 @@ struct attack_s {
     void (*update_pos)(player_t *player, attack_t *);
 };
 
+typedef struct levl_s {
+    int lvl;
+    int xp;
+    int ptc;
+    int max_xp;
+} levl_t;
+
 struct player_s {
     gameobject_t *obj;
     sfIntRect hitbox;
     sfVector2f last_dir;
     dodge_t dodge;
+    levl_t levl;
+    float shield;
     float speed;
     float dodge_speed;
     float dtime;
@@ -125,6 +156,10 @@ typedef struct sound_s {
     sfSoundBuffer *soundbuf;
 } sound_t;
 
+typedef struct my_music_s {
+    sfMusic *music;
+} my_music_t;
+
 typedef struct button_s {
     sfRectangleShape *rect;
     sfVector2f pos;
@@ -135,19 +170,47 @@ typedef struct button_s {
     sound_t *press_sound;
     sfBool is_on;
     sound_t sound;
-    void (*update)(struct button_s *, sfRenderWindow);
+    void (*update)(struct button_s *, sfRenderWindow *);
     void (*action)
-        (struct button_s *, sfRenderWindow *, sfEvent, game_t *game);
+        (struct button_s *, sfRenderWindow *, game_t *game);
 } button_t;
 
 typedef struct allbutton_s {
-    button_t **gamebouton;
     button_t **setingsbouton;
     button_t **pausebouton;
-    button_t **competbouton;
     button_t **endbouton;
     button_t **startbouton;
 } allbutton_t;
+
+typedef struct comp_s {
+    sfBool is_on;
+    sfBool is_take;
+    sfRectangleShape *rect;
+    sfVector2f pos;
+    sfTexture *spritesheet;
+    sfIntRect unavailable;
+    sfIntRect available;
+    sfIntRect taken;
+    int cost_pc;
+    char *type;
+    float max_stamina;
+    float speed;
+    float hp;
+    float shield;
+    float damage1;
+    float damage2;
+    float damage3;
+    void (*get_comp)
+        (struct comp_s *, sfRenderWindow *, game_t *game);
+    void (*comp_carac)
+        (struct comp_s *, sfRenderWindow *, game_t *game);
+} comp_t;
+
+typedef struct allcomp_s {
+    comp_t **damage;
+    comp_t **tank;
+    comp_t **special;
+} allcomp_t;
 
 struct game_s {
     sfClock *clock;
@@ -155,6 +218,9 @@ struct game_s {
     input_t *inputs;
     player_t *player;
     allbutton_t bouttons;
+    allcomp_t comps;
+    float soundvolume;
+    float music_volume;
     int game_status;
 };
 
@@ -162,34 +228,68 @@ struct game_s {
 // BOUTTON
 void addbouton(game_t *game);
 button_t *creat_button(sfRectangleShape *rect, sfIntRect btrect,
-sfVector2f pos);
+sfVector2f pos, sfTexture *Texture);
+void change_state(button_t *button, sfRenderWindow *window);
 void quite_game(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game);
+game_t *game);
 void option_game(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game);
+game_t *game);
+void lunch_game(button_t *boutton, sfRenderWindow *window,
+game_t *game);
 void back_menu(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game);
+game_t *game);
 void change_up_input(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game);
+game_t *game);
 void change_down_input(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game);
+game_t *game);
 void change_left_input(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game);
+game_t *game);
 void change_rigth_input(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game);
+game_t *game);
 void change_attak_input(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game);
+game_t *game);
 void change_dash_input(button_t *boutton, sfRenderWindow *window,
-sfEvent event, game_t *game);
-void go_pause(game_t *game);
+game_t *game);
+void change_comp_input(button_t *boutton, sfRenderWindow *window,
+game_t *game);
+void change_inv_input(button_t *boutton, sfRenderWindow *window,
+game_t *game);
 button_t **initpauseboutton(void);
+void slider_music_volume(button_t *boutton, sfRenderWindow *window,
+game_t *game);
+
+// COMP
+comp_t *comp_creat(sfRectangleShape *rect, sfIntRect ctrect,
+sfVector2f pos);
+void addcomp(game_t *game);
+void display_comp(comp_t *comp, sfRenderWindow *window,
+game_t *game);
+void get_comp_buf(comp_t *comp, sfRenderWindow *window,
+game_t *game);
+void check_comp_available(int id, game_t *game, comp_t **comp);
+void dmg_comp_cost_one_tow(comp_t **damage);
+void dmg_comp_cost_three_four(comp_t **damage);
+void dmg_comp_cost_five(comp_t **damage);
+void tank_comp_cost_one_tow(comp_t **tank);
+void tank_comp_cost_three_four(comp_t **tank);
+void tank_comp_cost_five(comp_t **tank);
+void special_comp_cost_one_tow(comp_t **special);
+void special_comp_cost_three_four(comp_t **special);
+void special_comp_cost_five(comp_t **special);
+comp_t **init_damage_comp(void);
+comp_t **init_tank_comp(void);
+comp_t **init_get_comp_buf(void);
 
 // MENU
-void main_menu(sfRenderWindow *window, game_t *game, sfEvent event);
-void pause_menu(sfRenderWindow *window, game_t *game, sfEvent event);
-void option(sfRenderWindow *window, game_t *game, sfEvent event);
+void main_menu(sfRenderWindow *window, game_t *game);
+void pause_menu(sfRenderWindow *window, game_t *game);
+void comp_menu(sfRenderWindow *window, game_t *game);
+void inv_menu(sfRenderWindow *window, game_t *game, sfEvent event);
+void option(sfRenderWindow *window, game_t *game);
 button_t **initstartboutton(void);
 button_t **initsettingsboutton(void);
+button_t **initcompboutton(void);
+button_t **initinvboutton(void);
 
 // UTILS
 float get_time_sec(sfClock *clock);
@@ -204,12 +304,16 @@ void game_loop(sfRenderWindow *window, sfEvent event);
 void game_event(sfRenderWindow *window, sfEvent event, game_t *game);
 void update_game(game_t *game);
 void apply_game(sfRenderWindow *window, game_t *game);
+void update_delta_time(game_t *game);
 void free_game(game_t *game);
 
 // INPUTS
 input_t *create_inputs(void);
 void change_input(sfRenderWindow *window, game_t *game, input_t *input);
 int get_action_id(input_t *inputs, action_t act);
+void go_pause(game_t *game);
+void go_comp(game_t *game);
+void go_inv(game_t *game);
 
 // PLAYER
 player_t *create_player(void);
