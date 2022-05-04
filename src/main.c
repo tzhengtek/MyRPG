@@ -21,8 +21,8 @@ int main(int ac, char **av, char **env)
         my_printf("can't run csfml without env\n");
         return 84;
     }
-    // generate_town();
-    show_dialogue(av);
+    generate_town();
+    // show_dialogue(av);
     //get_map_from_csv(av[1]);
     // create_window();
     return 0;

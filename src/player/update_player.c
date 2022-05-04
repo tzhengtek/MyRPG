@@ -28,6 +28,12 @@ sfBool can_move(player_t *player)
     return sfFalse;
 }
 
+void update_player_hitbox(player_t *player)
+{
+    player->hitbox.left = player->obj->pos.x + MOVE_HITBOX.x;
+    player->hitbox.top = player->obj->pos.y + MOVE_HITBOX.y;
+}
+
 void update_player(game_t *game)
 {
     float dtime = (get_time_sec(game->clock) - game->player->dtime) * 60;
@@ -36,7 +42,11 @@ void update_player(game_t *game)
         game->player->move(game->player, game->inputs, game, dtime);
     player_attack(game, game->player, game->clock);
     game->player->obj->pos.x += game->player->obj->vel.x * dtime;
+    update_player_hitbox(game->player);
     game->player->obj->pos.y += game->player->obj->vel.y * dtime;
+    update_player_hitbox(game->player);
+    update_player_anim(game->player, game);
+    update_particles(game, game->player->walk_particle);
     regenerate_stamina(game->player, game->clock, dtime);
     update_bar(game->player->stamina_bar,
                 game->player->stamina, game->player->max_stamina);

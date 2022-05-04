@@ -24,8 +24,8 @@ void create_show_slash(attack_t *slash)
     slash->show = malloc(sizeof(sfCircleShape *) * 2);
     slash->show[0] = sfCircleShape_create();
     sfCircleShape_setPosition(slash->show[0],
-        (sfVector2f){slash->hitbox[0].x - 20, slash->hitbox[0].y - 20});
-    sfCircleShape_setRadius(slash->show[0], 20);
+        (sfVector2f){slash->hitbox[0].x - 35, slash->hitbox[0].y - 35});
+    sfCircleShape_setRadius(slash->show[0], 35);
     sfCircleShape_setFillColor(slash->show[0], sfYellow);
     slash->show[1] = NULL;
 }
@@ -39,7 +39,7 @@ attack_t *create_slash(player_t *player)
         player->att_range.x + player->att_range.radius * cosf(0);
     slash->hitbox[0].y =
         player->att_range.y + player->att_range.radius * sinf(0);
-    slash->hitbox[0].radius = 20;
+    slash->hitbox[0].radius = 35;
     slash->hitbox[1] = (circle_t){-1, -1, -1};
     slash->activate = sfFalse;
     slash->damage = 10;

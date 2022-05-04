@@ -23,6 +23,9 @@ game_t *create_game(void)
     game->soundvolume = 50.0;
     game->music_volume = 50.0;
     game->game_status = START;
+    game->view = sfView_create();
+    sfView_setSize(game->view, (sfVector2f){1280, 720});
+    sfView_setCenter(game->view, (sfVector2f){1280 / 2, 720 / 2});
     addbouton(game);
     addcomp(game);
     return game;
@@ -31,7 +34,7 @@ game_t *create_game(void)
 void the_game(sfRenderWindow *window, sfEvent event, game_t *game)
 {
     if (get_time_sec(game->clock) - game->last_time > 1 / FPS) {
-        sfRenderWindow_clear(window, sfBlack);
+        sfRenderWindow_clear(window, sfRed);
         update_game(game);
         apply_game(window, game);
         game->last_time = get_time_sec(game->clock);

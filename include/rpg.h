@@ -16,6 +16,11 @@ static const int MENUBT = 2;
 static const int WIDTH = 1280;
 static const int HEIGHT = 720;
 static const int FPS = 60;
+static const int TILE = 40;
+
+static const int P_SIZE = 100;
+static const sfVector2f MOVE_HITBOX = {35, 25};
+static const sfVector2f PLAYER_HITBOX = {30, 55};
 
 typedef struct game_s game_t;
 typedef struct player_s player_t;
@@ -63,6 +68,14 @@ typedef struct inventory_s {
     item_t **iteminv;
     item_t **itemekip;
 } inventory_t;
+typedef enum anim_state_e {
+    MOVE,
+    IDLE,
+    DODGE,
+    ATTACK1,
+    ATTACK2,
+    ATTACK3
+} anim_state_t;
 
 typedef enum att_state_e {
     inactive,
@@ -124,6 +137,17 @@ typedef struct levl_s {
     int max_xp;
 } levl_t;
 
+typedef struct particle_s {
+    sfRectangleShape **particles;
+    float last_time;
+} particle_t;
+
+typedef struct player_anim_s {
+    sfIntRect texture_rect;
+    float last_time;
+    anim_state_t last_anim;
+} player_anim_t;
+
 struct player_s {
     gameobject_t *obj;
     sfIntRect hitbox;
@@ -131,6 +155,8 @@ struct player_s {
     dodge_t dodge;
     levl_t levl;
     float shield;
+    sfTexture *spritesheet;
+    player_anim_t anims;
     float speed;
     float dodge_speed;
     float dtime;
@@ -148,6 +174,7 @@ struct player_s {
     attack_t *attack1;
     attack_t *attack2;
     attack_t *attack3;
+    particle_t **walk_particle;
     void (*move)(player_t *, input_t *, game_t *, float);
 };
 
@@ -222,8 +249,8 @@ struct game_s {
     float soundvolume;
     float music_volume;
     int game_status;
+    sfView *view;
 };
-
 
 // BOUTTON
 void addbouton(game_t *game);
@@ -295,6 +322,7 @@ button_t **initinvboutton(void);
 float get_time_sec(sfClock *clock);
 sfVector2f mouse_position(sfRenderWindow *window);
 sfBool is_in_square(sfVector2f pos, sfFloatRect rect);
+void move_rect(sfIntRect *rect, int offset, int max_value);
 
 // WINDOW
 int create_window(void);
@@ -339,11 +367,24 @@ void startup_attack(game_t *game, player_t *player, sfClock *clock);
 void player_attack(game_t *game, player_t *player, sfClock *clock);
 attack_t *create_slash(player_t *player);
 attack_t *create_pierce_attack(player_t *player);
+// ANIMATIONS
+void update_player_anim(player_t *player, game_t *game);
+void update_player_attack_anim(player_t *player, game_t *game);
+void update_player_attack1_anim(player_t *player, game_t *game);
+void update_player_attack2_anim(player_t *player, game_t *game);
+// PARTICLE
+particle_t **particle_list_append(particle_t **list, particle_t *append);
+void particle_list_pop(particle_t **list, int id);
+particle_t *create_walk_particle(game_t *game, player_t *player);
+void update_particles(game_t *game, particle_t **particles);
+void apply_particles
+(sfRenderWindow *window, game_t *game, particle_t **particles);
+void free_particle(particle_t *particle);
 
 // BAR
 bar_t *create_bar
 (sfVector2f pos, sfVector2f size, sfColor over, sfColor under);
-void apply_bar(bar_t *bar, sfRenderWindow *window);
+void apply_bar(game_t *game, bar_t *bar, sfRenderWindow *window);
 void update_bar(bar_t *bar, float current, float max);
 void free_bar(bar_t *bar);
 

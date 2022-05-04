@@ -36,12 +36,11 @@ void player_attack(game_t *game, player_t *player, sfClock *clock)
 
 void create_attacks(player_t *player)
 {
-    int range = sqrtf(powf(player->hitbox.width / 2, 2) +
-                        powf(player->hitbox.height / 2, 2));
+    int range = 20;
 
     player->att_range =
         (circle_t){player->obj->pos.x + player->hitbox.width / 2,
-                player->obj->pos.y + (player->hitbox.height / 2) - 5, range};
+                player->obj->pos.y + (player->hitbox.height / 2) - 3, range};
     player->attack1 = create_slash(player);
     player->attack2 = create_slash(player);
     player->attack3 = create_pierce_attack(player);

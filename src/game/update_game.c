@@ -35,13 +35,13 @@ void print_input(input_t input)
 
 void update_game(game_t *game)
 {
-    for (int i = 0; game->inputs[i].action != null; i++) {
-        print_input(game->inputs[i]);
-    }
-    my_printf("\n");
+    // for (int i = 0; game->inputs[i].action != null; i++) {
+    //     print_input(game->inputs[i]);
+    // }
+    // my_printf("\n");
     update_player(game);
     sfRectangleShape_setPosition
         (game->player->obj->rect, game->player->obj->pos);
-    printf("%f, %f\n", game->player->obj->pos.x, game->player->obj->pos.y);
-    printf("%f\n", game->player->stamina);
+    // printf("%f, %f\n", game->player->obj->pos.x, game->player->obj->pos.y);
+    // printf("%f\n", game->player->stamina);
 }

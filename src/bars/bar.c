@@ -25,8 +25,14 @@ bar_t *create_bar
     return bar;
 }
 
-void apply_bar(bar_t *bar, sfRenderWindow *window)
+void apply_bar(game_t *game, bar_t *bar, sfRenderWindow *window)
 {
+    sfVector2f cam_pos = sfView_getCenter(game->view);
+    sfVector2f pos = {(bar->pos.x - 1280 / 2) + cam_pos.x,
+                        (bar->pos.y - 720 / 2) + cam_pos.y};
+
+    sfRectangleShape_setPosition(bar->over, pos);
+    sfRectangleShape_setPosition(bar->under, pos);
     sfRenderWindow_drawRectangleShape(window, bar->under, NULL);
     sfRenderWindow_drawRectangleShape(window, bar->over, NULL);
 }
