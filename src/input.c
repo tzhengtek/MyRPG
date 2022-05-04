@@ -38,7 +38,7 @@ input_t *create_inputs(void)
     return inputs;
 }
 
-int get_next_inputs(sfRenderWindow *window, game_t *game, input_t *input)
+int get_next_inputs(sfRenderWindow *window, input_t *input)
 {
     sfEvent event;
     while (sfRenderWindow_pollEvent(window, &event)) {
@@ -72,7 +72,7 @@ void change_input(sfRenderWindow *window, game_t *game, input_t *input)
     sfKeyCode last = input->key;
 
     while (get_time_sec(game->clock) - t < wait) {
-        if (get_next_inputs(window, game, input) == 1) {
+        if (get_next_inputs(window, input) == 1) {
             check_key_ok(game, input, last);
             return;
         }

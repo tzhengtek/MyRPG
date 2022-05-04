@@ -8,7 +8,7 @@
 #include "rpg.h"
 #include <stdio.h>
 
-void option(sfRenderWindow *window, game_t *game, sfEvent event)
+void option(sfRenderWindow *window, game_t *game)
 {
     sfRenderWindow_clear(window, sfBlack);
     for (int i = 0; game->bouttons.setingsbouton[i] != NULL; i++) {

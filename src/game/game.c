@@ -6,6 +6,7 @@
 */
 
 #include "rpg.h"
+#include "my.h"
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -59,19 +60,19 @@ void game_loop(sfRenderWindow *window, sfEvent event)
     while (sfRenderWindow_isOpen(window)) {
         game_event(window, event, game);
         if (game->game_status == START)
-            main_menu(window, game, event);
+            main_menu(window, game);
         if (game->game_status == OPTION)
-            option(window, game, event);
+            option(window, game);
         if (game->game_status == GAME)
             the_game(window, event, game);
         if (game->game_status == PAUSE)
-            pause_menu(window, game, event);
+            pause_menu(window, game);
         if (game->game_status == END) {}
             //end_menu(window, game);
         if (game->game_status == INV)
             inv_menu(window, game, event);
         if (game->game_status == COMP)
-            comp_menu(window, game, event);
+            comp_menu(window, game);
     }
     free_game(game);
 }

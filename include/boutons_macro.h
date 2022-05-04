@@ -41,6 +41,7 @@
 
     // sprite_sheet_data
     static const char SPRITE_SHEET[17] = "asset/buttons.png";
+    static const float BT_SCALE = 1.75;
     static const int BIG_BT_WIDTH = 80;
     static const int BIG_BT_HEIGHT = 32;
     static const int BT_PLAY_LEFT = 0;

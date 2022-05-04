@@ -55,3 +55,26 @@ game_t *game)
     boutton->is_on == sfTrue)
         boutton->is_on = sfFalse;
 }
+
+void slider_music_volume(button_t *boutton, sfRenderWindow *window,
+game_t *game)
+{
+    sfVector2f mouse_pos = mouse_position(window);
+    if (is_in_square(mouse_pos,
+    sfRectangleShape_getGlobalBounds(boutton->rect)) == sfTrue)
+        if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue)
+            boutton->is_on = sfTrue;
+    if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue
+    && boutton->is_on == sfTrue) {
+        boutton->pos.x = mouse_pos.x;
+    }
+    if (boutton->pos.x < 150)
+        boutton->pos.x = 150;
+    if (boutton->pos.x > 350)
+        boutton->pos.x = 350;
+    if (sfMouse_isButtonPressed(sfMouseLeft) == sfFalse &&
+    boutton->is_on == sfTrue)
+        boutton->is_on = sfFalse;
+    game->music_volume = ((boutton->pos.x - 150) * 100 / (350 - 150));
+    sfRectangleShape_setPosition(boutton->rect, boutton->pos);
+}

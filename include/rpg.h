@@ -255,16 +255,37 @@ game_t *game);
 void change_inv_input(button_t *boutton, sfRenderWindow *window,
 game_t *game);
 button_t **initpauseboutton(void);
+void slider_music_volume(button_t *boutton, sfRenderWindow *window,
+game_t *game);
 
 // COMP
+comp_t *comp_creat(sfRectangleShape *rect, sfIntRect ctrect,
+sfVector2f pos);
 void addcomp(game_t *game);
+void display_comp(comp_t *comp, sfRenderWindow *window,
+game_t *game);
+void get_comp_buf(comp_t *comp, sfRenderWindow *window,
+game_t *game);
+void check_comp_available(int id, game_t *game, comp_t **comp);
+void dmg_comp_cost_one_tow(comp_t **damage);
+void dmg_comp_cost_three_four(comp_t **damage);
+void dmg_comp_cost_five(comp_t **damage);
+void tank_comp_cost_one_tow(comp_t **tank);
+void tank_comp_cost_three_four(comp_t **tank);
+void tank_comp_cost_five(comp_t **tank);
+void special_comp_cost_one_tow(comp_t **special);
+void special_comp_cost_three_four(comp_t **special);
+void special_comp_cost_five(comp_t **special);
+comp_t **init_damage_comp(void);
+comp_t **init_tank_comp(void);
+comp_t **init_get_comp_buf(void);
 
 // MENU
-void main_menu(sfRenderWindow *window, game_t *game, sfEvent event);
-void pause_menu(sfRenderWindow *window, game_t *game, sfEvent event);
-void comp_menu(sfRenderWindow *window, game_t *game, sfEvent event);
+void main_menu(sfRenderWindow *window, game_t *game);
+void pause_menu(sfRenderWindow *window, game_t *game);
+void comp_menu(sfRenderWindow *window, game_t *game);
 void inv_menu(sfRenderWindow *window, game_t *game, sfEvent event);
-void option(sfRenderWindow *window, game_t *game, sfEvent event);
+void option(sfRenderWindow *window, game_t *game);
 button_t **initstartboutton(void);
 button_t **initsettingsboutton(void);
 button_t **initcompboutton(void);

@@ -10,27 +10,8 @@
 #include <stdlib.h>
 #include "boutons_macro.h"
 
-void back_menu(button_t *boutton, sfRenderWindow *window,
-game_t *game)
+void initpause_lunch_quit(button_t **pause)
 {
-    sfVector2f mouse_pos = mouse_position(window);
-    if (is_in_square(mouse_pos,
-    sfRectangleShape_getGlobalBounds(boutton->rect)) == sfTrue) {
-        if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue) {
-            boutton->is_on = sfTrue;
-        } else if (boutton->is_on == sfTrue) {
-            boutton->is_on = sfFalse;
-            game->game_status = START;
-        } else
-            boutton->is_on = sfFalse;
-    } else
-        boutton->is_on = sfFalse;
-}
-
-button_t **initpauseboutton(void)
-{
-    button_t **pause = malloc(sizeof(button_t*) * (NBR_BT_PAUSE + 1));
-
     pause[0] = creat_button(sfRectangleShape_create(),
     (sfIntRect){BT_QUIT_LEFT, BT_QUIT_TOP, BIG_BT_WIDTH, BIG_BT_HEIGHT},
     (sfVector2f){POS_X_PAUSE_QUIT, POS_Y_PAUSE_BT},
@@ -43,6 +24,13 @@ button_t **initpauseboutton(void)
     sfTexture_createFromFile(SPRITE_SHEET, NULL));
     pause[1]->action = option_game;
     pause[1]->update = change_state;
+}
+
+button_t **initpauseboutton(void)
+{
+    button_t **pause = malloc(sizeof(button_t*) * (NBR_BT_PAUSE + 1));
+
+    initpause_lunch_quit(pause);
     pause[2] = creat_button(sfRectangleShape_create(),
     (sfIntRect){0, 0, BIG_BT_WIDTH, BIG_BT_HEIGHT},
     (sfVector2f){POS_X_PAUSE_MENU, POS_Y_PAUSE_BT},

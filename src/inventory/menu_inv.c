@@ -31,6 +31,25 @@ void go_inv(game_t *game)
     }
 }
 
+void follow_mouse(button_t *boutton, sfRenderWindow *window,
+game_t *game)
+{
+    sfVector2f mouse_pos = mouse_position(window);
+    if (is_in_square(mouse_pos,
+    sfRectangleShape_getGlobalBounds(boutton->rect)) == sfTrue)
+        if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue)
+            boutton->is_on = sfTrue;
+    if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue
+    && boutton->is_on == sfTrue) {
+        boutton->pos.y = mouse_pos.y;
+        boutton->pos.x = mouse_pos.x;
+    }
+    if (sfMouse_isButtonPressed(sfMouseLeft) == sfFalse &&
+    boutton->is_on == sfTrue)
+        boutton->is_on = sfFalse;
+    sfRectangleShape_setPosition(boutton->rect, boutton->pos);
+}
+
 void inv_menu(sfRenderWindow *window, game_t *game, sfEvent event)
 {
     sfRenderWindow_clear(window, sfBlack);

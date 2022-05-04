@@ -12,8 +12,7 @@
 
 void init_button_values(button_t *boutton)
 {
-    sfRectangleShape_setFillColor(boutton->rect, sfRed);
-    sfRectangleShape_setScale(boutton->rect, (sfVector2f){1.75, 1.75});
+    sfRectangleShape_setScale(boutton->rect, (sfVector2f){BT_SCALE, BT_SCALE});
     sfRectangleShape_setPosition(boutton->rect, boutton->pos);
     sfRectangleShape_setSize(boutton->rect,
     (sfVector2f){BIG_BT_WIDTH, BIG_BT_HEIGHT});
@@ -24,6 +23,7 @@ button_t *creat_button(sfRectangleShape *rect, sfIntRect btrect,
 sfVector2f pos, sfTexture *Texture)
 {
     button_t *boutton = malloc(sizeof(button_t));
+
     boutton->rect = rect;
     boutton->pos = pos;
     boutton->spritesheet = Texture;

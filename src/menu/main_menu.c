@@ -7,7 +7,7 @@
 
 #include "rpg.h"
 
-void main_menu(sfRenderWindow *window, game_t *game, sfEvent event)
+void main_menu(sfRenderWindow *window, game_t *game)
 {
     sfRenderWindow_clear(window, sfBlack);
     for (int i = 0; game->bouttons.startbouton[i] != NULL; i++) {
