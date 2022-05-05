@@ -13,7 +13,7 @@
 static void condition_create_random_map
 (float **result, int i, int j, int **map)
 {
-    if (result[i][j] > 0.3 && result[i][j] < 0.7)
+    if (result[i][j] > INTERVAL_1 && result[i][j] < INTERVAL_2)
         map[i][j] = GRASS;
     else
         map[i][j] = DIRT;

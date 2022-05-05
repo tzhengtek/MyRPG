@@ -27,8 +27,8 @@ static void create_object_condition(map_t *map, tile_t **obj, sfTexture *sp)
 {
     if (map->map[map->y][map->x] != -1) {
         obj[map->tmp]->obj = create_gameobject();
-        obj[map->tmp]->obj->pos.x = map->y;
-        obj[map->tmp]->obj->pos.y = map->x;
+        obj[map->tmp]->obj->pos.y = map->y;
+        obj[map->tmp]->obj->pos.x = map->x;
         obj[map->tmp]->id = map->map[map->y][map->x];
         get_rect_from_spritesheet(obj, map, sp);
         map->tmp++;

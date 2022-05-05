@@ -39,8 +39,8 @@ void free_layer(layer_t *layer)
 void free_town
 (sfVector2i *center, layer_t *layer, building_t **stock, sfVector2i **list)
 {
+    free_layer(layer);
     free(center);
-    sfTexture_destroy(layer->sp);
     free(layer);
     for (int i = 0; stock[i] != NULL; i++)
         free_building(stock[i]);
@@ -48,6 +48,7 @@ void free_town
     for (int i = 0; list[i] != NULL; i++)
         free(list[i]);
     free(list);
+    // sfTexture_destroy(layer->sp);
 }
 
 void free_object(tile_t ***obj)

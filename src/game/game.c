@@ -6,6 +6,7 @@
 */
 
 #include "rpg.h"
+#include "map.h"
 #include "my.h"
 #include <stdlib.h>
 #include <stdio.h>
@@ -31,27 +32,20 @@ game_t *create_game(void)
     return game;
 }
 
-void the_game(sfRenderWindow *window, sfEvent event, game_t *game)
+void the_game
+(sfRenderWindow *window, sfEvent event, game_t *game, game_map_t *game_map)
 {
     if (get_time_sec(game->clock) - game->last_time > 1 / FPS) {
-        sfRenderWindow_clear(window, sfRed);
+        sfRenderWindow_clear(window, sfBlack);
+        draw_layer(game_map->obj[0], window, game);
         update_game(game);
         apply_game(window, game);
         game->last_time = get_time_sec(game->clock);
         go_pause(game);
         go_comp(game);
         go_inv(game);
-        my_printf("STAT\n");
-        my_printf("DAMAGE\n");
-        my_printf("C1 = %1.2f, ", game->player->attack1->damage);
-        my_printf("C2 = %1.2f, ", game->player->attack2->damage);
-        my_printf("C3 = %1.2f\n", game->player->attack3->damage);
-        my_printf("TANKIE\n");
-        my_printf("hp = %1.2f, ", game->player->hp);
-        my_printf("armor = %1.2f\n", game->player->shield);
-        my_printf("SPECIAL\n");
-        my_printf("speed = %1.2f, ", game->player->speed);
-        my_printf("max_stamina = %1.2f\n", game->player->max_stamina);
+        for (int i = 1; game_map->obj[i] != NULL; i++)
+            draw_layer(game_map->obj[i], window, game);
         sfRenderWindow_display(window);
     }
 }
@@ -59,6 +53,7 @@ void the_game(sfRenderWindow *window, sfEvent event, game_t *game)
 void game_loop(sfRenderWindow *window, sfEvent event)
 {
     game_t *game = create_game();
+    game_map_t *game_map = generate_town();
 
     while (sfRenderWindow_isOpen(window)) {
         game_event(window, event, game);
@@ -67,7 +62,7 @@ void game_loop(sfRenderWindow *window, sfEvent event)
         if (game->game_status == OPTION)
             option(window, game);
         if (game->game_status == GAME)
-            the_game(window, event, game);
+            the_game(window, event, game, game_map);
         if (game->game_status == PAUSE)
             pause_menu(window, game);
         if (game->game_status == END) {}
@@ -77,5 +72,7 @@ void game_loop(sfRenderWindow *window, sfEvent event)
         if (game->game_status == COMP)
             comp_menu(window, game);
     }
+    sfTexture_destroy(game_map->sp);
+    free_object(game_map->obj);
     free_game(game);
 }

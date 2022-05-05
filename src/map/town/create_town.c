@@ -22,15 +22,6 @@ void print_map(int **array, int line, int cols)
     }
 }
 
-void create_window_building(layer_t *layer)
-{
-    tile_t ***obj = create_object_layer(layer);
-
-    free_layer(layer);
-    create_video_better_than_mathieu(obj);
-    free_object(obj);
-}
-
 void put_intersection_road(layer_t *layer)
 {
     for (int y = 0; layer->bg[y] != NULL; y++) {
@@ -45,29 +36,56 @@ int get_random_line(void)
     int random = 0;
 
     srand((uintptr_t)seed);
-    random = rand() % (100 - 50 + 1) + 50;
+    random = rand() % (70 - 30 + 1) + 30;
     free(seed);
     return random;
 }
 
-void generate_town(void)
+bool **create_map_colision(layer_t *layer)
+{
+    bool **colision = malloc(sizeof(bool *) * SIZE_MAP_Y);
+    linked_t *list = NULL;
+
+    for (int i = 0; i < SIZE_MAP_Y; i++)
+        colision[i] = malloc(sizeof(bool) * SIZE_MAP_X);
+    for (int i = 0; layer->map_town[i] != NULL; i++) {
+        for (int j = 0; layer->map_town[i][j] != END_INT; j++) {
+            if (layer->map_town[i][j] != -1)
+                colision[i][j] = true;
+            else
+                colision[i][j] = false;
+        }
+    }
+}
+
+game_map_t *create_game_map(layer_t *layer)
+{
+    game_map_t *game_map = malloc(sizeof(game_map_t));
+
+    game_map->obj = create_object_layer(layer);
+    game_map->sp = sfTexture_createFromFile("maps/road.png", NULL);
+    game_map->colision = create_map_colision(layer);
+    return game_map;
+}
+
+game_map_t *generate_town(void)
 {
     int line = get_random_line();
-    // int cols = rand() % (line - (line - 5) + 1) + (line - 5);
-    line = 44;
-    int cols = 80;
+    int cols = rand() % (line - (line - 5) + 1) + (line - 5);
     building_t **stock = create_stock();
     layer_t *layer = create_layer(cols, line);
     sfVector2i *center = get_center_town(line, cols);
     sfVector2i **list = NULL;
+    game_map_t *game_map = NULL;
 
     if (layer->town == NULL || center == NULL)
-        return;
+        return NULL;
     layer->town[center->y][center->x] = 1;
     list = get_center_building(layer, center, stock);
     place_building(stock, layer, list);
     put_intersection_road(layer);
     put_different_layer(layer, line, cols);
-    create_window_building(layer);
+    game_map = create_game_map(layer);
     free_town(center, layer, stock, list);
+    return game_map;
 }
