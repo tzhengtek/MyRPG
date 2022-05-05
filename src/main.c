@@ -23,7 +23,7 @@ int main(int ac, char **av, char **env)
         return 84;
     }
     // game_map_t *game = generate_map();
-    // show_dialogue(av);
+    // show_dialogue(av[1]);
     //get_map_from_csv(av[1]);
     create_window();
     return 0;

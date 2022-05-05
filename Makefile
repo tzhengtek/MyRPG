@@ -88,6 +88,9 @@ SRC	=	src/main.c										\
 		src/particle/walk_particle.c					\
 		src/particle/particle_list.c					\
 		src/game/collide.c								\
+		src/dialogue/create_dialogue.c					\
+		src/dialogue/dialogue_text.c					\
+		src/dialogue/dialogue_utils.c					\
 
 OBJ	=	$(SRC:.c=.o)
 
