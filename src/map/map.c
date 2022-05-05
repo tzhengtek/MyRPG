@@ -13,24 +13,33 @@
 #include "macro_layer.h"
 #include "map.h"
 
-static void draw_layer(tile_t **obj, sfRenderWindow *window)
+void draw_layer(tile_t **obj, sfRenderWindow *window, game_t *game)
 {
     float x = 0;
     float y = 0;
+    sfVector2f pos = sfView_getCenter(game->view);
+    sfIntRect rectangle =
+    {pos.x - (WIDTH / 2), pos.y - (HEIGHT / 2), WIDTH, HEIGHT};
+    pos.x -= (WIDTH / 2);
+    pos.y -= (HEIGHT / 2);
+    sfIntRect rect;
 
     for (int j = 0; obj[j] != NULL; j++) {
         x = obj[j]->obj->pos.x * SIZE;
         y = obj[j]->obj->pos.y * SIZE;
-        sfRectangleShape_setPosition(obj[j]->obj->rect, (sfVector2f){y, x});
-        sfRenderWindow_drawRectangleShape(window, obj[j]->obj->rect, NULL);
+        rect = (sfIntRect) {x, y, SIZE, SIZE};
+        if (collide_rects(pos, rectangle, (sfVector2f) {x, y}, rect) == sfTrue) {
+            sfRectangleShape_setPosition(obj[j]->obj->rect, (sfVector2f){x, y});
+            sfRenderWindow_drawRectangleShape(window, obj[j]->obj->rect, NULL);
+        }
     }
 }
 
 static void loop(sfRenderWindow *window, sfEvent *event, tile_t ***obj)
 {
     window_event(window, event);
-    for (int i = 0; obj[i] != NULL; i++)
-        draw_layer(obj[i], window);
+    // for (int i = 0; obj[i] != NULL; i++)
+        // draw_layer(obj[i], window);
     sfRenderWindow_display(window);
     sfRenderWindow_clear(window, sfBlack);
 }

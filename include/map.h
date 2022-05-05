@@ -9,6 +9,7 @@
 
     #define MAP_H_
 
+    #include <stdbool.h>
     #include "rpg.h"
 
 typedef enum direction_e {
@@ -57,6 +58,12 @@ typedef struct tile_s {
     int id;
 } tile_t;
 
+typedef struct game_map_s {
+    tile_t ***obj;
+    sfTexture *sp;
+    bool **colision;
+} game_map_t;
+
 typedef struct linked_s {
     int x;
     int y;
@@ -82,7 +89,7 @@ sfIntRect create_rect(int top, int left, int width, int height);
 int count_nb_object(int **map);
 int count_obj(int *map, int count);
 
-void generate_town(void);
+game_map_t *generate_town(void);
 map_t *create_map(void);
 int get_map_from_csv(char *filepath);
 void free_stock_map(map_t *map);
@@ -174,5 +181,10 @@ void put_road_path(linked_t *list_house, linked_t *list_size, layer_t *layer);
 void place_building
 (building_t **stock, layer_t *layer, sfVector2i **list);
 void place_intersection_path(layer_t *layer, int x, int y);
+
+void draw_layer(tile_t **obj, sfRenderWindow *window, game_t *game);
+
+sfBool collide_rects
+(sfVector2f pos1, sfIntRect rect1, sfVector2f pos2, sfIntRect rect2);
 
 #endif
