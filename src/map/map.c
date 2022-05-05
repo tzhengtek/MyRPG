@@ -39,7 +39,7 @@ static void loop(sfRenderWindow *window, sfEvent *event, tile_t ***obj)
 {
     window_event(window, event);
     // for (int i = 0; obj[i] != NULL; i++)
-        // draw_layer(obj[i], window);
+    //     draw_layer(obj[i], window);
     sfRenderWindow_display(window);
     sfRenderWindow_clear(window, sfBlack);
 }

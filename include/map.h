@@ -59,6 +59,12 @@ typedef struct tile_s {
     int id;
 } tile_t;
 
+typedef struct final_map_s {
+    int **colision;
+    int **map;
+    int **map_town;
+} final_map_t;
+
 typedef struct game_map_s {
     tile_t ***obj;
     sfTexture *sp;
@@ -90,7 +96,7 @@ sfIntRect create_rect(int top, int left, int width, int height);
 int count_nb_object(int **map);
 int count_obj(int *map, int count);
 
-game_map_t *generate_town(void);
+layer_t *generate_town(int line, int cols, int **colision);
 map_t *create_map(void);
 int get_map_from_csv(char *filepath);
 void free_stock_map(map_t *map);
@@ -114,7 +120,7 @@ sfVector2i *get_center_town(int line, int cols);
 
 void free_building(building_t *building);
 void free_town
-(sfVector2i *center, layer_t *layer, building_t **stock, sfVector2i **list);
+(sfVector2i *center, building_t **stock, sfVector2i **list);
 void free_object(tile_t ***obj);
 
 int **create_int_array(int x, int y, int content, int limit);
@@ -172,20 +178,27 @@ int **get_map_perlin_noise(void);
 
 void free_layer(layer_t *layer);
 
-void put_different_layer(layer_t *layer, int line, int cols);
+void put_different_layer(layer_t *map, layer_t *town, int line, int cols);
 
 void move_pos(int **bg, sfVector2i *pos);
 int nb_intersection(int **bg, int x, int y, int value);
 int check_all_road(int **bg);
 int *list_dir(int **bg, int x, int y);
-void put_road_path(linked_t *list_house, linked_t *list_size, layer_t *layer);
+void put_road_path
+(linked_t *list_house, linked_t *list_size, layer_t *layer, int **colision);
 void place_building
-(building_t **stock, layer_t *layer, sfVector2i **list);
+(building_t **stock, layer_t *layer, sfVector2i **list, int **colision);
 void place_intersection_path(layer_t *layer, int x, int y);
 
 void draw_layer(tile_t **obj, sfRenderWindow *window, game_t *game);
 
 sfBool collide_rects
 (sfVector2f pos1, sfIntRect rect1, sfVector2f pos2, sfIntRect rect2);
+
+linked_t *place_random_pos_building(int **town, sfVector2i size);
+
+game_map_t *generate_map(void);
+
+void free_array_int(int **map);
 
 #endif

@@ -24,15 +24,20 @@ static void put_layer(int **dest, int **src, sfVector2i pos, int limit)
     }
 }
 
-void put_different_layer(layer_t *layer, int line, int cols)
+void put_different_layer(layer_t *map, layer_t *town, int line, int cols)
 {
     sfVector2i pos;
     int select[2];
 
-    layer->map_town = create_int_array(SIZE_MAP_X, SIZE_MAP_Y, -1, END_INT);
-    select[0] = rand() % (SIZE_MAP_X - line);
-    select[1] = rand() % (SIZE_MAP_Y - cols);
-    pos = (sfVector2i) {select[0], select[1]};
-    put_layer(layer->map_town, layer->town, pos, END_INT);
-    put_layer(layer->map, layer->bg, pos, END_INT);
+    linked_t *list = place_random_pos_building(map->map_town, (sfVector2i) {cols, line});
+    int size = my_list_size(list);
+    int random = (rand() % size) + 1;
+    linked_t *tmp = list;
+
+    for (int i = 0; i < random - 1; i++)
+        tmp = tmp->next;
+    pos = (sfVector2i) {tmp->x, tmp->y};
+    put_layer(map->map_town, town->town, pos, END_INT);
+    put_layer(map->map, town->bg, pos, END_INT);
+    my_freelist(list);
 }

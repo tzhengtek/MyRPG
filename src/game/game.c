@@ -8,6 +8,7 @@
 #include "rpg.h"
 #include "map.h"
 #include "my.h"
+#include "macro_layer.h"
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -53,7 +54,7 @@ void the_game
 void game_loop(sfRenderWindow *window, sfEvent event)
 {
     game_t *game = create_game();
-    game_map_t *game_map = generate_town();
+    game_map_t *game_map = generate_map();
 
     while (sfRenderWindow_isOpen(window)) {
         game_event(window, event, game);
@@ -74,5 +75,9 @@ void game_loop(sfRenderWindow *window, sfEvent event)
     }
     sfTexture_destroy(game_map->sp);
     free_object(game_map->obj);
+    for (int i = 0; i < SIZE_MAP_Y; i++)
+        free(game_map->colision[i]);
+    free(game_map->colision);
+    free(game_map);
     free_game(game);
 }
