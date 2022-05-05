@@ -151,6 +151,7 @@ typedef struct player_anim_s {
 struct player_s {
     gameobject_t *obj;
     sfIntRect hitbox;
+    sfIntRect legs;
     sfVector2f last_dir;
     dodge_t dodge;
     levl_t levl;

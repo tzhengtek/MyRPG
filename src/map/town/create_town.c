@@ -56,6 +56,7 @@ bool **create_map_colision(layer_t *layer)
                 colision[i][j] = false;
         }
     }
+    return colision;
 }
 
 game_map_t *create_game_map(layer_t *layer)

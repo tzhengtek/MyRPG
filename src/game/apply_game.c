@@ -7,12 +7,21 @@
 
 #include "rpg.h"
 
+void update_camera(sfRenderWindow *window, game_t *game)
+{
+    sfVector2f cam = {(int)(game->player->obj->pos.x + (P_SIZE / 2)),
+                        (int)(game->player->obj->pos.y + (P_SIZE / 2))};
+
+    sfView_setCenter(game->view, cam);
+    sfRenderWindow_setView(window, game->view);
+}
+
 void apply_game(sfRenderWindow *window, game_t *game)
 {
-    sfRectangleShape *hitbox = sfRectangleShape_create();
-    sfRectangleShape_setPosition(hitbox, (sfVector2f){game->player->hitbox.left, game->player->hitbox.top});
-    sfRectangleShape_setSize(hitbox, (sfVector2f){game->player->hitbox.width, game->player->hitbox.height});
-    sfRectangleShape_setFillColor(hitbox, (sfColor){0, 0, 255, 75});
+    sfRectangleShape *legs = sfRectangleShape_create();
+    sfRectangleShape_setPosition(legs, (sfVector2f){game->player->legs.left, game->player->legs.top});
+    sfRectangleShape_setSize(legs, (sfVector2f){game->player->legs.width, game->player->legs.height});
+    sfRectangleShape_setFillColor(legs, (sfColor){0, 0, 255, 75});
     // if (game->player->invincible == sfTrue)
     //     sfRectangleShape_setFillColor(game->player->obj->rect, sfBlue);
     // else
@@ -35,8 +44,7 @@ void apply_game(sfRenderWindow *window, game_t *game)
                 (window, game->player->attack3->show[i], NULL);
     }
     apply_particles(window, game, game->player->walk_particle);
-    sfRenderWindow_drawRectangleShape(window, hitbox, NULL);
-    sfView_setCenter(game->view, (sfVector2f){game->player->obj->pos.x + (P_SIZE / 2), game->player->obj->pos.y + (P_SIZE / 2)});
-    sfRenderWindow_setView(window, game->view);
-    sfRectangleShape_destroy(hitbox);
+    sfRenderWindow_drawRectangleShape(window, legs, NULL);
+    update_camera(window, game);
+    sfRectangleShape_destroy(legs);
 }
