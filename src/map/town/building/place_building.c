@@ -73,7 +73,7 @@ static sfVector2i *random_building
 }
 
 void place_building
-(building_t **stock, layer_t *layer, sfVector2i **list, int **colision)
+(building_t **stock, layer_t *layer, sfVector2i **list)
 {
     int random = rand() % (10 - 5 + 1) + 5;
     int *select = NULL;
@@ -94,5 +94,5 @@ void place_building
         }
         free(select);
     }
-    put_road_path(list_house, list_size, layer, colision);
+    put_road_path(list_house, list_size, layer);
 }

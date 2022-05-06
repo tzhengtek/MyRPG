@@ -96,7 +96,7 @@ sfIntRect create_rect(int top, int left, int width, int height);
 int count_nb_object(int **map);
 int count_obj(int *map, int count);
 
-layer_t *generate_town(int line, int cols, int **colision);
+layer_t *generate_town(int line, int cols);
 map_t *create_map(void);
 int get_map_from_csv(char *filepath);
 void free_stock_map(map_t *map);
@@ -185,9 +185,9 @@ int nb_intersection(int **bg, int x, int y, int value);
 int check_all_road(int **bg);
 int *list_dir(int **bg, int x, int y);
 void put_road_path
-(linked_t *list_house, linked_t *list_size, layer_t *layer, int **colision);
+(linked_t *list_house, linked_t *list_size, layer_t *layer);
 void place_building
-(building_t **stock, layer_t *layer, sfVector2i **list, int **colision);
+(building_t **stock, layer_t *layer, sfVector2i **list);
 void place_intersection_path(layer_t *layer, int x, int y);
 
 void draw_layer(tile_t **obj, sfRenderWindow *window, game_t *game);
