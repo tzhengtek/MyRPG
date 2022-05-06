@@ -45,15 +45,6 @@ bool **create_map_colision(layer_t *layer)
                 colision[i][j] = false;
         }
     }
-    for (int i = 0; i < SIZE_MAP_Y; i++) {
-        for (int j = 0; j < SIZE_MAP_X; j++) {
-            if (colision[i][j] == true)
-                my_printf("1 ");
-            else
-                my_printf("0 ");
-        }
-        my_printf("\n");
-    }
     return colision;
 }
 
