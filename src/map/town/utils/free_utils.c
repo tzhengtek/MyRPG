@@ -34,6 +34,7 @@ void free_layer(layer_t *layer)
     free_array_int(layer->bg);
     free_array_int(layer->map_town);
     free_array_int(layer->map);
+    free_array_int(layer->colision);
 }
 
 void free_town

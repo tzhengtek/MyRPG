@@ -5,6 +5,7 @@
 ** walk_particle
 */
 
+#include <math.h>
 #include <stdlib.h>
 #include "rpg.h"
 
@@ -15,17 +16,6 @@ void set_random_color(sfRectangleShape *shape)
     sfColor color = {r, g, 17, 255};
 
     sfRectangleShape_setFillColor(shape, color);
-}
-
-void set_random_position(sfRectangleShape *shape, player_t *player)
-{
-    sfVector2f pos = {0, 0};
-
-    pos.x = player->hitbox.left + 2;
-    pos.x -= (rand() % 5);
-    pos.y = player->hitbox.top + player->hitbox.height - 3;
-    pos.y -= (rand() % 5);
-    sfRectangleShape_setPosition(shape, pos);
 }
 
 void fade_walk_particles

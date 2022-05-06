@@ -37,9 +37,8 @@ void the_game
 {
     if (get_time_sec(game->clock) - game->last_time > 1 / FPS) {
         sfRenderWindow_clear(window, sfBlack);
-        draw_layer(game_map->obj[0], window, game);
         update_game(game);
-        apply_game(window, game);
+        apply_game(window, game, game_map);
         game->last_time = get_time_sec(game->clock);
         go_pause(game);
         go_comp(game);

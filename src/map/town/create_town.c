@@ -50,11 +50,20 @@ bool **create_map_colision(layer_t *layer)
         colision[i] = malloc(sizeof(bool) * SIZE_MAP_X);
     for (int i = 0; layer->map_town[i] != NULL; i++) {
         for (int j = 0; layer->map_town[i][j] != END_INT; j++) {
-            if (layer->map_town[i][j] != -1)
-                colision[i][j] = true;
-            else
+            if (layer->colision[i][j] != 0)
                 colision[i][j] = false;
+            else
+                colision[i][j] = true;
         }
+    }
+    for (int i = 0; i < SIZE_MAP_Y; i++) {
+        for (int j = 0; j < SIZE_MAP_X; j++) {
+            if (colision[i][j] == true)
+                my_printf("1 ");
+            else
+                my_printf("0 ");
+        }
+        my_printf("\n");
     }
     return colision;
 }

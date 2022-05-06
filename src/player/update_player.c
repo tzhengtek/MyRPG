@@ -5,6 +5,7 @@
 ** update_player
 */
 
+#include <math.h>
 #include "rpg.h"
 
 void regenerate_stamina(player_t *player, sfClock *clock, float dtime)

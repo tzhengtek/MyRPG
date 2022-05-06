@@ -26,6 +26,7 @@ typedef struct count_s {
 
 typedef struct layer_s {
     int **map_town;
+    int **colision;
     int **map;
     int **town;
     int **bg;

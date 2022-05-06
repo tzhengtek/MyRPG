@@ -87,6 +87,7 @@ SRC	=	src/main.c										\
 		src/player/anims/update_player_attack2_anim.c	\
 		src/particle/walk_particle.c					\
 		src/particle/particle_list.c					\
+		src/particle/set_random_position.c				\
 		src/game/collide.c								\
 
 OBJ	=	$(SRC:.c=.o)

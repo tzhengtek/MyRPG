@@ -8,9 +8,9 @@
 #ifndef MACRO_LAYER_H_
     #define MACRO_LAYER_H_
 
-static const float SCALE = 30;
-static const float INTERVAL_1 = 0.25;
-static const float INTERVAL_2 = 0.80;
+static const float SCALE = 20;
+static const float INTERVAL_1 = 0.3;
+static const float INTERVAL_2 = 0.7;
 static const int END_INT = -2;
 static const int DIRT = 912;
 static const int GRASS = 900;

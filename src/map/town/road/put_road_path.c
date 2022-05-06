@@ -46,6 +46,21 @@ static void free_list(linked_t *size, linked_t *house, linked_t *door)
     my_freelist(house);
 }
 
+void place_building_colision(int **colision, linked_t *house, linked_t *size)
+{
+    linked_t *tmp = house;
+    linked_t *tmp2 = size;
+
+    while (tmp != NULL && tmp2 != NULL) {
+        for (int i = tmp->y + 2; i < tmp->y + tmp2->y; i++) {
+            for (int j = tmp->x; j < tmp->x + tmp2->x; j++)
+                colision[i][j] = 0;
+        }
+        tmp = tmp->next;
+        tmp2 = tmp2->next;
+    }
+}
+
 void put_road_path(linked_t *list_house, linked_t *list_size, layer_t *layer)
 {
     linked_t *tmp2 = list_size;
@@ -55,6 +70,7 @@ void put_road_path(linked_t *list_house, linked_t *list_size, layer_t *layer)
 
     pos.x = door->x;
     pos.y = door->y;
+    place_building_colision(layer->colision, list_house, list_size);
     while (check_all_road(layer->bg) != 0) {
         move_pos(layer->bg, &pos);
         door = check_intersection(layer, &pos, door);
