@@ -5,6 +5,7 @@
 ** update_player_anim
 */
 
+#include <math.h>
 #include <stdlib.h>
 #include "rpg.h"
 #include "player_anims.h"
@@ -23,8 +24,8 @@ sfBool is_attacking(player_t *player)
 
 sfBool is_moving(player_t *player)
 {
-    float x = abs(player->obj->vel.x);
-    float y = abs(player->obj->vel.y);
+    float x = fabs(player->obj->vel.x);
+    float y = fabs(player->obj->vel.y);
 
     if (x < 0.001)
         x = 0;
@@ -40,7 +41,7 @@ void get_anim_dir_move(player_t *player)
 {
     int offset = player->anims.texture_rect.left;
 
-    if (abs(player->obj->vel.x) >= abs(player->obj->vel.y)) {
+    if (fabs(player->obj->vel.x) >= fabs(player->obj->vel.y)) {
         if (player->obj->vel.x > 0)
             player->anims.texture_rect = A_RUN_RIGHT;
         else

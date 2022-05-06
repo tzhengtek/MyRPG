@@ -25,6 +25,7 @@ static const sfVector2f PLAYER_HITBOX = {30, 55};
 typedef struct game_s game_t;
 typedef struct player_s player_t;
 typedef struct attack_s attack_t;
+typedef struct game_map_s game_map_t;
 
 typedef enum status_e {
     START,
@@ -151,6 +152,7 @@ typedef struct player_anim_s {
 struct player_s {
     gameobject_t *obj;
     sfIntRect hitbox;
+    sfIntRect legs;
     sfVector2f last_dir;
     dodge_t dodge;
     levl_t levl;
@@ -331,7 +333,7 @@ int create_window(void);
 void game_loop(sfRenderWindow *window, sfEvent event);
 void game_event(sfRenderWindow *window, sfEvent event, game_t *game);
 void update_game(game_t *game);
-void apply_game(sfRenderWindow *window, game_t *game);
+void apply_game(sfRenderWindow *window, game_t *game, game_map_t *game_map);
 void update_delta_time(game_t *game);
 void free_game(game_t *game);
 
@@ -380,6 +382,7 @@ void update_particles(game_t *game, particle_t **particles);
 void apply_particles
 (sfRenderWindow *window, game_t *game, particle_t **particles);
 void free_particle(particle_t *particle);
+void set_random_position(sfRectangleShape *shape, player_t *player);
 
 // BAR
 bar_t *create_bar
