@@ -205,4 +205,6 @@ int random_tiles(int road, int diff);
 
 bool **create_map_colision(layer_t *layer);
 
+void put_intersection_road(layer_t *layer);
+
 #endif

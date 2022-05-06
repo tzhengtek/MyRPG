@@ -15,8 +15,6 @@ tile_t ***create_object_layer(layer_t *layer)
 
     obj[0] = create_object_from_array(layer->map, layer->sp);
     obj[1] = create_object_from_array(layer->map_town, layer->sp);
-    // obj[0] = create_object_from_array(layer->bg, layer->sp);
-    // obj[1] = create_object_from_array(layer->town, layer->sp);
     obj[2] = NULL;
     return obj;
 }

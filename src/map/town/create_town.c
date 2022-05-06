@@ -17,7 +17,6 @@ void create_game_map(layer_t *layer, game_map_t *game_map)
 {
     game_map->obj = create_object_layer(layer);
     game_map->colision = create_map_colision(layer);
-    sfTexture_destroy(layer->sp);
     free_array_int(layer->map);
     free_array_int(layer->map_town);
     free_array_int(layer->colision);
@@ -48,7 +47,7 @@ layer_t *create_layer_save(game_map_t *game_map)
     map->map = get_map_perlin_noise();
     map->map_town = create_int_array(SIZE_MAP_X, SIZE_MAP_Y, -1, END_INT);
     map->colision = create_int_array(SIZE_MAP_X, SIZE_MAP_Y, -1, END_INT);
-    map->sp = sfTexture_copy(game_map->sp);
+    map->sp = game_map->sp;
     free(seed);
     return map;
 }

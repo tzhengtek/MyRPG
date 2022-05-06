@@ -107,7 +107,7 @@ LDLIBS = -lmy -lm
 
 CSFML = -lcsfml-graphics -lcsfml-audio -lcsfml-system -lcsfml-window
 
-NAME	=	rpg
+NAME	=	my_rpg
 
 all:	$(NAME)
 

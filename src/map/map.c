@@ -51,20 +51,3 @@ map_t *get_csv(char *filepath)
     map->map = create_map_int(map->split);
     return map;
 }
-
-int get_map_from_csv(char *filepath)
-{
-    tile_t ***obj = malloc(sizeof(tile_t **) * 2);
-    sfTexture *sp = sfTexture_createFromFile("maps/1_terrain.png", NULL);
-    map_t *map = get_csv(filepath);
-
-    if (map == NULL || obj == NULL) {
-        sfTexture_destroy(sp);
-        return 84;
-    }
-    obj[0] = create_all_object(map, sp);
-    obj[1] = NULL;
-    create_video_better_than_mathieu(obj);
-    free_all(map, obj[0], sp);
-    return 0;
-}

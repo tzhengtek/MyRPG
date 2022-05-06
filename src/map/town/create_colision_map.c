@@ -10,7 +10,8 @@
 #include "macro_layer.h"
 #include "map.h"
 
-static void condition_map_colision(layer_t *layer, int i, int j, bool **colision)
+static void condition_map_colision
+(layer_t *layer, int i, int j, bool **colision)
 {
     if (layer->colision[i][j] != -1)
         colision[i][j] = true;
@@ -21,7 +22,6 @@ static void condition_map_colision(layer_t *layer, int i, int j, bool **colision
 bool **create_map_colision(layer_t *layer)
 {
     bool **colision = malloc(sizeof(bool *) * SIZE_MAP_Y);
-    linked_t *list = NULL;
 
     for (int i = 0; i < SIZE_MAP_Y; i++)
         colision[i] = malloc(sizeof(bool) * SIZE_MAP_X);
