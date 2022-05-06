@@ -201,4 +201,6 @@ game_map_t *generate_map(void);
 
 void free_array_int(int **map);
 
+int random_tiles(int road, int diff);
+
 #endif

@@ -19,6 +19,8 @@ static const int SIZE_MAP_Y = 200;
 static const int SIZE_SP = 16;
 static const int SIZE = 40;
 static const int LIMIT_SP = 31;
+static const int DIFF_TILES_ROAD = 12;
+static const int DIFF_TILES_GRASS = 10;
 
 static const int CROSS_ROAD = 559;
 
