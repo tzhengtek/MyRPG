@@ -13,49 +13,15 @@
 #include "my.h"
 #include "macro_layer.h"
 
-void print_map(int **array, int line, int cols)
+void create_game_map(layer_t *layer, game_map_t *game_map)
 {
-    for (int i = 0; i < line; i++) {
-        for (int j = 0; j < cols; j++)
-            my_printf("%d ", array[i][j]);
-        my_printf("\n");
-    }
-}
-
-void put_intersection_road(layer_t *layer)
-{
-    for (int y = 0; layer->bg[y] != NULL; y++) {
-        for (int x = 0; layer->bg[y][x] != END_INT; x++)
-            place_intersection_path(layer, x, y);
-    }
-}
-
-bool **create_map_colision(layer_t *layer)
-{
-    bool **colision = malloc(sizeof(bool *) * SIZE_MAP_Y);
-    linked_t *list = NULL;
-
-    for (int i = 0; i < SIZE_MAP_Y; i++)
-        colision[i] = malloc(sizeof(bool) * SIZE_MAP_X);
-    for (int i = 0; layer->colision[i] != NULL; i++) {
-        for (int j = 0; layer->colision[i][j] != END_INT; j++) {
-            if (layer->colision[i][j] != -1)
-                colision[i][j] = true;
-            else
-                colision[i][j] = false;
-        }
-    }
-    return colision;
-}
-
-game_map_t *create_game_map(layer_t *layer)
-{
-    game_map_t *game_map = malloc(sizeof(game_map_t));
-
     game_map->obj = create_object_layer(layer);
-    game_map->sp = sfTexture_copy(layer->sp);
     game_map->colision = create_map_colision(layer);
-    return game_map;
+    sfTexture_destroy(layer->sp);
+    free_array_int(layer->map);
+    free_array_int(layer->map_town);
+    free_array_int(layer->colision);
+    free(layer);
 }
 
 layer_t *generate_town(int line, int cols)
@@ -73,20 +39,28 @@ layer_t *generate_town(int line, int cols)
     return layer;
 }
 
-game_map_t *generate_map(void)
+layer_t *create_layer_save(game_map_t *game_map)
 {
-    int line = 0;
-    int cols = 0;
-    layer_t *town = NULL;
     layer_t *map = malloc(sizeof(layer_t));
-    game_map_t *game_map = NULL;
     char *seed = malloc(sizeof(char));
 
     srand((uintptr_t)seed);
     map->map = get_map_perlin_noise();
     map->map_town = create_int_array(SIZE_MAP_X, SIZE_MAP_Y, -1, END_INT);
     map->colision = create_int_array(SIZE_MAP_X, SIZE_MAP_Y, -1, END_INT);
-    map->sp = sfTexture_createFromFile("maps/road.png", NULL);
+    map->sp = sfTexture_copy(game_map->sp);
+    free(seed);
+    return map;
+}
+
+game_map_t *generate_map(void)
+{
+    int line = 0;
+    int cols = 0;
+    layer_t *town = NULL;
+    game_map_t *game_map = malloc(sizeof(game_map_t));
+    game_map->sp = sfTexture_createFromFile("maps/road.png", NULL);
+    layer_t *map = create_layer_save(game_map);
 
     for (int i = 0; i < 3; i++) {
         line = rand() % (70 - 30 + 1) + 30;
@@ -95,12 +69,6 @@ game_map_t *generate_map(void)
         put_different_layer(map, town, line, cols);
         free_layer(town);
     }
-    game_map = create_game_map(map);
-    free_array_int(map->map);
-    free_array_int(map->map_town);
-    free_array_int(map->colision);
-    // sfTexture_destroy(map->sp);
-    free(map);
-    free(seed);
+    create_game_map(map, game_map);
     return game_map;
 }

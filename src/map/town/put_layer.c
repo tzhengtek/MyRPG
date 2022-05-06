@@ -26,8 +26,8 @@ static void put_layer(int **dest, int **src, sfVector2i pos, int limit)
 
 void put_different_layer(layer_t *map, layer_t *town, int line, int cols)
 {
-    sfVector2i pos;
-    linked_t *list = place_random_pos_building(map->map_town, (sfVector2i) {line + 10, cols + 10});
+    sfVector2i pos = {line, cols};
+    linked_t *list = place_random_pos_building(map->map_town, pos);
     int size = my_list_size(list);
     int random = (rand() % size) + 1;
     linked_t *tmp = list;

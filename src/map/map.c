@@ -35,30 +35,6 @@ void draw_layer(tile_t **obj, sfRenderWindow *window, game_t *game)
     }
 }
 
-static void loop(sfRenderWindow *window, sfEvent *event, tile_t ***obj)
-{
-    window_event(window, event);
-    // for (int i = 0; obj[i] != NULL; i++)
-    //     draw_layer(obj[i], window);
-    sfRenderWindow_display(window);
-    sfRenderWindow_clear(window, sfBlack);
-}
-
-void create_video_better_than_mathieu(tile_t ***obj)
-{
-    unsigned int width = WIDTH;
-    unsigned int height = HEIGHT;
-    sfVideoMode mode = {width, height, 32};
-    sfEvent event;
-    sfRenderWindow *window =
-    sfRenderWindow_create(mode, NAME, sfResize | sfClose, NULL);
-    sfRenderWindow_setFramerateLimit(window, FPS);
-
-    while (sfRenderWindow_isOpen(window))
-        loop(window, &event, obj);
-    sfRenderWindow_destroy(window);
-}
-
 map_t *get_csv(char *filepath)
 {
     map_t *map = create_map();

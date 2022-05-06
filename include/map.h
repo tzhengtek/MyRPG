@@ -203,4 +203,6 @@ void free_array_int(int **map);
 
 int random_tiles(int road, int diff);
 
+bool **create_map_colision(layer_t *layer);
+
 #endif

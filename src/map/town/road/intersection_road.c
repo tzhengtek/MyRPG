@@ -9,19 +9,6 @@
 #include "macro_layer.h"
 #include "map.h"
 
-int random_tiles(int road, int diff)
-{
-    int random = rand() % 100;
-    int random2 = 0;
-
-    if (random < 61)
-        return road;
-    else {
-        random2 = rand() % diff;
-        return road + random2;
-    }
-}
-
 static void cross_intersection(int *nb, layer_t *layer, int x, int y)
 {
     if (my_intlen(nb, END_INT) == 4)

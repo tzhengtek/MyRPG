@@ -54,3 +54,16 @@ void put_array_in_array(int **dest, int **src, sfVector2i pos, int limit)
             dest[i + pos.y][j + pos.x] = src[i][j];
     }
 }
+
+int random_tiles(int road, int diff)
+{
+    int random = rand() % 100;
+    int random2 = 0;
+
+    if (random < 61)
+        return road;
+    else {
+        random2 = rand() % diff;
+        return road + random2;
+    }
+}
