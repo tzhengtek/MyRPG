@@ -13,40 +13,6 @@
 #include "my.h"
 #include "macro_layer.h"
 
-void put_border_colision
-(bool **map, sfVector2i size)
-{
-    for (int i = 0; i < size.y; i++) {
-        for (int j = 0; j < size.x; j++) {
-            if ((i >= 0 && i < LIMIT_Y) || (i >= size.y - LIMIT_Y && i < size.y))
-                map[i][j] = true;
-            if ((j >= 0 && j < LIMIT_X) || (j >= size.x - LIMIT_X && j < size.x))
-                map[i][j] = true;
-        }
-    }
-}
-
-void put_border_final_map(int **map, int limit, sfVector2i size)
-{
-    for (int i = 0; map[i] != NULL; i++) {
-        for (int j = 0; map[i][j] != limit; j++) {
-            if ((i >= 0 && i < LIMIT_Y) || (i >= size.y - LIMIT_Y && i < size.y))
-                map[i][j] = DIRT;
-            if ((j >= 0 && j < LIMIT_X) || (j >= size.x - LIMIT_X && j < size.x))
-                map[i][j] = DIRT;
-        }
-    }
-}
-
-void put_bool_in_bool
-(bool **dest, bool **src, sfVector2i pos, sfVector2i limit)
-{
-    for (int i = 0; i < limit.y; i++) {
-        for (int j = 0; j < limit.x; j++)
-            dest[i + pos.y][j + pos.x] = src[i][j];
-    }
-}
-
 void create_game_map(layer_t *layer, game_map_t *game)
 {
     sfVector2i size = {SIZE_MAP_X + (2 * LIMIT_X), SIZE_MAP_Y + (2 * LIMIT_Y)};
@@ -76,27 +42,15 @@ layer_t *generate_town(int line, int cols)
     building_t **stock = create_stock();
     sfVector2i *center = get_center_town(line, cols);
     layer_t *layer = create_layer(cols, line);
-    sfVector2i **list = NULL;
+    int *select = get_select_center_building(stock);
+    sfVector2i **list = get_center_building(layer, center, stock, select);
 
-    layer->town[center->y][center->x] = 1;
-    list = get_center_building(layer, center, stock);
     place_building(stock, layer, list);
     put_intersection_road(layer);
+    replace_center_background(select, stock, center, layer->bg);
     free_town(center, stock, list);
+    free(select);
     return layer;
-}
-
-bool **create_bool_array(int x, int y, sfBool content)
-{
-    bool **array = malloc(sizeof(bool *) * y);
-
-    for (int i = 0; i < y; i++)
-        array[i] = malloc(sizeof(bool) * x);
-    for (int i = 0; i < y; i++) {
-        for (int j = 0; j < x; j++)
-            array[i][j] = content;
-    }
-    return array;
 }
 
 layer_t *create_layer_save(game_map_t *game_map)

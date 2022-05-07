@@ -94,6 +94,8 @@ SRC	=	src/main.c										\
 		src/dialogue/dialogue_utils.c					\
 		src/map/town/road/intersection_condition.c		\
 		src/map/town/create_colision_map.c				\
+		src/map/town/put_border_map.c					\
+		src/map/town/utils2.c							\
 
 OBJ	=	$(SRC:.c=.o)
 

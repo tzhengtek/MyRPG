@@ -168,7 +168,7 @@ sfVector2i **get_center_building_path
 (building_t **stock, sfVector2i *center, int *select);
 
 sfVector2i **get_center_building
-(layer_t *layer, sfVector2i *center, building_t **stock);
+(layer_t *layer, sfVector2i *center, building_t **stock, int *select);
 
 void create_path_to_center
 (int **building, sfVector2i **center_pos, sfVector2i pos, int **bg);
@@ -209,5 +209,15 @@ int random_tiles(int road, int diff);
 bool **create_map_colision(layer_t *layer);
 
 void put_intersection_road(layer_t *layer);
+
+void put_border_colision(bool **map, sfVector2i size);
+void put_border_final_map(int **map, int limit, sfVector2i size);
+
+bool **create_bool_array(int x, int y, sfBool content);
+int *get_select_center_building(building_t **stock);
+void replace_center_background
+(int *select, building_t **stock, sfVector2i *pos, int **bg);
+void put_bool_in_bool
+(bool **dest, bool **src, sfVector2i pos, sfVector2i limit);
 
 #endif

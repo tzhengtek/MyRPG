@@ -32,13 +32,17 @@ int **get_background(int **src, int limit, int id_sprite)
 void put_center_background
 (int *select, int **bg, sfVector2i *pos, building_t **stock)
 {
-    int size_x = stock[select[0]]->size[select[1]].x / 2;
-    int size_y = stock[select[0]]->size[select[1]].y / 2;
+    int size_x = stock[select[0]]->size[select[1]].x;
+    int size_y = stock[select[0]]->size[select[1]].y;
     sfVector2i position = {pos->x - (size_x / 2), pos->y - (size_y / 2)};
 
     for (int i = position.y - 2; i < position.y + size_y + 2; i++) {
-        for (int j = position.x - 2; j < position.x + size_x + 2; j++)
-            bg[i][j] = DIRT;
+        for (int j = position.x - 2; j < position.x + size_x + 2; j++) {
+            if (i == position.y - 2 || i == position.y + size_y + 1)
+                bg[i][j] = DIRT;
+            if (j == position.x - 2 || j == position.x + size_x + 1)
+                bg[i][j] = DIRT;
+        }
     }
 }
 
