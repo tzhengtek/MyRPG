@@ -8,6 +8,9 @@
 #ifndef MACRO_LAYER_H_
     #define MACRO_LAYER_H_
 
+static const int LIMIT_X = 16;
+static const int LIMIT_Y = 9;
+static const int NB_TOWN = 3;
 static const float SCALE = 20;
 static const float INTERVAL_1 = 0.3;
 static const float INTERVAL_2 = 0.7;

@@ -13,8 +13,8 @@ tile_t ***create_object_layer(layer_t *layer)
 {
     tile_t ***obj = malloc(sizeof(tile_t **) * 3);
 
-    obj[0] = create_object_from_array(layer->map, layer->sp);
-    obj[1] = create_object_from_array(layer->map_town, layer->sp);
+    obj[0] = create_object_from_array(layer->final_map, layer->sp);
+    obj[1] = create_object_from_array(layer->final_town, layer->sp);
     obj[2] = NULL;
     return obj;
 }

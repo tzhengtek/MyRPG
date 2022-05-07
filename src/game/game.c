@@ -74,9 +74,9 @@ void game_loop(sfRenderWindow *window, sfEvent event)
     }
     sfTexture_destroy(game_map->sp);
     free_object(game_map->obj);
-    for (int i = 0; i < SIZE_MAP_Y; i++)
-        free(game_map->colision[i]);
-    free(game_map->colision);
+    for (int i = 0; i < SIZE_MAP_Y + (2 * LIMIT_Y); i++)
+        free(game_map->final_colision[i]);
+    free(game_map->final_colision);
     free(game_map);
     free_game(game);
 }

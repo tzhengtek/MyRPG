@@ -30,6 +30,8 @@ typedef struct layer_s {
     int **map;
     int **town;
     int **bg;
+    int **final_map;
+    int **final_town;
     sfTexture *sp;
 } layer_t;
 
@@ -67,8 +69,9 @@ typedef struct final_map_s {
 
 typedef struct game_map_s {
     tile_t ***obj;
-    sfTexture *sp;
+    bool **final_colision;
     bool **colision;
+    sfTexture *sp;
 } game_map_t;
 
 typedef struct linked_s {

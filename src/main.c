@@ -23,12 +23,6 @@ int main(int ac, char **av, char **env)
         return 84;
     }
     // game_map_t *game_map = generate_map();
-    // sfTexture_destroy(game_map->sp);
-    // free_object(game_map->obj);
-    // for (int i = 0; i < SIZE_MAP_Y; i++)
-    //     free(game_map->colision[i]);
-    // free(game_map->colision);
-    // free(game_map);
     //show_dialogue(av[1]);
     //get_map_from_csv(av[1]);
     create_window();
