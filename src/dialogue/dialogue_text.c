@@ -11,7 +11,7 @@
 #include "my.h"
 #include "macro_layer.h"
 
-void add_letter(sfClock *clock, dialogue_t *dialogue)
+static void add_letter(sfClock *clock, dialogue_t *dialogue)
 {
     int size = my_strlen(dialogue->origin_text);
     int cond1 = get_time_sec(clock) - dialogue->time > (1.0 / size);
@@ -25,7 +25,7 @@ void add_letter(sfClock *clock, dialogue_t *dialogue)
     }
 }
 
-void set_position_text(dialogue_t *dialogue, sfView *view)
+static void set_position_text(dialogue_t *dialogue, sfView *view)
 {
     sfFloatRect rec;
     sfVector2f pos_rec;
@@ -48,6 +48,14 @@ static void get_next_text(dialogue_t *dialogue, char **stock_text)
     clean_show_text(dialogue->show_text);
     dialogue->index = 0;
     dialogue->index_text++;
+}
+
+int update_dialogue
+(dialogue_t *dialogue, sfClock *clock, char **stock_text, sfView *view)
+{
+    add_letter(clock, dialogue);
+    set_position_text(dialogue, view);
+    return check_next_text(clock, dialogue, stock_text);
 }
 
 int check_next_text

@@ -22,6 +22,9 @@ typedef struct dialogue_s {
     float time;
     int index_text;
     int state;
+    int min;
+    int max;
+    int quest;
 } dialogue_t;
 
 void show_dialogue(char *file_dialogue);
@@ -42,6 +45,7 @@ int check_is_asset_file(char *file);
 void destroy_dialogue(dialogue_t *dialogue);
 int check_next_text
 (sfClock *clock, dialogue_t *dialogue, char **stock_text);
-void add_letter(sfClock *clock, dialogue_t *dialogue);
+int update_dialogue
+(dialogue_t *dialogue, sfClock *clock, char **stock_text, sfView *view);
 
 #endif /* !DIALOGUE_H_ */

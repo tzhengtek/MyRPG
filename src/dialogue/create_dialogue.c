@@ -38,6 +38,9 @@ dialogue_t *create_dialogue()
 
     dialogue->stock_text = get_all_dialogue_text();
     dialogue->index = 0;
+    dialogue->min = 0;
+    dialogue->quest = 0;
+    dialogue->max = 20;
     dialogue->index_text = 1;
     dialogue->time = 0;
     dialogue->sp_box = sfTexture_createFromFile("maps/dialogue_box.png", NULL);
