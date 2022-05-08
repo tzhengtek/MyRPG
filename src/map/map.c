@@ -23,13 +23,15 @@ void draw_layer(tile_t **obj, sfRenderWindow *window, game_t *game)
     pos.x -= (WIDTH / 2);
     pos.y -= (HEIGHT / 2);
     sfIntRect rect;
+    sfVector2f position;
 
     for (int j = 0; obj[j] != NULL; j++) {
         x = obj[j]->obj->pos.x * SIZE;
         y = obj[j]->obj->pos.y * SIZE;
         rect = (sfIntRect) {x, y, SIZE, SIZE};
-        if (collide_rects(pos, rectangle, (sfVector2f) {x, y}, rect) == sfTrue) {
-            sfRectangleShape_setPosition(obj[j]->obj->rect, (sfVector2f){x, y});
+        position = (sfVector2f) {x, y};
+        if (collide_rects(pos, rectangle, position, rect) == sfTrue) {
+            sfRectangleShape_setPosition(obj[j]->obj->rect, position);
             sfRenderWindow_drawRectangleShape(window, obj[j]->obj->rect, NULL);
         }
     }
