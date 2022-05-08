@@ -8,6 +8,7 @@
 #include "rpg.h"
 #include "map.h"
 #include "my.h"
+#include "macro_layer.h"
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -25,6 +26,9 @@ game_t *create_game(void)
     game->music_volume = 50.0;
     game->game_status = START;
     game->view = sfView_create();
+    game->enemies = malloc(sizeof(enemy_t *) * 2);
+    game->enemies[0] = create_enemy((sfVector2f){1000, 1000});
+    game->enemies[1] = NULL;
     sfView_setSize(game->view, (sfVector2f){1280, 720});
     sfView_setCenter(game->view, (sfVector2f){1280 / 2, 720 / 2});
     addbouton(game);
@@ -43,8 +47,6 @@ void the_game
         go_pause(game);
         go_comp(game);
         go_inv(game);
-        for (int i = 1; game_map->obj[i] != NULL; i++)
-            draw_layer(game_map->obj[i], window, game);
         sfRenderWindow_display(window);
     }
 }
@@ -52,8 +54,9 @@ void the_game
 void game_loop(sfRenderWindow *window, sfEvent event)
 {
     game_t *game = create_game();
-    game_map_t *game_map = generate_town();
+    game_map_t *game_map = generate_map();
 
+    game->collisions = game_map->colision;
     while (sfRenderWindow_isOpen(window)) {
         game_event(window, event, game);
         if (game->game_status == START)
@@ -73,5 +76,9 @@ void game_loop(sfRenderWindow *window, sfEvent event)
     }
     sfTexture_destroy(game_map->sp);
     free_object(game_map->obj);
+    for (int i = 0; i < SIZE_MAP_Y; i++)
+        free(game_map->colision[i]);
+    free(game_map->colision);
+    free(game_map);
     free_game(game);
 }

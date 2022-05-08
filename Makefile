@@ -89,6 +89,14 @@ SRC	=	src/main.c										\
 		src/particle/particle_list.c					\
 		src/particle/set_random_position.c				\
 		src/game/collide.c								\
+		src/dialogue/create_dialogue.c					\
+		src/dialogue/dialogue_text.c					\
+		src/dialogue/dialogue_utils.c					\
+		src/player/player_collision.c					\
+		src/enemy/enemy.c								\
+		src/normalize_vec.c								\
+		src/enemy/collide.c								\
+		src/player/attack/check_hit.c
 
 OBJ	=	$(SRC:.c=.o)
 
@@ -102,7 +110,7 @@ LDLIBS = -lmy -lm
 
 CSFML = -lcsfml-graphics -lcsfml-audio -lcsfml-system -lcsfml-window
 
-NAME	=	rpg
+NAME	=	my_rpg
 
 all:	$(NAME)
 

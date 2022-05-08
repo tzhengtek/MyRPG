@@ -26,7 +26,8 @@ void do_dodge(player_t *player, input_t *inputs, sfClock *clock, float dtime)
 {
     sfVector2f dir = {0, 0};
 
-    if (get_time_sec(clock) - player->dodge.update > player->invincible_dur)
+    if (get_time_sec(clock) - player->dodge.update > player->invincible_dur &&
+        get_time_sec(clock) - player->time_hit > 1)
         player->invincible = sfFalse;
     if (get_time_sec(clock) - player->dodge.update > player->dodge.cd) {
         player->dodge.is_dodge = sfFalse;

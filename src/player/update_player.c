@@ -55,8 +55,10 @@ void update_player(game_t *game)
     update_velocity(game->player);
     game->player->obj->pos.x += game->player->obj->vel.x * dtime;
     update_player_hitbox(game->player);
+    collide_x(game->player, game->collisions);
     game->player->obj->pos.y += game->player->obj->vel.y * dtime;
     update_player_hitbox(game->player);
+    collide_y(game->player, game->collisions);
     update_player_anim(game->player, game);
     update_particles(game, game->player->walk_particle);
     regenerate_stamina(game->player, game->clock, dtime);

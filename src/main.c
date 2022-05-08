@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "my.h"
 #include "rpg.h"
+#include "macro_layer.h"
 #include "dialogue.h"
 #include "map.h"
 
@@ -21,8 +22,8 @@ int main(int ac, char **av, char **env)
         my_printf("can't run csfml without env\n");
         return 84;
     }
-    // generate_town();
-    // show_dialogue(av);
+    // game_map_t *game = generate_map();
+    // show_dialogue(av[1]);
     //get_map_from_csv(av[1]);
     create_window();
     return 0;

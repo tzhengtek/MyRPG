@@ -86,5 +86,8 @@ void free_game(game_t *game)
     free_button(game);
     free_comp(game->comps);
     free_player(game->player);
+    for (int i = 0; game->enemies[i] != NULL; i++)
+        free_enemy(game->enemies[i]);
+    free(game->enemies);
     free(game);
 }

@@ -7,6 +7,7 @@
 
 #include <stdlib.h>
 #include "map.h"
+#include "macro_layer.h"
 #include "my.h"
 
 void free_building(building_t *building)
@@ -33,23 +34,21 @@ void free_layer(layer_t *layer)
     free_array_int(layer->town);
     free_array_int(layer->bg);
     free_array_int(layer->map_town);
-    free_array_int(layer->map);
     free_array_int(layer->colision);
+    sfTexture_destroy(layer->sp);
+    free(layer);
 }
 
 void free_town
-(sfVector2i *center, layer_t *layer, building_t **stock, sfVector2i **list)
+(sfVector2i *center, building_t **stock, sfVector2i **list)
 {
-    free_layer(layer);
     free(center);
-    free(layer);
     for (int i = 0; stock[i] != NULL; i++)
         free_building(stock[i]);
     free(stock);
     for (int i = 0; list[i] != NULL; i++)
         free(list[i]);
     free(list);
-    // sfTexture_destroy(layer->sp);
 }
 
 void free_object(tile_t ***obj)

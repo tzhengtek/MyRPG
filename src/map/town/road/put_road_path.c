@@ -61,7 +61,8 @@ void place_building_colision(int **colision, linked_t *house, linked_t *size)
     }
 }
 
-void put_road_path(linked_t *list_house, linked_t *list_size, layer_t *layer)
+void put_road_path
+(linked_t *list_house, linked_t *list_size, layer_t *layer, int **colision)
 {
     linked_t *tmp2 = list_size;
     linked_t *tmp = list_house;
@@ -70,7 +71,7 @@ void put_road_path(linked_t *list_house, linked_t *list_size, layer_t *layer)
 
     pos.x = door->x;
     pos.y = door->y;
-    place_building_colision(layer->colision, list_house, list_size);
+    // place_building_colision(colision, list_house, list_size);
     while (check_all_road(layer->bg) != 0) {
         move_pos(layer->bg, &pos);
         door = check_intersection(layer, &pos, door);

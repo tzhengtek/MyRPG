@@ -6,10 +6,11 @@
 */
 
 #ifndef RPG_H_
-#define RPG_H_
-#include <SFML/Audio.h>
-#include <SFML/Graphics.h>
-#include <SFML/System/Export.h>
+    #define RPG_H_
+    #include <SFML/Audio.h>
+    #include <SFML/Graphics.h>
+    #include <SFML/System/Export.h>
+    #include <stdbool.h>
 
 static const char NAME[] = "rpg";
 static const int MENUBT = 2;
@@ -19,6 +20,7 @@ static const int FPS = 60;
 static const int TILE = 40;
 
 static const int P_SIZE = 100;
+static const sfVector2f E_SIZE = {50, 50};
 static const sfVector2f MOVE_HITBOX = {35, 25};
 static const sfVector2f PLAYER_HITBOX = {30, 55};
 
@@ -26,6 +28,7 @@ typedef struct game_s game_t;
 typedef struct player_s player_t;
 typedef struct attack_s attack_t;
 typedef struct game_map_s game_map_t;
+typedef struct enemy_s enemy_t;
 
 typedef enum status_e {
     START,
@@ -162,9 +165,10 @@ struct player_s {
     float speed;
     float dodge_speed;
     float dtime;
-    float hp;
+    int hp;
     float last_time;
     float last_dodge;
+    float time_hit;
     float stamina;
     float max_stamina;
     bar_t *stamina_bar;
@@ -241,6 +245,25 @@ typedef struct allcomp_s {
     comp_t **special;
 } allcomp_t;
 
+typedef struct knockback_s {
+    bool is_kb;
+    sfVector2f dir;
+    float duration;
+    float last_time;
+    float speed;
+} knockback_t;
+
+struct enemy_s {
+    gameobject_t *obj;
+    sfIntRect hitbox;
+    float speed;
+    float dtime;
+    int hp;
+    circle_t activate;
+    knockback_t knockback;
+    void (*update)(game_t *, enemy_t *);
+};
+
 struct game_s {
     sfClock *clock;
     float last_time;
@@ -252,6 +275,8 @@ struct game_s {
     float music_volume;
     int game_status;
     sfView *view;
+    bool **collisions;
+    enemy_t **enemies;
 };
 
 // BOUTTON
@@ -336,6 +361,9 @@ void update_game(game_t *game);
 void apply_game(sfRenderWindow *window, game_t *game, game_map_t *game_map);
 void update_delta_time(game_t *game);
 void free_game(game_t *game);
+sfVector2f normalize_vec(sfVector2f vec);
+sfBool is_coll_rect_circ(sfIntRect rect, circle_t circle);
+sfBool is_coll_point_circ(sfVector2f point, circle_t circle);
 
 // INPUTS
 input_t *create_inputs(void);
@@ -352,6 +380,7 @@ void update_player(game_t *game);
 void apply_move(player_t *player, sfVector2f dir, float speed, float dtime);
 void apply_friction(player_t *player, float friction);
 void free_player(player_t *player);
+void update_player_hitbox(player_t *player);
 // DODGE
 void setup_dodge
 (player_t *player, input_t *inputs, sfClock *clock, float dtime);
@@ -369,6 +398,7 @@ void startup_attack(game_t *game, player_t *player, sfClock *clock);
 void player_attack(game_t *game, player_t *player, sfClock *clock);
 attack_t *create_slash(player_t *player);
 attack_t *create_pierce_attack(player_t *player);
+void check_hit(game_t *game, attack_t *atk);
 // ANIMATIONS
 void update_player_anim(player_t *player, game_t *game);
 void update_player_attack_anim(player_t *player, game_t *game);
@@ -383,6 +413,9 @@ void apply_particles
 (sfRenderWindow *window, game_t *game, particle_t **particles);
 void free_particle(particle_t *particle);
 void set_random_position(sfRectangleShape *shape, player_t *player);
+// COLLIDE
+void collide_x(player_t *player, bool **collisions);
+void collide_y(player_t *player, bool **collisions);
 
 // BAR
 bar_t *create_bar
@@ -394,6 +427,12 @@ void free_bar(bar_t *bar);
 // GAMEOBJECT
 gameobject_t *create_gameobject(void);
 void free_gameobject(gameobject_t *obj);
+
+// ENEMY
+void enemy_collide_x(enemy_t *enemy, bool **collisions);
+void enemy_collide_y(enemy_t *enemy, bool **collisions);
+void free_enemy(enemy_t *enemy);
+enemy_t *create_enemy(sfVector2f pos);
 
 void change_input(sfRenderWindow *window, game_t *game, input_t *input);
 

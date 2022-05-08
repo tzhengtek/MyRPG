@@ -10,53 +10,38 @@
 #include <stdbool.h>
 #include "rpg.h"
 
-// sfBool is_coll_enemy_circ(enemy_t *enemy, circle_t circle)
-// {
-//     float dist = 0;
-//     float check_x = circle.x;
-//     float check_y = circle.y;
-//     float dist_x = 0;
-//     float dist_y = 0;
+sfBool is_coll_point_circ(sfVector2f point, circle_t circle)
+{
+    float dist_x = point.x - circle.x;
+    float dist_y = point.y - circle.y;
+    float distance = sqrt((dist_x * dist_x) + (dist_y * dist_y));
 
-//     if (circle.x < enemy->pos.x)
-//         check_x = enemy->pos.x;
-//     else if (circle.x > enemy->pos.x + enemy->hitbox.width)
-//         check_x = enemy->pos.x + enemy->hitbox.width;
-//     if (circle.y < enemy->pos.y)
-//         check_y = enemy->pos.y;
-//     else if (circle.y > enemy->pos.y + enemy->hitbox.height)
-//         check_y = enemy->pos.y + enemy->hitbox.height;
-//     dist_x = circle.x - check_x;
-//     dist_y = circle.y - check_y;
-//     dist = sqrtf((dist_x * dist_x) + (dist_y * dist_y));
-//     if (dist <= circle.radius)
-//         return sfTrue;
-//     return sfFalse;
-// }
+    if (distance <= circle.radius) {
+        return sfTrue;
+    }
+    return sfFalse;
+}
 
-// sfBool is_coll_rect_circ(sfIntRect rect, circle_t circle)
-// {
-//     float dist = 0;
-//     float check_x = 0;
-//     float check_y = 0;
-//     float dist_x = 0;
-//     float dist_y = 0;
+static float clamp(float min, float max, float n)
+{
+    if (n < min)
+        return min;
+    if (n > max)
+        return max;
+    return n;
+}
 
-//     if (circle.x < rect.left)
-//         check_x = rect.left;
-//     else if (circle.x > rect.left + rect.width)
-//         check_x = rect.left + rect.width;
-//     if (circle.y < rect.top)
-//         check_y = rect.top;
-//     else if (circle.y > rect.top + rect.height)
-//         check_y = rect.top + rect.height;
-//     dist_x = circle.x - check_x;
-//     dist_y = circle.y - check_y;
-//     dist = sqrtf(powf(dist_x, 2) + powf(dist_y, 2));
-//     if (dist <= circle.radius)
-//         return sfTrue;
-//     return sfFalse;
-// }
+sfBool is_coll_rect_circ(sfIntRect rect, circle_t circle)
+{
+    float x = clamp(rect.left, rect.left + rect.width, circle.x);
+    float y = clamp(rect.top, rect.top + rect.height, circle.y);
+    float dist = sqrtf(powf(x - circle.x, 2) + powf(y - circle.y, 2));
+
+    if (dist < circle.radius)
+        return sfTrue;
+    else
+        return sfFalse;
+}
 
 sfBool collide_rects
 (sfVector2f pos1, sfIntRect rect1, sfVector2f pos2, sfIntRect rect2)
