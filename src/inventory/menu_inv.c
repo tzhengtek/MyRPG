@@ -21,6 +21,13 @@ void go_inv(game_t *game, sfRenderWindow *window)
             id = j;
         }
     }
+    if (game->game_status == GAME && i == 1 && game->inputs[id].is_done == sfFalse) {
+        game->game_status = INV;
+        sfView_setCenter(game->view, (sfVector2f){1280 / 2, 720 / 2});
+        sfRenderWindow_setView(window, game->view);
+        game->inputs[id].is_done = sfTrue;
+        return;
+    }
     if (game->game_status == INV && i == 1 && game->inputs[id].is_done == sfFalse) {
         game->game_status = GAME;
         game->inputs[id].is_done = sfTrue;
