@@ -25,7 +25,6 @@ static void condition_put_border_map(int **map, sfVector2i size, int i, int j)
         map[i][j] = DIRT;
 }
 
-
 void put_border_colision(bool **map, sfVector2i size)
 {
     for (int i = 0; i < size.y; i++) {

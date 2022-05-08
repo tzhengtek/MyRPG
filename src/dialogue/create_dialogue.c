@@ -11,18 +11,7 @@
 #include "my.h"
 #include "dialogue.h"
 
-void window_event_dialogue
-(sfRenderWindow *window, sfEvent *event, dialogue_t *dialogue)
-{
-    while (sfRenderWindow_pollEvent(window, event)) {
-        if (event->key.code == sfKeyEscape)
-            sfRenderWindow_close(window);
-        if (event->key.code == sfKeyA)
-            dialogue->state = 1;
-    }
-}
-
-char ***get_all_dialogue_text()
+static char ***get_all_dialogue_text()
 {
     char folder[4] = "txt";
     DIR *d = opendir(folder);
@@ -55,9 +44,6 @@ dialogue_t *create_dialogue()
     dialogue->box = sfRectangleShape_create();
     dialogue->font = sfFont_createFromFile("font/alagard.ttf");
     dialogue->text = sfText_create();
-    // dialogue->origin_text = my_strdup(dialogue->stock_text[0][0]);
-    // dialogue->show_text = my_strdup(dialogue->origin_text);
-    // dialogue->show_text = clean_show_text(dialogue->show_text);
     sfRectangleShape_setTexture(dialogue->box, dialogue->sp_box, sfTrue);
     sfRectangleShape_setSize(dialogue->box, (sfVector2f) {315 * 4, 120});
     dialogue->state = -1;

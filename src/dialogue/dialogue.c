@@ -23,14 +23,3 @@ void destroy_dialogue(dialogue_t *dialogue)
     free(dialogue->origin_text);
     free(dialogue);
 }
-
-sfRenderWindow *create_dialogue_window(void)
-{
-    unsigned int width = WIDTH;
-    unsigned int height = HEIGHT;
-    sfVideoMode mode = {width, height, 32};
-    sfRenderWindow *window =
-    sfRenderWindow_create(mode, NAME, sfResize | sfClose, NULL);
-    sfRenderWindow_setFramerateLimit(window, FPS);
-    return window;
-}
