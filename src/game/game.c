@@ -60,8 +60,6 @@ void the_game
         go_pause(game, window);
         go_comp(game, window);
         go_inv(game, window);
-        for (int i = 1; game_map->obj[i] != NULL; i++)
-            draw_layer(game_map->obj[i], window, game);
         display_dialogue(window, game_map, game);
         use_item(game);
         go_pause(game, window);
