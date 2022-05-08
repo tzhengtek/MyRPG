@@ -89,6 +89,5 @@ void free_game(game_t *game, game_map_t *game_map)
         free_enemy(game->enemies[i]);
     free(game->enemies);
     sfTexture_destroy(game->spritesheet);
-    free_inventory(game);
     free(game);
 }
