@@ -33,9 +33,6 @@ sfVector2f pos, sfTexture *Texture)
     boutton->pressed = btrect;
     boutton->pressed.left += btrect.width * 2;
     boutton->is_on = sfFalse;
-    // boutton->sound.soundbuf = sfSoundBuffer_createFromFile("");
-    // boutton->sound.sound = sfSound_create();
-    // sfSound_setBuffer(boutton->sound.sound, boutton->sound.soundbuf);
     sfRectangleShape_setTexture(rect, boutton->spritesheet, 0);
     sfRectangleShape_setOrigin(boutton->rect, (sfVector2f){btrect.width / 2,
     btrect.height / 2});
@@ -45,15 +42,14 @@ sfVector2f pos, sfTexture *Texture)
 
 void addbouton(game_t *game)
 {
-    // game->bouttons.endbouton = initendboutton();
     game->bouttons.pausebouton = initpauseboutton();
     game->bouttons.setingsbouton = initsettingsboutton();
     game->bouttons.startbouton = initstartboutton();
 }
 
-void change_state(button_t *button, sfRenderWindow *window)
+void change_state(button_t *button, sfRenderWindow *window, game_t *game)
 {
-    sfVector2f mouse_pos = mouse_position(window);
+    sfVector2f mouse_pos = mouse_position(window, game);
 
     if (is_in_square(mouse_pos,
     sfRectangleShape_getGlobalBounds(button->rect)) == sfTrue
@@ -66,24 +62,3 @@ void change_state(button_t *button, sfRenderWindow *window)
     else
         sfRectangleShape_setTextureRect(button->rect, button->button);
 }
-
-// void sound_button(button_t *button, sfRenderWindow *window)
-// {
-//     sfVector2i mouse = sfMouse_getPositionRenderWindow(window);
-//     sfVector2f pos = sfRectangleShape_getPosition(button->rect);
-//     sfVector2f size = sfRectangleShape_getSize(button->rect);
-
-//     if (mouse.x > pos.x && mouse.x < pos.x + size.x &&
-//         mouse.y > pos.y && mouse.y < pos.y + size.y) {
-//         if (sfMouse_isButtonPressed(sfMouseLeft) == sfFalse)
-//             sfRectangleShape_setTextureRect(button->rect, button->highlight);
-//         if (button->is_on == sfFalse) {
-//             button->is_on = sfTrue;
-//             sfSound_stop(button->sound->sound);
-//             sfSound_play(button->sound->sound);
-//         }
-//     } else {
-//         sfRectangleShape_setTextureRect(button->rect, button->button);
-//         button->is_on = sfFalse;
-//     }
-// }

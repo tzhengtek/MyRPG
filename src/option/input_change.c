@@ -11,7 +11,8 @@
 void change_dash_input(button_t *boutton, sfRenderWindow *window,
 game_t *game)
 {
-    sfVector2f mouse_pos = mouse_position(window);
+    sfVector2f mouse_pos = mouse_position(window, game);
+
     if (is_in_square(mouse_pos,
     sfRectangleShape_getGlobalBounds(boutton->rect)) == sfTrue)
         if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue)
@@ -27,7 +28,8 @@ game_t *game)
 void change_comp_input(button_t *boutton, sfRenderWindow *window,
 game_t *game)
 {
-    sfVector2f mouse_pos = mouse_position(window);
+    sfVector2f mouse_pos = mouse_position(window, game);
+
     if (is_in_square(mouse_pos,
     sfRectangleShape_getGlobalBounds(boutton->rect)) == sfTrue)
         if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue)
@@ -43,7 +45,8 @@ game_t *game)
 void change_inv_input(button_t *boutton, sfRenderWindow *window,
 game_t *game)
 {
-    sfVector2f mouse_pos = mouse_position(window);
+    sfVector2f mouse_pos = mouse_position(window, game);
+
     if (is_in_square(mouse_pos,
     sfRectangleShape_getGlobalBounds(boutton->rect)) == sfTrue)
         if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue)
@@ -59,7 +62,8 @@ game_t *game)
 void slider_music_volume(button_t *boutton, sfRenderWindow *window,
 game_t *game)
 {
-    sfVector2f mouse_pos = mouse_position(window);
+    sfVector2f mouse_pos = mouse_position(window, game);
+
     if (is_in_square(mouse_pos,
     sfRectangleShape_getGlobalBounds(boutton->rect)) == sfTrue)
         if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue)

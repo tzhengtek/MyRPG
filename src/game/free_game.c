@@ -8,8 +8,6 @@
 #include "rpg.h"
 #include <stdlib.h>
 
-//penser à destroye les rectengle shape
-
 void free_button(game_t *game)
 {
     for (int i = 0; game->bouttons.setingsbouton[i] != NULL; i++) {
@@ -36,7 +34,6 @@ static int free_comp_dmg(allcomp_t comps, int d)
 {
     if (comps.damage[d] != NULL) {
         free(comps.damage[d]->type);
-        //sfTexture_destroy(comps.damage[*d]->spritesheet);
         sfRectangleShape_destroy(comps.damage[d]->rect);
         free(comps.damage[d]);
         d++;
@@ -48,7 +45,6 @@ static int free_comp_tank(allcomp_t comps, int t)
 {
     if (comps.tank[t]!= NULL) {
         free(comps.tank[t]->type);
-        //sfTexture_destroy(comps.tank[*t]->spritesheet);
         sfRectangleShape_destroy(comps.tank[t]->rect);
         free(comps.tank[t]);
         t++;
@@ -68,7 +64,6 @@ void free_comp(allcomp_t comps)
         t = free_comp_tank(comps, t);
         if (comps.special[s] != NULL) {
             free(comps.special[s]->type);
-            //sfTexture_destroy(comps.special[s]->spritesheet);
             sfRectangleShape_destroy(comps.special[s]->rect);
             free(comps.special[s]);
             s++;
@@ -86,5 +81,6 @@ void free_game(game_t *game)
     free_button(game);
     free_comp(game->comps);
     free_player(game->player);
+    free_inventory(game);
     free(game);
 }

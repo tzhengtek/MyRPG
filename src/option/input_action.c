@@ -11,7 +11,8 @@
 void change_up_input(button_t *boutton, sfRenderWindow *window,
 game_t *game)
 {
-    sfVector2f mouse_pos = mouse_position(window);
+    sfVector2f mouse_pos = mouse_position(window, game);
+
     if (is_in_square(mouse_pos,
     sfRectangleShape_getGlobalBounds(boutton->rect)) == sfTrue)
         if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue)
@@ -22,13 +23,13 @@ game_t *game)
     if (sfMouse_isButtonPressed(sfMouseLeft) == sfFalse &&
     boutton->is_on == sfTrue)
         boutton->is_on = sfFalse;
-    sfRectangleShape_setPosition(boutton->rect, boutton->pos);
 }
 
 void change_down_input(button_t *boutton, sfRenderWindow *window,
 game_t *game)
 {
-    sfVector2f mouse_pos = mouse_position(window);
+    sfVector2f mouse_pos = mouse_position(window, game);
+
     if (is_in_square(mouse_pos,
     sfRectangleShape_getGlobalBounds(boutton->rect)) == sfTrue)
         if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue)
@@ -39,13 +40,13 @@ game_t *game)
     if (sfMouse_isButtonPressed(sfMouseLeft) == sfFalse &&
     boutton->is_on == sfTrue)
         boutton->is_on = sfFalse;
-    sfRectangleShape_setPosition(boutton->rect, boutton->pos);
 }
 
 void change_left_input(button_t *boutton, sfRenderWindow *window,
 game_t *game)
 {
-    sfVector2f mouse_pos = mouse_position(window);
+    sfVector2f mouse_pos = mouse_position(window, game);
+
     if (is_in_square(mouse_pos,
     sfRectangleShape_getGlobalBounds(boutton->rect)) == sfTrue)
         if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue)
@@ -56,13 +57,13 @@ game_t *game)
     if (sfMouse_isButtonPressed(sfMouseLeft) == sfFalse &&
     boutton->is_on == sfTrue)
         boutton->is_on = sfFalse;
-    sfRectangleShape_setPosition(boutton->rect, boutton->pos);
 }
 
 void change_rigth_input(button_t *boutton, sfRenderWindow *window,
 game_t *game)
 {
-    sfVector2f mouse_pos = mouse_position(window);
+    sfVector2f mouse_pos = mouse_position(window, game);
+
     if (is_in_square(mouse_pos,
     sfRectangleShape_getGlobalBounds(boutton->rect)) == sfTrue)
         if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue)
@@ -73,13 +74,13 @@ game_t *game)
     if (sfMouse_isButtonPressed(sfMouseLeft) == sfFalse &&
     boutton->is_on == sfTrue)
         boutton->is_on = sfFalse;
-    sfRectangleShape_setPosition(boutton->rect, boutton->pos);
 }
 
 void change_attak_input(button_t *boutton, sfRenderWindow *window,
 game_t *game)
 {
-    sfVector2f mouse_pos = mouse_position(window);
+    sfVector2f mouse_pos = mouse_position(window, game);
+
     if (is_in_square(mouse_pos,
     sfRectangleShape_getGlobalBounds(boutton->rect)) == sfTrue)
         if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue)
@@ -90,5 +91,4 @@ game_t *game)
     if (sfMouse_isButtonPressed(sfMouseLeft) == sfFalse &&
     boutton->is_on == sfTrue)
         boutton->is_on = sfFalse;
-    sfRectangleShape_setPosition(boutton->rect, boutton->pos);
 }

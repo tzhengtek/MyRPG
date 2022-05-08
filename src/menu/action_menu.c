@@ -10,7 +10,7 @@
 void quite_game(button_t *boutton, sfRenderWindow *window,
 game_t *game)
 {
-    sfVector2f mouse_pos = mouse_position(window);
+    sfVector2f mouse_pos = mouse_position(window, game);
 
     game = game;
     if (is_in_square(mouse_pos,
@@ -24,7 +24,7 @@ game_t *game)
 void lunch_game(button_t *boutton, sfRenderWindow *window,
 game_t *game)
 {
-    sfVector2f mouse_pos = mouse_position(window);
+    sfVector2f mouse_pos = mouse_position(window, game);
 
     if (is_in_square(mouse_pos,
     sfRectangleShape_getGlobalBounds(boutton->rect)) == sfTrue) {
@@ -42,11 +42,12 @@ game_t *game)
 void option_game(button_t *boutton, sfRenderWindow *window,
 game_t *game)
 {
-    sfVector2f mouse_pos = mouse_position(window);
+    sfVector2f mouse_pos = mouse_position(window, game);
 
     if (is_in_square(mouse_pos,
     sfRectangleShape_getGlobalBounds(boutton->rect)) == sfTrue) {
         if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue) {
+            update_pos_boutons(game->bouttons.setingsbouton, game);
             game->game_status = OPTION;
         }
     }

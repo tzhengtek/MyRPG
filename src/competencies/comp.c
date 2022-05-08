@@ -11,29 +11,6 @@
 #include <stdlib.h>
 #include "boutons_macro.h"
 
-void go_comp(game_t *game)
-{
-    int i = 0;
-    int id = 0;
-
-    for (int j = 0; game->inputs[j].action != null; j++) {
-        if (game->inputs[j].action == keycomp
-        && game->inputs[j].pressed == sfTrue) {
-            i = 1;
-            id = j;
-        }
-    }
-    if (game->game_status == GAME && i == 1 && game->inputs[id].is_done == sfFalse) {
-        game->game_status = COMP;
-        game->inputs[id].is_done = sfTrue;
-        return;
-    }
-    if (game->game_status == COMP && i == 1 && game->inputs[id].is_done == sfFalse) {
-        game->game_status = GAME;
-        game->inputs[id].is_done = sfTrue;
-    }
-}
-
 void remove_buf(comp_t *comp, game_t *game)
 {
     if (comp->hp != 0)
@@ -72,24 +49,25 @@ void check_comp_available(int id, game_t *game, comp_t **comp)
 void display_comp(comp_t *comp, sfRenderWindow *window,
 game_t *game)
 {
-    button_t *comp_display;
-    sfVector2f mouse_pos = mouse_position(window);
+    sfRectangleShape *rect = sfRectangleShape_create();
+    sfVector2f mouse_pos = mouse_position(window, game);
 
     if (is_in_square(mouse_pos,
     sfRectangleShape_getGlobalBounds(comp->rect)) == sfTrue) {
-        comp_display = creat_button(sfRectangleShape_create(),
-        (sfIntRect){0, 0, 50, 50}, (sfVector2f){comp->pos.x + 60, comp->pos.y},
-        sfTexture_createFromFile(SPRITE_SHEET, NULL));
-        sfRenderWindow_drawRectangleShape(window, comp_display->rect, NULL);
-        sfRectangleShape_destroy(comp_display->rect);
-        free(comp_display);
+        sfRectangleShape_setPosition(rect, (sfVector2f){comp->pos.x + 20, comp->pos.y});
+        sfRectangleShape_setFillColor(rect, sfBlue);
+        sfRectangleShape_setSize(rect, (sfVector2f){205, 125});
+        sfRenderWindow_drawRectangleShape(window, rect, NULL);
+        print_comp_stat(comp, window, game);
+        sfRectangleShape_destroy(rect);
     }
 }
 
 void get_comp_buf(comp_t *cp, sfRenderWindow *window,
 game_t *game)
 {
-    sfVector2f mouse_pos = mouse_position(window);
+    sfVector2f mouse_pos = mouse_position(window, game);
+
     if (is_in_square(mouse_pos,
     sfRectangleShape_getGlobalBounds(cp->rect)) == sfTrue)
         if (sfMouse_isButtonPressed(sfMouseLeft) == sfTrue)

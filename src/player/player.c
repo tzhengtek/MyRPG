@@ -36,9 +36,9 @@ void create_stats(player_t *player)
 
 void create_lvl(player_t *player)
 {
-    player->levl.lvl = 0;
+    player->levl.lvl = 1;
     player->levl.xp = 0;
-    player->levl.ptc = 45;
+    player->levl.ptc = 0;
     player->levl.max_xp = 100;
 }
 

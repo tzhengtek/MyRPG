@@ -10,9 +10,8 @@
 
 static void tank_loop(sfRenderWindow *window, game_t *game)
 {
+
     for (int i = 0; game->comps.damage[i] != NULL; i++) {
-        sfRenderWindow_drawRectangleShape(window,
-        game->comps.damage[i]->rect, NULL);
         game->comps.damage[i]->comp_carac(game->comps.damage[i],
         window, game);
         game->comps.damage[i]->get_comp(game->comps.damage[i],
@@ -23,9 +22,16 @@ static void tank_loop(sfRenderWindow *window, game_t *game)
 
 static void damage_loop(sfRenderWindow *window, game_t *game)
 {
-    for (int i = 0; game->comps.tank[i] != NULL; i++) {
+    for (int i = 0; game->comps.damage[i] != NULL; i++)
+        sfRenderWindow_drawRectangleShape(window,
+        game->comps.damage[i]->rect, NULL);
+    for (int i = 0; game->comps.tank[i] != NULL; i++)
         sfRenderWindow_drawRectangleShape(window,
         game->comps.tank[i]->rect, NULL);
+    for (int i = 0; game->comps.special[i] != NULL; i++)
+        sfRenderWindow_drawRectangleShape(window,
+        game->comps.special[i]->rect, NULL);
+    for (int i = 0; game->comps.tank[i] != NULL; i++) {
         game->comps.tank[i]->comp_carac(game->comps.tank[i],
         window, game);
         game->comps.tank[i]->get_comp(game->comps.tank[i],
@@ -37,8 +43,6 @@ static void damage_loop(sfRenderWindow *window, game_t *game)
 static void special_loop(sfRenderWindow *window, game_t *game)
 {
     for (int i = 0; game->comps.special[i] != NULL; i++) {
-        sfRenderWindow_drawRectangleShape(window,
-        game->comps.special[i]->rect, NULL);
         game->comps.special[i]->comp_carac(game->comps.special[i],
         window, game);
         game->comps.special[i]->get_comp(game->comps.special[i],
@@ -50,10 +54,11 @@ static void special_loop(sfRenderWindow *window, game_t *game)
 void comp_menu(sfRenderWindow *window, game_t *game)
 {
     sfRenderWindow_clear(window, sfBlack);
+    display_stat(window, game);
     damage_loop(window, game);
-    tank_loop(window, game);
     special_loop(window, game);
+    tank_loop(window, game);
     update_delta_time(game);
-    go_comp(game);
+    go_comp(game, window);
     sfRenderWindow_display(window);
 }

@@ -24,9 +24,11 @@ game_t *create_game(void)
     game->music_volume = 50.0;
     game->game_status = START;
     game->view = sfView_create();
+    init_item_use(game);
+    init_inv(game);
+    addbouton(game);
     sfView_setSize(game->view, (sfVector2f){1280, 720});
     sfView_setCenter(game->view, (sfVector2f){1280 / 2, 720 / 2});
-    addbouton(game);
     addcomp(game);
     return game;
 }
@@ -38,20 +40,11 @@ void the_game(sfRenderWindow *window, sfEvent event, game_t *game)
         update_game(game);
         apply_game(window, game);
         game->last_time = get_time_sec(game->clock);
-        go_pause(game);
-        go_comp(game);
-        go_inv(game);
-        my_printf("STAT\n");
-        my_printf("DAMAGE\n");
-        my_printf("C1 = %1.2f, ", game->player->attack1->damage);
-        my_printf("C2 = %1.2f, ", game->player->attack2->damage);
-        my_printf("C3 = %1.2f\n", game->player->attack3->damage);
-        my_printf("TANKIE\n");
-        my_printf("hp = %1.2f, ", game->player->hp);
-        my_printf("armor = %1.2f\n", game->player->shield);
-        my_printf("SPECIAL\n");
-        my_printf("speed = %1.2f, ", game->player->speed);
-        my_printf("max_stamina = %1.2f\n", game->player->max_stamina);
+        use_item(game);
+        go_pause(game, window);
+        go_comp(game, window);
+        go_inv(game, window);
+        update_equip(game, window);
         sfRenderWindow_display(window);
     }
 }

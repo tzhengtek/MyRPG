@@ -34,12 +34,23 @@ void update_player_hitbox(player_t *player)
     player->hitbox.top = player->obj->pos.y + MOVE_HITBOX.y;
 }
 
+static void update_level(game_t *game)
+{
+    if (game->player->levl.xp > game->player->levl.max_xp) {
+        game->player->levl.ptc += 1;
+        game->player->levl.lvl += 1;
+        game->player->levl.max_xp += 10;
+        game->player->levl.xp = game->player->levl.xp - game->player->levl.max_xp;
+    }
+}
+
 void update_player(game_t *game)
 {
     float dtime = (get_time_sec(game->clock) - game->player->dtime) * 60;
 
     if (can_move(game->player) == sfTrue)
         game->player->move(game->player, game->inputs, game, dtime);
+    update_level(game);
     player_attack(game, game->player, game->clock);
     game->player->obj->pos.x += game->player->obj->vel.x * dtime;
     update_player_hitbox(game->player);

@@ -17,8 +17,9 @@ void option(sfRenderWindow *window, game_t *game)
         game->bouttons.setingsbouton[i]->action(game->bouttons.setingsbouton[i],
         window, game);
         game->bouttons.setingsbouton[i]->update(game->bouttons.setingsbouton[i],
-        window);
+        window, game);
     }
+    printf("%2.f\n", game->music_volume);
     update_delta_time(game);
     sfRenderWindow_display(window);
 }
