@@ -34,29 +34,29 @@
 //     return sfFalse;
 // }
 
-// sfBool is_coll_rect_circ(sfIntRect rect, circle_t circle)
-// {
-//     float dist = 0;
-//     float check_x = 0;
-//     float check_y = 0;
-//     float dist_x = 0;
-//     float dist_y = 0;
+sfBool is_coll_rect_circ(sfIntRect rect, circle_t circle)
+{
+    float dist = 0;
+    float check_x = 0;
+    float check_y = 0;
+    float dist_x = 0;
+    float dist_y = 0;
 
-//     if (circle.x < rect.left)
-//         check_x = rect.left;
-//     else if (circle.x > rect.left + rect.width)
-//         check_x = rect.left + rect.width;
-//     if (circle.y < rect.top)
-//         check_y = rect.top;
-//     else if (circle.y > rect.top + rect.height)
-//         check_y = rect.top + rect.height;
-//     dist_x = circle.x - check_x;
-//     dist_y = circle.y - check_y;
-//     dist = sqrtf(powf(dist_x, 2) + powf(dist_y, 2));
-//     if (dist <= circle.radius)
-//         return sfTrue;
-//     return sfFalse;
-// }
+    if (circle.x < rect.left)
+        check_x = rect.left;
+    else if (circle.x > rect.left + rect.width)
+        check_x = rect.left + rect.width;
+    if (circle.y < rect.top)
+        check_y = rect.top;
+    else if (circle.y > rect.top + rect.height)
+        check_y = rect.top + rect.height;
+    dist_x = circle.x - check_x;
+    dist_y = circle.y - check_y;
+    dist = sqrtf(powf(dist_x, 2) + powf(dist_y, 2));
+    if (dist <= circle.radius)
+        return sfTrue;
+    return sfFalse;
+}
 
 sfBool collide_rects
 (sfVector2f pos1, sfIntRect rect1, sfVector2f pos2, sfIntRect rect2)

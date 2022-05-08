@@ -21,7 +21,7 @@ input_t create_input(action_t action, sfKeyCode key)
 
 input_t *create_inputs(void)
 {
-    input_t *inputs = malloc(sizeof(input_t) * 10);
+    input_t *inputs = malloc(sizeof(input_t) * 11);
 
     if (inputs == NULL)
         return NULL;
@@ -34,7 +34,8 @@ input_t *create_inputs(void)
     inputs[6] = create_input(keypause, sfKeyEscape);
     inputs[7] = create_input(keyinv, sfKeyI);
     inputs[8] = create_input(keycomp, sfKeyP);
-    inputs[9].action = null;
+    inputs[9] = create_input(interact, sfKeyE);
+    inputs[10].action = null;
     return inputs;
 }
 

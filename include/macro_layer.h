@@ -8,6 +8,11 @@
 #ifndef MACRO_LAYER_H_
     #define MACRO_LAYER_H_
 
+    #include <SFML/Graphics.h>
+
+static const int POS_TEXT = 80;
+static const int RANGE = 200;
+static const sfIntRect PNJ1 = {0, 128, 32, 32};
 static const int LIMIT_X = 16;
 static const int LIMIT_Y = 9;
 static const int NB_TOWN = 3;

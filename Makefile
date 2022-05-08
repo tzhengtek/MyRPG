@@ -96,6 +96,8 @@ SRC	=	src/main.c										\
 		src/map/town/create_colision_map.c				\
 		src/map/town/put_border_map.c					\
 		src/map/town/utils2.c							\
+		src/game/pnj.c									\
+		src/game/pnj_dialogue.c							\
 
 OBJ	=	$(SRC:.c=.o)
 

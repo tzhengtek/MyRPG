@@ -10,6 +10,7 @@
 #include <SFML/Audio.h>
 #include <SFML/Graphics.h>
 #include <SFML/System/Export.h>
+#include "dialogue.h"
 
 static const char NAME[] = "rpg";
 static const int MENUBT = 2;
@@ -47,6 +48,7 @@ typedef enum action_e {
     keypause,
     keyinv,
     keycomp,
+    interact,
     null
 } action_t;
 
@@ -241,7 +243,15 @@ typedef struct allcomp_s {
     comp_t **special;
 } allcomp_t;
 
+typedef struct pnj_s {
+    gameobject_t *obj;
+    int state;
+    circle_t range;
+} pnj_t;
+
 struct game_s {
+    pnj_t *pnj;
+    dialogue_t *dialogue;
     sfClock *clock;
     float last_time;
     input_t *inputs;
@@ -335,7 +345,7 @@ void game_event(sfRenderWindow *window, sfEvent event, game_t *game);
 void update_game(game_t *game);
 void apply_game(sfRenderWindow *window, game_t *game, game_map_t *game_map);
 void update_delta_time(game_t *game);
-void free_game(game_t *game);
+void free_game(game_t *game, game_map_t *game_map);
 
 // INPUTS
 input_t *create_inputs(void);

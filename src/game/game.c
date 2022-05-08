@@ -5,6 +5,7 @@
 ** game
 */
 
+#include "dialogue.h"
 #include "rpg.h"
 #include "map.h"
 #include "my.h"
@@ -18,6 +19,7 @@ game_t *create_game(void)
 
     if (game == NULL)
         return NULL;
+    game->dialogue = create_dialogue();
     game->clock = sfClock_create();
     game->last_time = 0;
     game->inputs = create_inputs();
@@ -46,6 +48,7 @@ void the_game
         go_inv(game);
         for (int i = 1; game_map->obj[i] != NULL; i++)
             draw_layer(game_map->obj[i], window, game);
+        display_dialogue(window, game_map, game);
         sfRenderWindow_display(window);
     }
 }
@@ -72,11 +75,5 @@ void game_loop(sfRenderWindow *window, sfEvent event)
         if (game->game_status == COMP)
             comp_menu(window, game);
     }
-    sfTexture_destroy(game_map->sp);
-    free_object(game_map->obj);
-    for (int i = 0; i < SIZE_MAP_Y + (2 * LIMIT_Y); i++)
-        free(game_map->final_colision[i]);
-    free(game_map->final_colision);
-    free(game_map);
-    free_game(game);
+    free_game(game, game_map);
 }

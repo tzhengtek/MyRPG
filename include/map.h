@@ -220,4 +220,15 @@ void replace_center_background
 void put_bool_in_bool
 (bool **dest, bool **src, sfVector2i pos, sfVector2i limit);
 
+sfBool is_coll_rect_circ(sfIntRect rect, circle_t circle);
+
+int nb_content_folder(char *folder);
+
+pnj_t create_pnj(game_map_t *game_map, sfIntRect rect, sfVector2f pos, int nb);
+pnj_t *create_all_pnj(int size, game_map_t *game_map);
+void display_dialogue
+(sfRenderWindow *window, game_map_t *game_map, game_t *game);
+
+void set_position_text(dialogue_t *dialogue, sfView *view);
+
 #endif
