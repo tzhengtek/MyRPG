@@ -38,18 +38,19 @@ dialogue_t *create_dialogue()
 
     dialogue->stock_text = get_all_dialogue_text();
     dialogue->index = 0;
-    dialogue->min = 0;
+    dialogue->kill = 0;
     dialogue->quest = 0;
-    dialogue->max = 20;
     dialogue->index_text = 1;
     dialogue->time = 0;
+    dialogue->state = -1;
     dialogue->sp_box = sfTexture_createFromFile("maps/dialogue_box.png", NULL);
     dialogue->box = sfRectangleShape_create();
     dialogue->font = sfFont_createFromFile("font/alagard.ttf");
     dialogue->text = sfText_create();
+    dialogue->origin_text = malloc(sizeof(char));
+    dialogue->show_text = malloc(sizeof(char));
     sfRectangleShape_setTexture(dialogue->box, dialogue->sp_box, sfTrue);
     sfRectangleShape_setSize(dialogue->box, (sfVector2f) {315 * 4, 120});
-    dialogue->state = -1;
     sfText_setColor(dialogue->text, sfWhite);
     sfText_setFont(dialogue->text, dialogue->font);
     return dialogue;

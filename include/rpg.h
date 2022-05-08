@@ -371,6 +371,7 @@ void update_game(game_t *game);
 void apply_game(sfRenderWindow *window, game_t *game, game_map_t *game_map);
 void update_delta_time(game_t *game);
 void free_game(game_t *game, game_map_t *game_map);
+void free_game_map(game_map_t *game_map);
 sfVector2f normalize_vec(sfVector2f vec);
 sfBool is_coll_rect_circ(sfIntRect rect, circle_t circle);
 sfBool is_coll_point_circ(sfVector2f point, circle_t circle);

@@ -83,12 +83,7 @@ void free_comp(allcomp_t comps)
 
 void free_game(game_t *game, game_map_t *game_map)
 {
-    sfTexture_destroy(game_map->sp);
-    free_object(game_map->obj);
-    for (int i = 0; i < SIZE_MAP_Y + (2 * LIMIT_Y); i++)
-        free(game_map->final_colision[i]);
-    free(game_map->final_colision);
-    free(game_map);
+    free_game_map(game_map);
     destroy_dialogue(game->dialogue);
     sfClock_destroy(game->clock);
     free(game->inputs);

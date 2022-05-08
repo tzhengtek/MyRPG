@@ -1,0 +1,8 @@
+{
+    "files.associations": {
+        "random": "c",
+        "limits": "c",
+        "stdlib.h": "c",
+        "macro_layer.h": "c"
+    }
+}

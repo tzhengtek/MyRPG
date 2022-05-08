@@ -34,8 +34,8 @@ void collide_x(player_t *player, bool **collisions)
     sfVector2f plr_pos = {player->legs.left, player->legs.top};
     sfVector2i coord = {0, 0};
 
-    for (coord.y = 0; coord.y < SIZE_MAP_Y; coord.y++) {
-        for (coord.x = 0; coord.x < SIZE_MAP_X; coord.x++) {
+    for (coord.y = 0; coord.y < SIZE_MAP_Y + (2 * LIMIT_Y); coord.y++) {
+        for (coord.x = 0; coord.x < SIZE_MAP_X + (2 * LIMIT_X); coord.x++) {
             cond_collide_x(player, collisions, plr_pos, coord);
         }
     }
@@ -65,8 +65,8 @@ void collide_y(player_t *player, bool **collisions)
     sfVector2f plr_pos = {player->legs.left, player->legs.top};
     sfVector2i coord = {0, 0};
 
-    for (coord.y = 0; coord.y < SIZE_MAP_Y; coord.y++) {
-        for (coord.x = 0; coord.x < SIZE_MAP_X; coord.x++) {
+    for (coord.y = 0; coord.y < SIZE_MAP_Y + (2 * LIMIT_Y); coord.y++) {
+        for (coord.x = 0; coord.x < SIZE_MAP_X + (2 * LIMIT_X); coord.x++) {
             cond_collide_y(player, collisions, plr_pos, coord);
         }
     }

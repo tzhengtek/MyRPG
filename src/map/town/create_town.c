@@ -13,7 +13,20 @@
 #include "my.h"
 #include "macro_layer.h"
 
-void create_game_map(layer_t *layer, game_map_t *game)
+static void free_layer_map(layer_t *layer, game_map_t *game)
+{
+    free_array_int(layer->map);
+    free_array_int(layer->map_town);
+    free_array_int(layer->colision);
+    free_array_int(layer->final_town);
+    free_array_int(layer->final_map);
+    for (int i = 0; i < SIZE_MAP_Y; i++)
+        free(game->colision[i]);
+    free(game->colision);
+    free(layer);
+}
+
+static void create_game_map(layer_t *layer, game_map_t *game)
 {
     sfVector2i size = {SIZE_MAP_X + (2 * LIMIT_X), SIZE_MAP_Y + (2 * LIMIT_Y)};
     sfVector2i border = {LIMIT_X, LIMIT_Y};
@@ -26,15 +39,8 @@ void create_game_map(layer_t *layer, game_map_t *game)
     game->colision = create_map_colision(layer);
     put_bool_in_bool(game->final_colision, game->colision, border, map_size);
     put_border_colision(game->final_colision, size);
-    free_array_int(layer->map);
-    free_array_int(layer->map_town);
-    free_array_int(layer->colision);
-    free_array_int(layer->final_town);
-    free_array_int(layer->final_map);
-    for (int i = 0; i < SIZE_MAP_Y; i++)
-        free(game->colision[i]);
-    free(game->colision);
-    free(layer);
+    put_pnj_in_map(layer->final_town, game);
+    free_layer_map(layer, game);
 }
 
 layer_t *generate_town(int line, int cols)

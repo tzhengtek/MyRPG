@@ -52,6 +52,7 @@ void the_game
         for (int i = 1; game_map->obj[i] != NULL; i++)
             draw_layer(game_map->obj[i], window, game);
         display_dialogue(window, game_map, game);
+        printf("%f   %f\n", game->player->obj->pos.x, game->player->obj->pos.y);
         sfRenderWindow_display(window);
     }
 }
@@ -61,10 +62,10 @@ void game_loop(sfRenderWindow *window, sfEvent event)
     game_t *game = create_game();
     game_map_t *game_map = generate_map();
 
-    game->player->obj->pos.x = 300;
-    game->player->obj->pos.y = 300;
+    game->player->obj->pos.x = 900;
+    game->player->obj->pos.y = 900;
 
-    game->collisions = game_map->colision;
+    game->collisions = game_map->final_colision;
     while (sfRenderWindow_isOpen(window)) {
         game_event(window, event, game);
         if (game->game_status == START)

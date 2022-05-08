@@ -71,6 +71,7 @@ typedef struct game_map_s {
     tile_t ***obj;
     bool **final_colision;
     bool **colision;
+    pnj_t *pnj;
     sfTexture *sp;
 } game_map_t;
 
@@ -230,5 +231,8 @@ void display_dialogue
 (sfRenderWindow *window, game_map_t *game_map, game_t *game);
 
 void set_position_text(dialogue_t *dialogue, sfView *view);
+
+void put_pnj_in_map(int **map_town, game_map_t *game);
+
 
 #endif

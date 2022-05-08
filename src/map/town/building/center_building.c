@@ -18,6 +18,10 @@ static void put_center_building
 
     put_array_in_array
         (layer->town, stock[select[0]]->building[select[1]],pos, END_INT);
+    for (int i = pos.y + 2; i < pos.y + size_y; i++) {
+        for (int j = pos.x; j < pos.x + size_x; j++)
+            layer->colision[i][j] = true;
+    }
 }
 
 sfVector2i **get_center_building

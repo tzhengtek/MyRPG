@@ -102,7 +102,9 @@ SRC	=	src/main.c										\
 		src/enemy/enemy.c								\
 		src/normalize_vec.c								\
 		src/enemy/collide.c								\
-		src/player/attack/check_hit.c
+		src/player/attack/check_hit.c					\
+		src/game/free_map.c								\
+		src/map/town/create_pnj.c						\
 
 OBJ	=	$(SRC:.c=.o)
 

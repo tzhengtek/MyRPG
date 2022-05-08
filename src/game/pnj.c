@@ -22,14 +22,3 @@ pnj_t create_pnj(game_map_t *game_map, sfIntRect rect, sfVector2f pos, int nb)
     pnj.state = nb;
     return pnj;
 }
-
-pnj_t *create_all_pnj(int size, game_map_t *game_map)
-{
-    pnj_t *pnj = malloc(sizeof(pnj_t) * size);
-    sfVector2f pos = {1000, 1000};
-
-    for (int i = 0; i < size; i++)
-        pnj[i] = create_pnj(game_map, PNJ1, (sfVector2f)
-        {pos.x + (i * 700), pos.y}, i);
-    return pnj;
-}

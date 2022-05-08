@@ -22,15 +22,12 @@ typedef struct dialogue_s {
     float time;
     int index_text;
     int state;
-    int min;
-    int max;
+    int kill;
     int quest;
 } dialogue_t;
 
 void show_dialogue(char *file_dialogue);
 float get_time_sec(sfClock *clock);
-// void update_dialogue
-// (dialogue_t *dialogue, sfClock *clock, char **stock_text, gameobject_t *pnj);
 char *my_strcat(char *dest, char *src);
 char *get_map(char *filepath);
 char **get_dialogue_text(char *folder, char *file_dialogue);
