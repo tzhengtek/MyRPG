@@ -93,5 +93,6 @@ void free_game(game_t *game, game_map_t *game_map)
     for (int i = 0; game->enemies[i] != NULL; i++)
         free_enemy(game->enemies[i]);
     free(game->enemies);
+    sfTexture_destroy(game->spritesheet);
     free(game);
 }

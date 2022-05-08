@@ -32,8 +32,8 @@ void enemy_collide_x(enemy_t *enemy, bool **collisions)
     sfVector2f enemy_pos = enemy->obj->pos;
     sfVector2i coord = {0, 0};
 
-    for (coord.y = 0; coord.y < SIZE_MAP_Y; coord.y++) {
-        for (coord.x = 0; coord.x < SIZE_MAP_X; coord.x++) {
+    for (coord.y = 0; coord.y < SIZE_MAP_Y + LIMIT_Y; coord.y++) {
+        for (coord.x = 0; coord.x < SIZE_MAP_X + LIMIT_X; coord.x++) {
             enemy_cond_collide_x(enemy, collisions, enemy_pos, coord);
         }
     }
@@ -64,8 +64,8 @@ void enemy_collide_y(enemy_t *enemy, bool **collisions)
     sfVector2f enemy_pos = enemy->obj->pos;
     sfVector2i coord = {0, 0};
 
-    for (coord.y = 0; coord.y < SIZE_MAP_Y; coord.y++) {
-        for (coord.x = 0; coord.x < SIZE_MAP_X; coord.x++) {
+    for (coord.y = 0; coord.y < SIZE_MAP_Y + LIMIT_Y; coord.y++) {
+        for (coord.x = 0; coord.x < SIZE_MAP_X + LIMIT_X; coord.x++) {
             enemy_cond_collide_y(enemy, collisions, enemy_pos, coord);
         }
     }

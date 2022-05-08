@@ -19,18 +19,19 @@ game_t *create_game(void)
 
     if (game == NULL)
         return NULL;
+    game->spritesheet =
+        sfTexture_createFromFile("assets/textures/spritesheet.png", NULL);
     game->dialogue = create_dialogue();
     game->clock = sfClock_create();
     game->last_time = 0;
     game->inputs = create_inputs();
-    game->player = create_player();
+    game->player = create_player(game);
     game->soundvolume = 50.0;
     game->music_volume = 50.0;
     game->game_status = START;
     game->view = sfView_create();
-    game->enemies = malloc(sizeof(enemy_t *) * 2);
-    game->enemies[0] = create_enemy((sfVector2f){1000, 1000});
-    game->enemies[1] = NULL;
+    game->enemies = malloc(sizeof(enemy_t *) * 1);
+    game->enemies[0] = NULL;
     sfView_setSize(game->view, (sfVector2f){1280, 720});
     sfView_setCenter(game->view, (sfVector2f){1280 / 2, 720 / 2});
     addbouton(game);
@@ -52,7 +53,6 @@ void the_game
         for (int i = 1; game_map->obj[i] != NULL; i++)
             draw_layer(game_map->obj[i], window, game);
         display_dialogue(window, game_map, game);
-        printf("%f   %f\n", game->player->obj->pos.x, game->player->obj->pos.y);
         sfRenderWindow_display(window);
     }
 }
@@ -66,6 +66,8 @@ void game_loop(sfRenderWindow *window, sfEvent event)
     game->player->obj->pos.y = 900;
 
     game->collisions = game_map->final_colision;
+    game->collisions = game_map->final_colision;
+    spawn_random_enemies(game, NB_ENEMIES);
     while (sfRenderWindow_isOpen(window)) {
         game_event(window, event, game);
         if (game->game_status == START)

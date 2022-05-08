@@ -27,7 +27,8 @@ layer_t *create_layer(int cols, int line)
     layer->colision = create_int_array(cols, line, -1, END_INT);
     layer->map_town = create_int_array(SIZE_MAP_X, SIZE_MAP_Y, -1, END_INT);
     layer->bg = get_background(layer->town, END_INT, -1);
-    layer->sp = sfTexture_createFromFile("maps/road.png", NULL);
+    layer->sp = sfTexture_createFromFile
+    ("assets/textures/spritesheet.png", NULL);
     return layer;
 }
 

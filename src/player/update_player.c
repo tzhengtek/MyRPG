@@ -64,5 +64,6 @@ void update_player(game_t *game)
     regenerate_stamina(game->player, game->clock, dtime);
     update_bar(game->player->stamina_bar,
                 game->player->stamina, game->player->max_stamina);
+    update_bar(game->player->hp_bar, game->player->hp, P_MAX_HP);
     game->player->dtime = get_time_sec(game->clock);
 }

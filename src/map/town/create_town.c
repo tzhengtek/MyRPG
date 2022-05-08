@@ -67,7 +67,8 @@ layer_t *create_layer_save(game_map_t *game_map)
     int size_y = 0;
 
     srand((uintptr_t)seed);
-    game_map->sp = sfTexture_createFromFile("maps/road.png", NULL);
+    game_map->sp = sfTexture_createFromFile
+    ("assets/textures/spritesheet.png", NULL);
     map->map = get_map_perlin_noise();
     map->map_town = create_int_array(SIZE_MAP_X, SIZE_MAP_Y, -1, END_INT);
     map->colision = create_int_array(SIZE_MAP_X, SIZE_MAP_Y, -1, END_INT);

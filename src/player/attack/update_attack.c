@@ -52,7 +52,7 @@ void update_third_attack(game_t *game, player_t *player, sfClock *clock)
 {
     player->obj->vel = (sfVector2f){0, 0};
     if (player->attack3->state == startup &&
-        get_time_sec(clock) - player->attack3->last_time > 0.1) {
+        get_time_sec(clock) - player->attack3->last_time > SPIKE_STARTUP) {
         player->attack3->state = active_hitbox;
         player->attack3->last_time = get_time_sec(clock);
     }
@@ -61,12 +61,12 @@ void update_third_attack(game_t *game, player_t *player, sfClock *clock)
         apply_move(player, player->last_dir, 7, 1);
     }
     if (player->attack3->state == active_hitbox &&
-        get_time_sec(clock) - player->attack3->last_time > 0.3) {
+        get_time_sec(clock) - player->attack3->last_time > SPIKE_ACTIVE) {
         player->attack3->state = recovery;
         player->attack3->last_time = get_time_sec(clock);
     }
     if (player->attack3->state == recovery &&
-        get_time_sec(clock) - player->attack3->last_time > 0.1) {
+        get_time_sec(clock) - player->attack3->last_time > SPIKE_RECOVERY) {
         player->attack3->state = finish;
         player->attack3->last_time = get_time_sec(clock);
     }

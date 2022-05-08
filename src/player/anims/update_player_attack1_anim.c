@@ -32,6 +32,11 @@ void update_player_attack1_anim_active(player_t *player, game_t *game)
             (player->obj->rect, player->anims.texture_rect);
         player->anims.last_time = get_time_sec(game->clock);
     }
+    if (player->attack1->is_played == sfFalse) {
+        sfSound_stop(player->attack1->sound->sound);
+        sfSound_play(player->attack1->sound->sound);
+        player->attack1->is_played = sfTrue;
+    }
 }
 
 void update_player_attack1_anim_recovery(player_t *player, game_t *game)

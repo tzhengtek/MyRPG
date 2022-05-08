@@ -37,6 +37,7 @@ void setup_hit_enemy
     enemy->hp -= atk->damage;
     if (enemy->hp <= 0) {
         player->levl.xp += 10;
+        game->dialogue->kill++;
     }
 }
 

@@ -7,6 +7,7 @@
 
 #include "rpg.h"
 #include "my.h"
+#include "map.h"
 #include <stdio.h>
 
 void print_state(input_t input, char *name)
@@ -44,28 +45,23 @@ void player_hit(game_t *game, player_t *player, enemy_t **enemies)
                     enemies[i]->obj->pos, enemies[i]->hitbox) == sfTrue) {
             player->invincible = sfTrue;
             player->time_hit = get_time_sec(game->clock);
-            printf("HIT\n");
+            player->hp -= 25 - (25 * player->shield / 100);
         }
     }
 }
 
 void update_game(game_t *game)
 {
-    // for (int i = 0; game->inputs[i].action != null; i++) {
-    //     print_input(game->inputs[i]);
-    // }
-    // my_printf("\n");
     update_player(game);
     sfRectangleShape_setPosition
         (game->player->obj->rect, game->player->obj->pos);
     for (int i = 0; game->enemies[i] != NULL; i++) {
-        game->enemies[i]->update(game, game->enemies[i]);
+        if (game->enemies[i]->hp > 0)
+            game->enemies[i]->update(game, game->enemies[i]);
     }
     player_hit(game, game->player, game->enemies);
     if (game->player->invincible == sfTrue &&
         game->player->dodge.is_dodge == sfFalse &&
         get_time_sec(game->clock) - game->player->time_hit > 1)
         game->player->invincible = sfFalse;
-    // printf("%f, %f\n", game->player->obj->pos.x, game->player->obj->pos.y);
-    // printf("%f\n", game->player->stamina);
 }

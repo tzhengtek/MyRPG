@@ -21,9 +21,11 @@ static const int FPS = 60;
 static const int TILE = 40;
 
 static const int P_SIZE = 100;
+static const int P_MAX_HP = 100;
 static const sfVector2f E_SIZE = {50, 50};
 static const sfVector2f MOVE_HITBOX = {35, 25};
 static const sfVector2f PLAYER_HITBOX = {30, 55};
+static const int NB_ENEMIES = 20;
 
 typedef struct game_s game_t;
 typedef struct player_s player_t;
@@ -124,6 +126,11 @@ typedef struct dodge_s {
     int cost;
 } dodge_t;
 
+typedef struct sound_s {
+    sfSound *sound;
+    sfSoundBuffer *soundbuf;
+} sound_t;
+
 struct attack_s {
     circle_t *hitbox;
     sfCircleShape **show;
@@ -133,6 +140,8 @@ struct attack_s {
     sfBool activate;
     att_state_t state;
     float last_time;
+    sound_t *sound;
+    sfBool is_played;
     void (*update_pos)(player_t *player, attack_t *);
 };
 
@@ -173,6 +182,7 @@ struct player_s {
     float time_hit;
     float stamina;
     float max_stamina;
+    bar_t *hp_bar;
     bar_t *stamina_bar;
     sfBool invincible;
     float invincible_dur;
@@ -185,11 +195,6 @@ struct player_s {
     particle_t **walk_particle;
     void (*move)(player_t *, input_t *, game_t *, float);
 };
-
-typedef struct sound_s {
-    sfSound *sound;
-    sfSoundBuffer *soundbuf;
-} sound_t;
 
 typedef struct my_music_s {
     sfMusic *music;
@@ -266,6 +271,7 @@ struct enemy_s {
     sfIntRect hitbox;
     float speed;
     float dtime;
+    float last_time;
     int hp;
     circle_t activate;
     knockback_t knockback;
@@ -287,6 +293,7 @@ struct game_s {
     sfView *view;
     bool **collisions;
     enemy_t **enemies;
+    sfTexture *spritesheet;
 };
 
 // BOUTTON
@@ -385,19 +392,20 @@ void go_comp(game_t *game);
 void go_inv(game_t *game);
 
 // PLAYER
-player_t *create_player(void);
+player_t *create_player(game_t *game);
 void move_player(player_t *player, input_t *inputs, game_t *game, float dtime);
 void update_player(game_t *game);
 void apply_move(player_t *player, sfVector2f dir, float speed, float dtime);
 void apply_friction(player_t *player, float friction);
 void free_player(player_t *player);
 void update_player_hitbox(player_t *player);
+void create_stats(player_t *player);
 // DODGE
 void setup_dodge
 (player_t *player, input_t *inputs, sfClock *clock, float dtime);
 void do_dodge(player_t *player, input_t *inputs, sfClock *clock, float dtime);
 // ATTACK
-void create_attacks(player_t *player);
+void create_attacks(player_t *player, game_t *game);
 void free_attack(attack_t *attack);
 void update_pos_slash(player_t *player, attack_t *slash);
 void update_pos_pierce(player_t *player, attack_t *pierce);
@@ -407,14 +415,15 @@ void reset_attacks(player_t *player);
 void is_reset_attacks(player_t *player, sfClock *clock);
 void startup_attack(game_t *game, player_t *player, sfClock *clock);
 void player_attack(game_t *game, player_t *player, sfClock *clock);
-attack_t *create_slash(player_t *player);
-attack_t *create_pierce_attack(player_t *player);
+attack_t *create_slash(player_t *player, game_t *game);
+attack_t *create_pierce_attack(player_t *player, game_t *game);
 void check_hit(game_t *game, attack_t *atk);
 // ANIMATIONS
 void update_player_anim(player_t *player, game_t *game);
 void update_player_attack_anim(player_t *player, game_t *game);
 void update_player_attack1_anim(player_t *player, game_t *game);
 void update_player_attack2_anim(player_t *player, game_t *game);
+void update_player_attack3_anim(player_t *player, game_t *game);
 // PARTICLE
 particle_t **particle_list_append(particle_t **list, particle_t *append);
 void particle_list_pop(particle_t **list, int id);
@@ -443,7 +452,13 @@ void free_gameobject(gameobject_t *obj);
 void enemy_collide_x(enemy_t *enemy, bool **collisions);
 void enemy_collide_y(enemy_t *enemy, bool **collisions);
 void free_enemy(enemy_t *enemy);
-enemy_t *create_enemy(sfVector2f pos);
+enemy_t *create_enemy(game_t *game, sfVector2f pos);
+void spawn_random_enemies(game_t *game, int nb);
+void update_enemy_anim(game_t *game, enemy_t *enemy);
+
+// SOUND
+sound_t *create_sound(const char *file, game_t *game);
+void destroy_sound(sound_t *sound);
 
 void change_input(sfRenderWindow *window, game_t *game, input_t *input);
 

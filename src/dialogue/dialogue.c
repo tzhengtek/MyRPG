@@ -19,7 +19,7 @@ void destroy_dialogue(dialogue_t *dialogue)
     sfTexture_destroy(dialogue->sp_box);
     sfText_destroy(dialogue->text);
     sfFont_destroy(dialogue->font);
-    free(dialogue->show_text);
-    free(dialogue->origin_text);
+    // free(dialogue->show_text);
+    // free(dialogue->origin_text);
     free(dialogue);
 }

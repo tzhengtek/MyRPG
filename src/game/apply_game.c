@@ -58,42 +58,14 @@ void draw_upper_layer(tile_t **obj, sfRenderWindow *window, game_t *game)
         }
     }
     if (is_display == false)
-        sfRenderWindow_drawRectangleShape(window, game->player->obj->rect, NULL);
+        sfRenderWindow_drawRectangleShape
+                            (window, game->player->obj->rect, NULL);
 }
 
 void apply_game(sfRenderWindow *window, game_t *game, game_map_t *game_map)
 {
-    sfRectangleShape *enemy = sfRectangleShape_create();
     update_camera(window, game);
     draw_layer(game_map->obj[0], window, game);
-    // sfRectangleShape_setPosition(legs, (sfVector2f){game->player->legs.left, game->player->legs.top});
-    // sfRectangleShape_setSize(legs, (sfVector2f){game->player->legs.width, game->player->legs.height});
-    // sfRectangleShape_setFillColor(legs, (sfColor){0, 0, 255, 75});
-    sfRectangleShape_setPosition(enemy, (sfVector2f){game->enemies[0]->hitbox.left, game->enemies[0]->hitbox.top});
-    sfRectangleShape_setSize(enemy, (sfVector2f){game->enemies[0]->hitbox.width, game->enemies[0]->hitbox.height});
-    sfRectangleShape_setFillColor(enemy, (sfColor){0, 0, 255, 75});
-    // if (game->player->invincible == sfTrue)
-    //     sfRectangleShape_setFillColor(game->player->obj->rect, sfBlue);
-    // else
-    //     sfRectangleShape_setFillColor(game->player->obj->rect, sfRed);
-
-    // sfRenderWindow_drawRectangleShape(window, game->player->obj->rect, NULL);
-
-    for (int i = 0; game->player->attack1->show[i] != NULL; i++) {
-        if (game->player->attack1->state == active_hitbox)
-            sfRenderWindow_drawCircleShape
-                (window, game->player->attack1->show[i], NULL);
-    }
-    for (int i = 0; game->player->attack2->show[i] != NULL; i++) {
-        if (game->player->attack2->state == active_hitbox)
-            sfRenderWindow_drawCircleShape
-                (window, game->player->attack2->show[i], NULL);
-    }
-    for (int i = 0; game->player->attack3->show[i] != NULL; i++) {
-        if (game->player->attack3->state == active_hitbox)
-            sfRenderWindow_drawCircleShape
-                (window, game->player->attack3->show[i], NULL);
-    }
     apply_particles(window, game, game->player->walk_particle);
     for (int i = 0; game->enemies[i] != NULL; i++) {
         if (game->enemies[i]->hp > 0)
@@ -103,6 +75,5 @@ void apply_game(sfRenderWindow *window, game_t *game, game_map_t *game_map)
     for (int i = 1; game_map->obj[i] != NULL; i++)
         draw_upper_layer(game_map->obj[i], window, game);
     apply_bar(game, game->player->stamina_bar, window);
-    sfRenderWindow_drawRectangleShape(window, enemy, NULL);
-    sfRectangleShape_destroy(enemy);
+    apply_bar(game, game->player->hp_bar, window);
 }

@@ -234,5 +234,4 @@ void set_position_text(dialogue_t *dialogue, sfView *view);
 
 void put_pnj_in_map(int **map_town, game_map_t *game);
 
-
 #endif
