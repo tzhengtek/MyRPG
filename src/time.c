@@ -20,4 +20,6 @@ float get_time_sec(sfClock *clock)
 void update_delta_time(game_t *game)
 {
     game->player->dtime = get_time_sec(game->clock);
+    for (int i = 0; game->enemies[i] != NULL; i++)
+        game->enemies[i]->dtime = get_time_sec(game->clock);
 }

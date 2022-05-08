@@ -29,20 +29,15 @@ sfBool can_move(player_t *player)
     return sfFalse;
 }
 
-void update_player_hitbox(player_t *player)
+static void update_level(game_t *game)
 {
-    player->hitbox.left = player->obj->pos.x + MOVE_HITBOX.x;
-    player->hitbox.top = player->obj->pos.y + MOVE_HITBOX.y;
-    player->legs.left = player->obj->pos.x + MOVE_HITBOX.x;
-    player->legs.top = player->obj->pos.y + MOVE_HITBOX.y + 35;
-}
-
-void update_velocity(player_t *player)
-{
-    if (fabs(player->obj->vel.x) <= 0.005)
-        player->obj->vel.x = 0;
-    if (fabs(player->obj->vel.y) <= 0.005)
-        player->obj->vel.y = 0;
+    if (game->player->levl.xp > game->player->levl.max_xp) {
+        game->player->levl.ptc += 1;
+        game->player->levl.lvl += 1;
+        game->player->levl.max_xp += 10;
+        game->player->levl.xp = game->player->levl.xp -
+        game->player->levl.max_xp;
+    }
 }
 
 void update_player(game_t *game)
@@ -51,6 +46,7 @@ void update_player(game_t *game)
 
     if (can_move(game->player) == sfTrue)
         game->player->move(game->player, game->inputs, game, dtime);
+    update_level(game);
     player_attack(game, game->player, game->clock);
     update_velocity(game->player);
     game->player->obj->pos.x += game->player->obj->vel.x * dtime;

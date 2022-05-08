@@ -14,7 +14,6 @@
     #include <stdbool.h>
 
 static const char NAME[] = "rpg";
-static const int MENUBT = 2;
 static const int WIDTH = 1280;
 static const int HEIGHT = 720;
 static const int FPS = 60;
@@ -54,28 +53,67 @@ typedef enum action_e {
     keyinv,
     keycomp,
     interact,
+    keyitem1,
+    keyitem2,
+    keyitem3,
+    keyitem4,
     null
 } action_t;
 
 typedef enum itemid_e {
     hp_pot,
-    armor_pot,
     dmg_pot,
-    stam_pot,
-    speed_pot,
+    none
 } itemid_t;
 
 typedef struct item_s {
-    int stack;
-    itemid_t type;
-    sfBool is_fill;
+    int type;
+    float use;
+    sfTexture *spritesheet;
+    sfRectangleShape *rectshape;
+    sfIntRect rect_sprit;
+    sfVector2f pos;
+    sfBool is_on;
 } item_t;
 
-typedef struct inventory_s {
+typedef struct invplace_s {
     sfBool is_fill;
-    item_t **iteminv;
-    item_t **itemekip;
+    int id;
+    sfBool is_occup;
+    sfRectangleShape *rect;
+    sfTexture *spritesheet;
+    sfVector2f pos;
+    sfIntRect basic;
+    sfIntRect equip;
+} invplace_t;
+
+typedef struct inv_item_s {
+    item_t *item;
+    int nbr;
+    int max;
+    sfBool is_equip;
+    sfBool can_equip;
+    void (*deplace_in_inv)
+        (struct inv_item_s **, sfRenderWindow *, game_t *, int id);
+} inv_item_t;
+
+typedef struct equip_item_s {
+    item_t *item;
+    int item_id;
+    int nbr;
+    int max;
+} equip_item_t;
+
+typedef struct inventory_s {
+    sfBool  all_fill;
+    sfBool is_move;
+    int id;
+    invplace_t **place;
+    invplace_t **equip;
+    equip_item_t **itemequip;
+    inv_item_t **iteminv;
 } inventory_t;
+
 typedef enum anim_state_e {
     MOVE,
     IDLE,
@@ -210,7 +248,7 @@ typedef struct button_s {
     sound_t *press_sound;
     sfBool is_on;
     sound_t sound;
-    void (*update)(struct button_s *, sfRenderWindow *);
+    void (*update)(struct button_s *, sfRenderWindow *, game_t *);
     void (*action)
         (struct button_s *, sfRenderWindow *, game_t *game);
 } button_t;
@@ -278,6 +316,11 @@ struct enemy_s {
     void (*update)(game_t *, enemy_t *);
 };
 
+typedef struct item_inuse_s {
+    equip_item_t *item_use;
+    invplace_t *item_place;
+} item_inuse_t;
+
 struct game_s {
     pnj_t *pnj;
     dialogue_t *dialogue;
@@ -285,11 +328,13 @@ struct game_s {
     float last_time;
     input_t *inputs;
     player_t *player;
+    inventory_t inv;
     allbutton_t bouttons;
     allcomp_t comps;
     float soundvolume;
     float music_volume;
     int game_status;
+    item_inuse_t **item_equip_g;
     sfView *view;
     bool **collisions;
     enemy_t **enemies;
@@ -300,7 +345,8 @@ struct game_s {
 void addbouton(game_t *game);
 button_t *creat_button(sfRectangleShape *rect, sfIntRect btrect,
 sfVector2f pos, sfTexture *Texture);
-void change_state(button_t *button, sfRenderWindow *window);
+void change_state(button_t *button, sfRenderWindow *window, game_t *game);
+void update_pos_boutons(button_t **to_update, game_t *game);
 void quite_game(button_t *boutton, sfRenderWindow *window,
 game_t *game);
 void option_game(button_t *boutton, sfRenderWindow *window,
@@ -350,6 +396,18 @@ void special_comp_cost_five(comp_t **special);
 comp_t **init_damage_comp(void);
 comp_t **init_tank_comp(void);
 comp_t **init_get_comp_buf(void);
+void display_stat(sfRenderWindow *window, game_t *game);
+void use_item(game_t *game);
+void print_comp_stat(comp_t *comp, sfRenderWindow *window,
+game_t *game);
+
+//INV
+void follow_mouse(inv_item_t **item, sfRenderWindow *window,
+game_t *game, int id);
+void init_item_use(game_t *game);
+void update_equip(game_t *game, sfRenderWindow *window);
+void init_inv(game_t *game);
+void free_inventory(game_t *game);
 
 // MENU
 void main_menu(sfRenderWindow *window, game_t *game);
@@ -364,9 +422,12 @@ button_t **initinvboutton(void);
 
 // UTILS
 float get_time_sec(sfClock *clock);
-sfVector2f mouse_position(sfRenderWindow *window);
+sfVector2f mouse_position(sfRenderWindow *window, game_t *game);
 sfBool is_in_square(sfVector2f pos, sfFloatRect rect);
 void move_rect(sfIntRect *rect, int offset, int max_value);
+void print_text(sfRenderWindow *window, char *str, sfVector2f pos,
+sfVector2f size);
+char *my_nbr_to_char(int nb, char *nbr);
 
 // WINDOW
 int create_window(void);
@@ -387,9 +448,9 @@ sfBool is_coll_point_circ(sfVector2f point, circle_t circle);
 input_t *create_inputs(void);
 void change_input(sfRenderWindow *window, game_t *game, input_t *input);
 int get_action_id(input_t *inputs, action_t act);
-void go_pause(game_t *game);
-void go_comp(game_t *game);
-void go_inv(game_t *game);
+void go_pause(game_t *game, sfRenderWindow *window);
+void go_comp(game_t *game, sfRenderWindow *window);
+void go_inv(game_t *game, sfRenderWindow *window);
 
 // PLAYER
 player_t *create_player(game_t *game);
@@ -461,5 +522,6 @@ sound_t *create_sound(const char *file, game_t *game);
 void destroy_sound(sound_t *sound);
 
 void change_input(sfRenderWindow *window, game_t *game, input_t *input);
+char *my_strcat(char *dest, char *src);
 
 #endif /* !RPG_H_ */

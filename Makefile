@@ -66,9 +66,13 @@ SRC	=	src/main.c										\
 		src/map/town/road/put_road_path_utils.c			\
 		src/map/town/road/intersection_road.c			\
 		src/map/town/road/intersection_road_utils.c		\
+		src/player/update_player2.c						\
 		src/dialogue/dialogue.c							\
 		src/time.c					        			\
 		src/competencies/comp_menu.c					\
+		src/competencies/go_comp.c						\
+		src/competencies/display_text_comp.c			\
+		src/competencies/display_comp_stat.c			\
 		src/competencies/creat_comp.c					\
 		src/competencies/init_comp.c					\
 		src/competencies/init_dmg_comp.c 				\
@@ -76,6 +80,9 @@ SRC	=	src/main.c										\
 		src/competencies/init_special_comp.c			\
 		src/competencies/comp.c							\
 		src/inventory/menu_inv.c						\
+		src/inventory/init_inv.c						\
+		src/inventory/free_inv.c						\
+		src/inventory/inventory_intput.c				\
 		src/bouttons/init_menu_boutons.c				\
 		src/bouttons/init_option_bouttons.c 			\
 		src/bouttons/init_pause_bouttons.c				\

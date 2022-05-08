@@ -20,7 +20,8 @@ static void set_random_position_left(sfRectangleShape *shape, player_t *player)
     sfRectangleShape_setPosition(shape, pos);
 }
 
-static void set_random_position_right(sfRectangleShape *shape, player_t *player)
+static void set_random_position_right
+(sfRectangleShape *shape, player_t *player)
 {
     sfVector2f pos = {0, 0};
 

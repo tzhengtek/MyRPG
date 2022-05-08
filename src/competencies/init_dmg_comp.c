@@ -21,7 +21,7 @@ void dmg_comp_cost_one_tow(comp_t **damage)
     (sfIntRect){0, 0, 50, 50}, (sfVector2f){200, 300});
     damage[1]->comp_carac = display_comp;
     damage[1]->get_comp = get_comp_buf;
-    damage[1]->damage2 = 6.50;
+    damage[1]->damage2 = 7.00;
     damage[1]->cost_pc = 2;
     damage[1]->type = my_strdup("damage");
 }
@@ -32,7 +32,7 @@ void dmg_comp_cost_three_four(comp_t **damage)
     (sfIntRect){0, 0, 50, 50}, (sfVector2f){100, 400});
     damage[2]->comp_carac = display_comp;
     damage[2]->get_comp = get_comp_buf;
-    damage[2]->damage3 = 7.00;
+    damage[2]->damage3 = 9.00;
     damage[2]->cost_pc = 3;
     damage[2]->type = my_strdup("damage");
     damage[3] = comp_creat(sfRectangleShape_create(),

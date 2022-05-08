@@ -15,7 +15,8 @@ void init_palyer_input_action(button_t **settings)
 {
     settings[5] = creat_button(sfRectangleShape_create(),
     (sfIntRect){0, 0, BIG_BT_WIDTH, BIG_BT_HEIGHT},
-    (sfVector2f){POS_X_KEYSET, POS_Y_OPTION_ATTACK},
+    (sfVector2f)
+    {POS_X_KEYSET, POS_Y_OPTION_ATTACK},
     sfTexture_createFromFile(SPRITE_SHEET, NULL));
     settings[5]->action = change_attak_input;
     settings[5]->update = change_state;

@@ -20,7 +20,6 @@ static void init_comp_values(comp_t *comp)
     sfRectangleShape_setFillColor(comp->rect, sfRed);
     sfRectangleShape_setPosition(comp->rect, comp->pos);
     sfRectangleShape_setSize(comp->rect, (sfVector2f){40, 40});
-    //sfRectangleShape_setTextureRect(boutton->rect, boutton->button);
 }
 
 static void init_comp_stat(comp_t *compt)
@@ -35,13 +34,12 @@ static void init_comp_stat(comp_t *compt)
 }
 
 comp_t *comp_creat(sfRectangleShape *rect, sfIntRect ctrect,
-sfVector2f pos)//, sfTexture *Texture)
+sfVector2f pos)
 {
     comp_t *compt = malloc(sizeof(comp_t));
 
     compt->rect = rect;
     compt->pos = pos;
-    //compt->spritesheet = Texture;
     init_comp_stat(compt);
     compt->unavailable = ctrect;
     compt->available = ctrect;
@@ -50,7 +48,6 @@ sfVector2f pos)//, sfTexture *Texture)
     compt->taken.left += ctrect.width * 2;
     compt->is_on = sfFalse;
     compt->is_take = sfFalse;
-    // sfRectangleShape_setTexture(rect, Texture, 0);
     init_comp_values(compt);
     sfRectangleShape_setOrigin(compt->rect, (sfVector2f){ctrect.width / 2,
     ctrect.height / 2});

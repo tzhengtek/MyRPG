@@ -16,7 +16,7 @@ void main_menu(sfRenderWindow *window, game_t *game)
         game->bouttons.startbouton[i]->action(game->bouttons.startbouton[i],
         window, game);
         game->bouttons.startbouton[i]->update(game->bouttons.startbouton[i],
-        window);
+        window, game);
     }
     update_delta_time(game);
     sfRenderWindow_display(window);
