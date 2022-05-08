@@ -45,5 +45,4 @@ static const int T_LEFT_ROAD = 738;
 static const int T_RIGHT_ROAD = 756;
 static const int T_UP_ROAD = 774;
 
-
 #endif /* !MACRO_LAYER_H_ */

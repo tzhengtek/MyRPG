@@ -18,6 +18,19 @@ sfBool is_attack_pressed(input_t *inputs)
     return sfFalse;
 }
 
+void check_hits(game_t *game, player_t *player)
+{
+    if (player->attack1->state != inactive &&
+        player->attack1->state != finish)
+        check_hit(game, player->attack1);
+    if (player->attack2->state != inactive &&
+        player->attack2->state != finish)
+        check_hit(game, player->attack2);
+    if (player->attack3->state != inactive &&
+        player->attack3->state != finish)
+        check_hit(game, player->attack3);
+}
+
 void player_attack(game_t *game, player_t *player, sfClock *clock)
 {
     sfBool is_attack = is_attack_pressed(game->inputs);
@@ -27,7 +40,7 @@ void player_attack(game_t *game, player_t *player, sfClock *clock)
     update_attack(game, player, clock);
     update_hitbox(game, player, clock);
     is_reset_attacks(player, clock);
-    // check_hitbox
+    check_hits(game, game->player);
     if (player->attack1->state != inactive) {
         player->last_attack = get_time_sec(clock);
         player->last_action = get_time_sec(clock);

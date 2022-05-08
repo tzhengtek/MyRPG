@@ -14,14 +14,13 @@ void create_stats(player_t *player)
     player->dtime = 0;
     player->obj->pos = (sfVector2f){400, 400};
     player->hitbox = (sfIntRect){player->obj->pos.x + MOVE_HITBOX.x,
-                                player->obj->pos.y + MOVE_HITBOX.y,
-                                PLAYER_HITBOX.x, PLAYER_HITBOX.y};
+        player->obj->pos.y + MOVE_HITBOX.y, PLAYER_HITBOX.x, PLAYER_HITBOX.y};
     player->legs = (sfIntRect){player->obj->pos.x + MOVE_HITBOX.x,
                                 player->obj->pos.y + MOVE_HITBOX.y + 35,
                                 PLAYER_HITBOX.x, PLAYER_HITBOX.y - 35};
     player->obj->vel = (sfVector2f){0, 0};
     player->last_dir = (sfVector2f){1, 0};
-    player->hp = 10;
+    player->hp = 3;
     player->shield = 0;
     player->speed = 4;
     player->dodge_speed = 20;

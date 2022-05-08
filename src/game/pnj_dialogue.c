@@ -12,11 +12,14 @@
 
 static void check_is_quest(pnj_t pnj, game_t *game)
 {
-    if (pnj.state == 2 && game->dialogue->quest == 1) {
-        if (game->dialogue->min < game->dialogue->max)
+    int cond_quest = game->dialogue->quest == 1;
+    if (pnj.state == 2) {
+        if (cond_quest && game->dialogue->min < game->dialogue->max)
             game->dialogue->state = 3;
-        else
+        else if (cond_quest && game->dialogue->min >= game->dialogue->max)
             game->dialogue->state = 2;
+        else
+            game->dialogue->state = 4;
     } else
         game->dialogue->state = pnj.state;
 }

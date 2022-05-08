@@ -28,6 +28,9 @@ game_t *create_game(void)
     game->music_volume = 50.0;
     game->game_status = START;
     game->view = sfView_create();
+    game->enemies = malloc(sizeof(enemy_t *) * 2);
+    game->enemies[0] = create_enemy((sfVector2f){1000, 1000});
+    game->enemies[1] = NULL;
     sfView_setSize(game->view, (sfVector2f){1280, 720});
     sfView_setCenter(game->view, (sfVector2f){1280 / 2, 720 / 2});
     addbouton(game);
@@ -58,6 +61,10 @@ void game_loop(sfRenderWindow *window, sfEvent event)
     game_t *game = create_game();
     game_map_t *game_map = generate_map();
 
+    game->player->obj->pos.x = 300;
+    game->player->obj->pos.y = 300;
+
+    game->collisions = game_map->colision;
     while (sfRenderWindow_isOpen(window)) {
         game_event(window, event, game);
         if (game->game_status == START)

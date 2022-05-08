@@ -13,7 +13,7 @@ void fill_enemy_arr(attack_t *attack)
 {
     int i = 0;
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < 10; i++) {
         attack->enemy_att[i] = -1;
     }
     attack->enemy_att[i] = -2;
@@ -43,7 +43,7 @@ attack_t *create_slash(player_t *player)
     slash->hitbox[1] = (circle_t){-1, -1, -1};
     slash->activate = sfFalse;
     slash->damage = 10;
-    slash->enemy_att = malloc(sizeof(int) * 6);
+    slash->enemy_att = malloc(sizeof(int) * 11);
     fill_enemy_arr(slash);
     slash->is_active = sfFalse;
     slash->state = inactive;
@@ -83,7 +83,7 @@ attack_t *create_pierce_attack(player_t *player)
     pierce->damage = 20;
     pierce->activate = sfFalse;
     pierce->damage = 10;
-    pierce->enemy_att = malloc(sizeof(int) * 6);
+    pierce->enemy_att = malloc(sizeof(int) * 11);
     fill_enemy_arr(pierce);
     pierce->is_active = sfFalse;
     pierce->state = inactive;

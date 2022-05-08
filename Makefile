@@ -98,6 +98,11 @@ SRC	=	src/main.c										\
 		src/map/town/utils2.c							\
 		src/game/pnj.c									\
 		src/game/pnj_dialogue.c							\
+		src/player/player_collision.c					\
+		src/enemy/enemy.c								\
+		src/normalize_vec.c								\
+		src/enemy/collide.c								\
+		src/player/attack/check_hit.c
 
 OBJ	=	$(SRC:.c=.o)
 
