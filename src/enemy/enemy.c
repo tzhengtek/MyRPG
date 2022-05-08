@@ -7,6 +7,7 @@
 
 #include <stdlib.h>
 #include "rpg.h"
+#include "enemy_anim.h"
 
 void update_enemy_move(game_t *game, enemy_t *enemy, sfVector2f point)
 {
@@ -70,29 +71,28 @@ void update_enemy(game_t *game, enemy_t *enemy)
         enemy->hitbox.top = enemy->obj->pos.y;
     } else
         enemy->dtime = get_time_sec(game->clock);
+    update_enemy_anim(game, enemy);
 }
 
-enemy_t *create_enemy(sfVector2f pos)
+enemy_t *create_enemy(game_t *game, sfVector2f pos)
 {
     enemy_t *enemy = malloc(sizeof(enemy_t));
 
     enemy->obj = create_gameobject();
     enemy->obj->pos = pos;
     enemy->hp = 20;
-    enemy->knockback.dir = (sfVector2f){0, 0};
-    enemy->knockback.duration = 0;
-    enemy->knockback.last_time = 0;
-    enemy->knockback.is_kb = false;
-    enemy->knockback.speed = 0;
+    enemy->knockback = (knockback_t){false, (sfVector2f){0, 0}, 0, 0, 0};
     enemy->hitbox = (sfIntRect){pos.x, pos.y, E_SIZE.x, E_SIZE.y};
     enemy->activate = (circle_t){pos.x + enemy->hitbox.width / 2,
-                                pos.y + enemy->hitbox.height / 2, 700};
+                                pos.y + enemy->hitbox.height / 2, 800};
     enemy->dtime = 0;
     enemy->speed = 100;
+    enemy->last_time = 0;
     enemy->update = update_enemy;
     sfRectangleShape_setPosition(enemy->obj->rect, pos);
     sfRectangleShape_setSize(enemy->obj->rect, E_SIZE);
-    sfRectangleShape_setFillColor(enemy->obj->rect, sfRed);
+    sfRectangleShape_setTexture(enemy->obj->rect, game->spritesheet, 0);
+    sfRectangleShape_setTextureRect(enemy->obj->rect, ENEMY_RIGHT);
     return enemy;
 }
 

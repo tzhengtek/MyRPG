@@ -26,17 +26,16 @@ static void put_layer(int **dest, int **src, sfVector2i pos, int limit)
 
 void put_different_layer(layer_t *map, layer_t *town, int line, int cols)
 {
-    sfVector2i pos;
-    int select[2];
-
-    linked_t *list = place_random_pos_building(map->map_town, (sfVector2i) {cols, line});
+    sfVector2i pos = {line, cols};
+    linked_t *list = place_random_pos_building(map->map_town, pos);
     int size = my_list_size(list);
     int random = (rand() % size) + 1;
     linked_t *tmp = list;
 
     for (int i = 0; i < random - 1; i++)
         tmp = tmp->next;
-    pos = (sfVector2i) {tmp->x, tmp->y};
+    pos = (sfVector2i) {tmp->y, tmp->x};
+    put_layer(map->colision, town->colision, pos, END_INT);
     put_layer(map->map_town, town->town, pos, END_INT);
     put_layer(map->map, town->bg, pos, END_INT);
     my_freelist(list);

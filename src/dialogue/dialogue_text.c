@@ -9,20 +9,7 @@
 #include "rpg.h"
 #include "dialogue.h"
 #include "my.h"
-
-static void set_position_text(dialogue_t *dialogue)
-{
-    sfFloatRect rec;
-    sfVector2f pos_rec;
-    sfVector2f pos;
-
-    sfText_setString(dialogue->text, dialogue->show_text);
-    rec = sfText_getGlobalBounds(dialogue->text);
-    pos_rec = (sfVector2f) {rec.width / 2, rec.height / 2};
-    sfText_setOrigin(dialogue->text, pos_rec);
-    pos = (sfVector2f) {WIDTH / 2, HEIGHT - HEIGHT / 4};
-    sfText_setPosition(dialogue->text, pos);
-}
+#include "macro_layer.h"
 
 static void add_letter(sfClock *clock, dialogue_t *dialogue)
 {
@@ -38,6 +25,20 @@ static void add_letter(sfClock *clock, dialogue_t *dialogue)
     }
 }
 
+static void set_position_text(dialogue_t *dialogue, sfView *view)
+{
+    sfFloatRect rec;
+    sfVector2f pos_rec;
+    sfVector2f pos;
+    sfVector2f view_pos = sfView_getCenter(view);
+
+    rec = sfText_getGlobalBounds(dialogue->text);
+    pos_rec = (sfVector2f) {rec.width / 2, rec.height / 2};
+    sfText_setOrigin(dialogue->text, pos_rec);
+    pos = (sfVector2f) {view_pos.x, view_pos.y + (HEIGHT / 2) - POS_TEXT};
+    sfText_setPosition(dialogue->text, pos);
+}
+
 static void get_next_text(dialogue_t *dialogue, char **stock_text)
 {
     free(dialogue->origin_text);
@@ -49,7 +50,15 @@ static void get_next_text(dialogue_t *dialogue, char **stock_text)
     dialogue->index_text++;
 }
 
-static void check_next_text
+int update_dialogue
+(dialogue_t *dialogue, sfClock *clock, char **stock_text, sfView *view)
+{
+    add_letter(clock, dialogue);
+    set_position_text(dialogue, view);
+    return check_next_text(clock, dialogue, stock_text);
+}
+
+int check_next_text
 (sfClock *clock, dialogue_t *dialogue, char **stock_text)
 {
     int cond1 = my_strcmp(dialogue->origin_text, dialogue->show_text) == 0;
@@ -57,14 +66,10 @@ static void check_next_text
     if (cond1 && cond2) {
         if (stock_text[dialogue->index_text] != NULL)
             get_next_text(dialogue, stock_text);
-        else
+        else {
             clean_show_text(dialogue->show_text);
+            return 0;
+        }
     }
-}
-
-void update_dialogue(dialogue_t *dialogue, sfClock *clock, char **stock_text)
-{
-    add_letter(clock, dialogue);
-    set_position_text(dialogue);
-    check_next_text(clock, dialogue, stock_text);
+    return 1;
 }

@@ -35,30 +35,6 @@ void draw_layer(tile_t **obj, sfRenderWindow *window, game_t *game)
     }
 }
 
-static void loop(sfRenderWindow *window, sfEvent *event, tile_t ***obj)
-{
-    window_event(window, event);
-    // for (int i = 0; obj[i] != NULL; i++)
-    //     draw_layer(obj[i], window);
-    sfRenderWindow_display(window);
-    sfRenderWindow_clear(window, sfBlack);
-}
-
-void create_video_better_than_mathieu(tile_t ***obj)
-{
-    unsigned int width = WIDTH;
-    unsigned int height = HEIGHT;
-    sfVideoMode mode = {width, height, 32};
-    sfEvent event;
-    sfRenderWindow *window =
-    sfRenderWindow_create(mode, NAME, sfResize | sfClose, NULL);
-    sfRenderWindow_setFramerateLimit(window, FPS);
-
-    while (sfRenderWindow_isOpen(window))
-        loop(window, &event, obj);
-    sfRenderWindow_destroy(window);
-}
-
 map_t *get_csv(char *filepath)
 {
     map_t *map = create_map();
@@ -74,21 +50,4 @@ map_t *get_csv(char *filepath)
     map->split = return_big_map(map->array);
     map->map = create_map_int(map->split);
     return map;
-}
-
-int get_map_from_csv(char *filepath)
-{
-    tile_t ***obj = malloc(sizeof(tile_t **) * 2);
-    sfTexture *sp = sfTexture_createFromFile("maps/1_terrain.png", NULL);
-    map_t *map = get_csv(filepath);
-
-    if (map == NULL || obj == NULL) {
-        sfTexture_destroy(sp);
-        return 84;
-    }
-    obj[0] = create_all_object(map, sp);
-    obj[1] = NULL;
-    create_video_better_than_mathieu(obj);
-    free_all(map, obj[0], sp);
-    return 0;
 }

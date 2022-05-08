@@ -5,6 +5,7 @@
 ** put_road_path
 */
 
+#include <stdlib.h>
 #include "macro_layer.h"
 #include "map.h"
 
@@ -40,14 +41,14 @@ static int move_pos_advance(int **bg, sfVector2i *pos)
 {
     if (pos->x < SIZE_MAP_X - 1) {
         if (bg[pos->y][pos->x + 1] == DIRT) {
-            bg[pos->y][pos->x] = HORI_ROAD;
+            bg[pos->y][pos->x] = random_tiles(HORI_ROAD, DIFF_TILES_ROAD);
             pos->x++;
             return 1;
         }
     }
     if (pos->y < SIZE_MAP_Y - 1) {
         if (bg[pos->y + 1][pos->x] == DIRT) {
-            bg[pos->y][pos->x] = VERTI_ROAD;
+            bg[pos->y][pos->x] = random_tiles(VERTI_ROAD, DIFF_TILES_ROAD);
             pos->y++;
             return 1;
         }
@@ -59,14 +60,14 @@ static int move_pos_back(int **bg, sfVector2i *pos)
 {
     if (pos->x > 0) {
         if (bg[pos->y][pos->x - 1] == DIRT) {
-            bg[pos->y][pos->x] = HORI_ROAD;
+            bg[pos->y][pos->x] = random_tiles(HORI_ROAD, DIFF_TILES_ROAD);
             pos->x--;
             return 1;
         }
     }
     if (pos->y > 0) {
         if (bg[pos->y - 1][pos->x] == DIRT) {
-            bg[pos->y][pos->x] = VERTI_ROAD;
+            bg[pos->y][pos->x] = random_tiles(VERTI_ROAD, DIFF_TILES_ROAD);
             pos->y--;
             return 1;
         }

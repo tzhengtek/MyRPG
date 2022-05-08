@@ -13,75 +13,66 @@
 #include "my.h"
 #include "macro_layer.h"
 
-void print_map(int **array, int line, int cols)
+void create_game_map(layer_t *layer, game_map_t *game)
 {
-    for (int i = 0; i < line; i++) {
-        for (int j = 0; j < cols; j++)
-            my_printf("%d ", array[i][j]);
-        my_printf("\n");
-    }
-}
+    sfVector2i size = {SIZE_MAP_X + (2 * LIMIT_X), SIZE_MAP_Y + (2 * LIMIT_Y)};
+    sfVector2i border = {LIMIT_X, LIMIT_Y};
+    sfVector2i map_size = {SIZE_MAP_X, SIZE_MAP_Y};
 
-void put_intersection_road(layer_t *layer)
-{
-    for (int y = 0; layer->bg[y] != NULL; y++) {
-        for (int x = 0; layer->bg[y][x] != END_INT; x++)
-            place_intersection_path(layer, x, y);
-    }
-}
-
-int get_random_line(void)
-{
-    char *seed = malloc(sizeof(char));
-    int random = 0;
-
-    srand((uintptr_t)seed);
-    random = rand() % (70 - 30 + 1) + 30;
-    free(seed);
-    return random;
-}
-
-bool **create_map_colision(layer_t *layer)
-{
-    bool **colision = malloc(sizeof(bool *) * SIZE_MAP_Y);
-    linked_t *list = NULL;
-
+    put_array_in_array(layer->final_map, layer->map, border, END_INT);
+    put_array_in_array(layer->final_town, layer->map_town, border, END_INT);
+    put_border_final_map(layer->final_map, END_INT, size);
+    game->obj = create_object_layer(layer);
+    game->colision = create_map_colision(layer);
+    put_bool_in_bool(game->final_colision, game->colision, border, map_size);
+    put_border_colision(game->final_colision, size);
+    free_array_int(layer->map);
+    free_array_int(layer->map_town);
+    free_array_int(layer->colision);
+    free_array_int(layer->final_town);
+    free_array_int(layer->final_map);
     for (int i = 0; i < SIZE_MAP_Y; i++)
-        colision[i] = malloc(sizeof(bool) * SIZE_MAP_X);
-    for (int i = 0; layer->map_town[i] != NULL; i++) {
-        for (int j = 0; layer->map_town[i][j] != END_INT; j++) {
-            if (layer->map_town[i][j] != -1)
-                colision[i][j] = true;
-            else
-                colision[i][j] = false;
-        }
-    }
-    return colision;
+        free(game->colision[i]);
+    free(game->colision);
+    free(layer);
 }
 
-game_map_t *create_game_map(layer_t *layer)
-{
-    game_map_t *game_map = malloc(sizeof(game_map_t));
-
-    game_map->obj = create_object_layer(layer);
-    game_map->sp = sfTexture_copy(layer->sp);
-    game_map->colision = create_map_colision(layer);
-    return game_map;
-}
-
-layer_t *generate_town(int line, int cols, int **colision)
+layer_t *generate_town(int line, int cols)
 {
     building_t **stock = create_stock();
     sfVector2i *center = get_center_town(line, cols);
     layer_t *layer = create_layer(cols, line);
-    sfVector2i **list = NULL;
+    int *select = get_select_center_building(stock);
+    sfVector2i **list = get_center_building(layer, center, stock, select);
 
-    layer->town[center->y][center->x] = 1;
-    list = get_center_building(layer, center, stock);
-    place_building(stock, layer, list, colision);
+    place_building(stock, layer, list);
     put_intersection_road(layer);
+    replace_center_background(select, stock, center, layer->bg);
     free_town(center, stock, list);
+    free(select);
     return layer;
+}
+
+layer_t *create_layer_save(game_map_t *game_map)
+{
+    layer_t *map = malloc(sizeof(layer_t));
+    char *seed = malloc(sizeof(char));
+    int size_x = 0;
+    int size_y = 0;
+
+    srand((uintptr_t)seed);
+    game_map->sp = sfTexture_createFromFile("maps/road.png", NULL);
+    map->map = get_map_perlin_noise();
+    map->map_town = create_int_array(SIZE_MAP_X, SIZE_MAP_Y, -1, END_INT);
+    map->colision = create_int_array(SIZE_MAP_X, SIZE_MAP_Y, -1, END_INT);
+    size_x = SIZE_MAP_X + (2 * LIMIT_X);
+    size_y = SIZE_MAP_Y + (2 * LIMIT_Y);
+    map->final_town = create_int_array(size_x, size_y, -1, END_INT);
+    map->final_map = create_int_array(size_x, size_y, -1, END_INT);
+    game_map->final_colision = create_bool_array(size_x, size_y, true);
+    map->sp = game_map->sp;
+    free(seed);
+    return map;
 }
 
 game_map_t *generate_map(void)
@@ -89,26 +80,16 @@ game_map_t *generate_map(void)
     int line = 0;
     int cols = 0;
     layer_t *town = NULL;
-    layer_t *map = malloc(sizeof(layer_t));
-    game_map_t *game_map = NULL;
+    game_map_t *game_map = malloc(sizeof(game_map_t));
+    layer_t *map = create_layer_save(game_map);
 
-    map->map = get_map_perlin_noise();
-    map->map_town = create_int_array(SIZE_MAP_X, SIZE_MAP_Y, -1, END_INT);
-    map->colision = create_int_array(SIZE_MAP_X, SIZE_MAP_Y, 1, END_INT);
-    map->sp = sfTexture_createFromFile("maps/road.png", NULL);
-
-    for (int i = 0; i < 3; i++) {
-        line = get_random_line();
+    for (int i = 0; i < NB_TOWN; i++) {
+        line = rand() % (70 - 30 + 1) + 30;
         cols = rand() % (line - (line - 5) + 1) + (line - 5);
-        town = generate_town(line, cols, map->colision);
+        town = generate_town(line, cols);
         put_different_layer(map, town, line, cols);
         free_layer(town);
     }
-    game_map = create_game_map(map);
-    free_array_int(map->map);
-    free_array_int(map->map_town);
-    free_array_int(map->colision);
-    // sfTexture_destroy(map->sp);
-    free(map);
+    create_game_map(map, game_map);
     return game_map;
 }

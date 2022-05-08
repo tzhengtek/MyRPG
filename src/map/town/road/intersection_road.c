@@ -29,13 +29,13 @@ static void angle_intersection(int *nb, layer_t *layer, int x, int y)
 {
     if (my_intlen(nb, END_INT) == 2) {
         if (check_direction(nb, dir_up, dir_left) == 1)
-            layer->bg[y][x] = DOWN_RIGHT_ROAD;
+            layer->bg[y][x] = random_tiles(DOWN_RIGHT_ROAD, DIFF_TILES_ROAD);
         if (check_direction(nb, dir_up, dir_right) == 1)
-            layer->bg[y][x] = DOWN_LEFT_ROAD;
+            layer->bg[y][x] = random_tiles(DOWN_LEFT_ROAD, DIFF_TILES_ROAD);
         if (check_direction(nb, dir_down, dir_left) == 1)
-            layer->bg[y][x] = UP_RIGHT_ROAD;
+            layer->bg[y][x] = random_tiles(UP_RIGHT_ROAD, DIFF_TILES_ROAD);
         if (check_direction(nb, dir_down, dir_right) == 1)
-            layer->bg[y][x] = UP_LEFT_ROAD;
+            layer->bg[y][x] = random_tiles(UP_LEFT_ROAD, DIFF_TILES_ROAD);
     }
 }
 
@@ -46,13 +46,13 @@ static void double_angle_intersection(int *nb, layer_t *layer, int x, int y)
         for (int i = 0; nb[i] != END_INT; i++)
             value += nb[i];
         if (value == 3)
-            layer->bg[y][x] = T_LEFT_ROAD;
+            layer->bg[y][x] = random_tiles(T_LEFT_ROAD, DIFF_TILES_ROAD);
         if (value == 4)
-            layer->bg[y][x] = T_RIGHT_ROAD;
+            layer->bg[y][x] = random_tiles(T_RIGHT_ROAD, DIFF_TILES_ROAD);
         if (value == 6)
-            layer->bg[y][x] = T_DOWN_ROAD;
+            layer->bg[y][x] = random_tiles(T_DOWN_ROAD, DIFF_TILES_ROAD);
         if (value == 5)
-            layer->bg[y][x] = T_UP_ROAD;
+            layer->bg[y][x] = random_tiles(T_UP_ROAD, DIFF_TILES_ROAD);
     }
 }
 

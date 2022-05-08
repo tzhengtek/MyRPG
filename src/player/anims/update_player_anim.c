@@ -123,10 +123,6 @@ void update_player_anim(player_t *player, game_t *game)
         update_player_attack_anim(player, game);
         return;
     }
-    // if (player->dodge.is_dodge == sfTrue) {
-    //     update_dodge_anim(player, game);
-    //     return;
-    // }
     if (is_moving(player) == sfTrue) {
         update_move_anim(player, game);
         return;

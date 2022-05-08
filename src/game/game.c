@@ -5,6 +5,7 @@
 ** game
 */
 
+#include "dialogue.h"
 #include "rpg.h"
 #include "map.h"
 #include "my.h"
@@ -18,17 +19,19 @@ game_t *create_game(void)
 
     if (game == NULL)
         return NULL;
+    game->spritesheet =
+        sfTexture_createFromFile("assets/textures/spritesheet.png", NULL);
+    game->dialogue = create_dialogue();
     game->clock = sfClock_create();
     game->last_time = 0;
     game->inputs = create_inputs();
-    game->player = create_player();
+    game->player = create_player(game);
     game->soundvolume = 50.0;
     game->music_volume = 50.0;
     game->game_status = START;
     game->view = sfView_create();
-    game->enemies = malloc(sizeof(enemy_t *) * 2);
-    game->enemies[0] = create_enemy((sfVector2f){1000, 1000});
-    game->enemies[1] = NULL;
+    game->enemies = malloc(sizeof(enemy_t *) * 1);
+    game->enemies[0] = NULL;
     sfView_setSize(game->view, (sfVector2f){1280, 720});
     sfView_setCenter(game->view, (sfVector2f){1280 / 2, 720 / 2});
     addbouton(game);
@@ -47,6 +50,7 @@ void the_game
         go_pause(game);
         go_comp(game);
         go_inv(game);
+        display_dialogue(window, game_map, game);
         sfRenderWindow_display(window);
     }
 }
@@ -56,7 +60,8 @@ void game_loop(sfRenderWindow *window, sfEvent event)
     game_t *game = create_game();
     game_map_t *game_map = generate_map();
 
-    game->collisions = game_map->colision;
+    game->collisions = game_map->final_colision;
+    spawn_random_enemies(game, NB_ENEMIES);
     while (sfRenderWindow_isOpen(window)) {
         game_event(window, event, game);
         if (game->game_status == START)
@@ -74,11 +79,5 @@ void game_loop(sfRenderWindow *window, sfEvent event)
         if (game->game_status == COMP)
             comp_menu(window, game);
     }
-    sfTexture_destroy(game_map->sp);
-    free_object(game_map->obj);
-    for (int i = 0; i < SIZE_MAP_Y; i++)
-        free(game_map->colision[i]);
-    free(game_map->colision);
-    free(game_map);
-    free_game(game);
+    free_game(game, game_map);
 }

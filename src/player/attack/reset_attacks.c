@@ -17,6 +17,9 @@ void reset_attacks(player_t *player)
         player->attack2->enemy_att[i] = -1;
         player->attack3->enemy_att[i] = -1;
     }
+    player->attack1->is_played = sfFalse;
+    player->attack2->is_played = sfFalse;
+    player->attack3->is_played = sfFalse;
 }
 
 void is_reset_attacks(player_t *player, sfClock *clock)

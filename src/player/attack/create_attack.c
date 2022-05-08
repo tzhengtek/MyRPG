@@ -13,7 +13,7 @@ void fill_enemy_arr(attack_t *attack)
 {
     int i = 0;
 
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < NB_ENEMIES; i++) {
         attack->enemy_att[i] = -1;
     }
     attack->enemy_att[i] = -2;
@@ -30,7 +30,7 @@ void create_show_slash(attack_t *slash)
     slash->show[1] = NULL;
 }
 
-attack_t *create_slash(player_t *player)
+attack_t *create_slash(player_t *player, game_t *game)
 {
     attack_t *slash = malloc(sizeof(attack_t));
 
@@ -43,12 +43,14 @@ attack_t *create_slash(player_t *player)
     slash->hitbox[1] = (circle_t){-1, -1, -1};
     slash->activate = sfFalse;
     slash->damage = 10;
-    slash->enemy_att = malloc(sizeof(int) * 11);
+    slash->enemy_att = malloc(sizeof(int) * (NB_ENEMIES + 1));
     fill_enemy_arr(slash);
     slash->is_active = sfFalse;
     slash->state = inactive;
     create_show_slash(slash);
     slash->update_pos = update_pos_slash;
+    slash->sound = create_sound("assets/sounds/attack_normal.wav", game);
+    slash->is_played = sfFalse;
     return slash;
 }
 
@@ -74,7 +76,7 @@ void create_pierce_hitbox(player_t *player, attack_t *pierce)
     pierce->hitbox[i] = (circle_t){-1, -1, -1};
 }
 
-attack_t *create_pierce_attack(player_t *player)
+attack_t *create_pierce_attack(player_t *player, game_t *game)
 {
     attack_t *pierce = malloc(sizeof(attack_t));
 
@@ -83,11 +85,13 @@ attack_t *create_pierce_attack(player_t *player)
     pierce->damage = 20;
     pierce->activate = sfFalse;
     pierce->damage = 10;
-    pierce->enemy_att = malloc(sizeof(int) * 11);
+    pierce->enemy_att = malloc(sizeof(int) * (NB_ENEMIES + 1));
     fill_enemy_arr(pierce);
     pierce->is_active = sfFalse;
     pierce->state = inactive;
     pierce->last_time = 0;
     pierce->update_pos = update_pos_pierce;
+    pierce->sound = create_sound("assets/sounds/attack_spike.wav", game);
+    pierce->is_played = sfFalse;
     return pierce;
 }

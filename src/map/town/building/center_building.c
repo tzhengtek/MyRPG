@@ -18,22 +18,15 @@ static void put_center_building
 
     put_array_in_array
         (layer->town, stock[select[0]]->building[select[1]],pos, END_INT);
-    put_border_building(pos, (sfVector2i) {size_x, size_y}, layer->bg);
 }
 
 sfVector2i **get_center_building
-(layer_t *layer, sfVector2i *center, building_t **stock)
+(layer_t *layer, sfVector2i *center, building_t **stock, int *select)
 {
-    int i = 0;
-    int *select = malloc(sizeof(int) * 2);
     sfVector2i **list = NULL;
 
-    select[0] = 1;
-    for (; stock[select[0]]->building[i] != NULL; i++);
-    select[1] = rand() % i;
     put_center_building(select, layer, center, stock);
     put_center_background(select, layer->bg, center, stock);
     list = get_center_building_path(stock, center, select);
-    free(select);
     return list;
 }

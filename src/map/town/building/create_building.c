@@ -11,7 +11,7 @@
 #include "my.h"
 #include "macro_layer.h"
 
-static int nb_building(char *folder)
+int nb_content_folder(char *folder)
 {
     int count = 0;
     DIR *d = opendir(folder);
@@ -85,7 +85,7 @@ building_t *create_building(char *type_building)
 
     if (d == NULL)
         return NULL;
-    building->nb = nb_building(folder);
+    building->nb = nb_content_folder(folder);
     building->building = create_all_building(folder, building->nb, d);
     building->size = get_building_size(building->building, building->nb, -2);
     free(folder);

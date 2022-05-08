@@ -85,6 +85,7 @@ SRC	=	src/main.c										\
 		src/player/anims/update_player_attack_anim.c	\
 		src/player/anims/update_player_attack1_anim.c	\
 		src/player/anims/update_player_attack2_anim.c	\
+		src/player/anims/update_player_attack3_anim.c	\
 		src/particle/walk_particle.c					\
 		src/particle/particle_list.c					\
 		src/particle/set_random_position.c				\
@@ -92,11 +93,21 @@ SRC	=	src/main.c										\
 		src/dialogue/create_dialogue.c					\
 		src/dialogue/dialogue_text.c					\
 		src/dialogue/dialogue_utils.c					\
+		src/map/town/road/intersection_condition.c		\
+		src/map/town/create_colision_map.c				\
+		src/map/town/put_border_map.c					\
+		src/map/town/utils2.c							\
+		src/game/pnj.c									\
+		src/game/pnj_dialogue.c							\
 		src/player/player_collision.c					\
 		src/enemy/enemy.c								\
 		src/normalize_vec.c								\
 		src/enemy/collide.c								\
-		src/player/attack/check_hit.c
+		src/player/attack/check_hit.c					\
+		src/enemy/spawn_random.c						\
+		src/sound.c										\
+		src/enemy/update_anim.c							\
+		src/player/create_stats.c
 
 OBJ	=	$(SRC:.c=.o)
 

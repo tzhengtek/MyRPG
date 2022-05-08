@@ -14,9 +14,9 @@ static void condition_create_random_map
 (float **result, int i, int j, int **map)
 {
     if (result[i][j] > INTERVAL_1 && result[i][j] < INTERVAL_2)
-        map[i][j] = GRASS;
+        map[i][j] = random_tiles(GRASS, DIFF_TILES_GRASS);
     else
-        map[i][j] = DIRT;
+        map[i][j] = random_tiles(DIRT, DIFF_TILES_ROAD);
 }
 
 static int **create_random_map(float **result)

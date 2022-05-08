@@ -47,16 +47,16 @@ void player_attack(game_t *game, player_t *player, sfClock *clock)
     }
 }
 
-void create_attacks(player_t *player)
+void create_attacks(player_t *player, game_t *game)
 {
     int range = 20;
 
     player->att_range =
         (circle_t){player->obj->pos.x + player->hitbox.width / 2,
                 player->obj->pos.y + (player->hitbox.height / 2) - 3, range};
-    player->attack1 = create_slash(player);
-    player->attack2 = create_slash(player);
-    player->attack3 = create_pierce_attack(player);
+    player->attack1 = create_slash(player, game);
+    player->attack2 = create_slash(player, game);
+    player->attack3 = create_pierce_attack(player, game);
 }
 
 void free_attack(attack_t *attack)
@@ -64,6 +64,7 @@ void free_attack(attack_t *attack)
     free(attack->hitbox);
     for (int i = 0; attack->show[i] != NULL; i++)
         sfCircleShape_destroy(attack->show[i]);
+    destroy_sound(attack->sound);
     free(attack->show);
     free(attack->enemy_att);
     free(attack);

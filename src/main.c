@@ -22,7 +22,7 @@ int main(int ac, char **av, char **env)
         my_printf("can't run csfml without env\n");
         return 84;
     }
-    // game_map_t *game = generate_map();
+    // game_map_t *game_map = generate_map();
     // show_dialogue(av[1]);
     //get_map_from_csv(av[1]);
     create_window();

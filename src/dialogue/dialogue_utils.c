@@ -15,9 +15,8 @@ char *clean_show_text(char *text)
     return text;
 }
 
-char **get_dialogue_text(char *file_dialogue)
+char **get_dialogue_text(char *folder, char *file_dialogue)
 {
-    char folder[5] = "txt/";
     char *tmp = my_strcat(folder, file_dialogue);
     char *file = get_map(tmp);
     char **text = str_to_array(file, "\n");
@@ -25,4 +24,13 @@ char **get_dialogue_text(char *file_dialogue)
     free(tmp);
     free(file);
     return text;
+}
+
+int check_empty_text(char *str)
+{
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (str[i] != ' ')
+            return 0;
+    }
+    return 1;
 }
